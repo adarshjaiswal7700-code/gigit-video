@@ -87,5 +87,8 @@
         "shuru"
       ]
     }
-  ]
+  ],
+  "mix_voice": 0.7,
+  "mix_music": 0.3,
+  "mix_sfx": 0.4
 }

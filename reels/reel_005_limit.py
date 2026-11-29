@@ -22,6 +22,15 @@ TRACK = (238, 239, 242)
 ASR = 48000
 
 
+def lufs(x):
+    """Integrated loudness (EBU R128) of a mono float array."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-f", "f32le", "-ar", str(ASR), "-ac", "1", "-i", "pipe:0",
+                        "-af", "ebur128", "-f", "null", "-"], input=x.astype(np.float32).tobytes(),
+                       capture_output=True)
+    txt = r.stderr.decode()
+    return float(txt[txt.rindex("I:"):].split()[1])
+
+
 def load_audio(path, offset=0.0, duration=None):
     cmd = ["ffmpeg", "-v", "error", "-ss", f"{offset:.3f}", "-i", path]
     if duration:
@@ -364,28 +373,20 @@ def main(spec_path):
     voice[:len(v)] = v
     os.remove(vtmp)
 
+    # stems are loudness-matched first, then mixed at fixed ratios (default voice 70 / music 30 / sfx 40)
+    mv, mm, ms = spec.get("mix_voice", 0.7), spec.get("mix_music", 0.3), spec.get("mix_sfx", 0.4)
+    tt = np.arange(n) / ASR
+    voice *= 10 ** ((-16 - lufs(voice)) / 20)
+
     music = np.zeros(n, np.float32)
     if spec.get("music"):
         mstart = spec["music_drop"] - logo_in
         mu = load_audio(os.path.join(ROOT, spec["music"]), offset=mstart, duration=dur)[:n]
         music[:len(mu)] = mu
-        # duck under the voice: soft bed while talking, full on the drop
-        hop = ASR // 100
-        env = np.array([np.sqrt(np.mean(voice[i:i + hop] ** 2)) for i in range(0, n, hop)])
-        talking = (env > 0.02).astype(np.float32)
-        sm = np.zeros_like(talking)
-        for i in range(len(talking)):  # fast attack, slow release
-            p = sm[i - 1] if i else 0
-            sm[i] = p + (0.5 if talking[i] > p else 0.04) * (talking[i] - p)
-        g_under, g_gap, g_drop = spec.get("music_under", 0.16), spec.get("music_gap", 0.28), 0.85
-        gain = g_gap + (g_under - g_gap) * sm
-        gain = np.repeat(gain, hop)[:n]
-        tt = np.arange(n) / ASR
-        dropk = np.clip((tt - (logo_in - 0.05)) / 0.08, 0, 1)
-        gain = gain * (1 - dropk) + g_drop * dropk
-        fade_in = np.clip(tt / 0.6, 0, 1)
-        fade_out = np.clip((dur - tt) / 0.9, 0, 1)
-        music *= gain * fade_in * fade_out
+        music *= np.clip(tt / 0.6, 0, 1) * np.clip((dur - tt) / 1.2, 0, 1)
+        # level is set from the part under the voice; the drop keeps its natural lift (no extra boost)
+        bed = music[:int((logo_in - 0.1) * ASR)]
+        music *= 10 ** ((-16 - lufs(bed)) / 20)
 
     sfx = np.zeros(n, np.float32)
     cache = {}
@@ -393,19 +394,22 @@ def main(spec_path):
         if name not in cache:
             s = load_audio(os.path.join(ROOT, "assets", "sfx", f"{name}.mp3"))
             cache[name] = s / (np.max(np.abs(s)) or 1.0)
-        s = cache[name] * g * spec.get("sfx_gain", 0.5)
+        s = cache[name] * g
         i = max(0, int(at * ASR))
         k = min(len(s), n - i)
         sfx[i:i + k] += s[:k]
+    if np.max(np.abs(sfx)) > 0:
+        sfx *= np.max(np.abs(voice)) / np.max(np.abs(sfx))
 
-    mix = voice + music + sfx
-    mix /= max(1.0, float(np.max(np.abs(mix))) / 0.95)
+    mix = mv * voice + mm * music + ms * sfx
+    mix *= 10 ** ((spec.get("loudness", -13) - lufs(mix)) / 20)
+    print(f"mix peak before limiter: {np.max(np.abs(mix)):.2f}")
     raw = os.path.join(bdir, "mix.f32")
     mix.astype(np.float32).tofile(raw)
     final = os.path.join(bdir, f"{spec['id']}.mp4")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out, "-f", "f32le", "-ar", str(ASR), "-ac", "1",
                     "-i", raw, "-filter_complex",
-                    "[1:a]loudnorm=I=-11:TP=-0.8:LRA=7,alimiter=limit=0.9:attack=2:release=50:level=disabled[a]",
+                    "[1:a]alimiter=limit=0.89:attack=5:release=200:level=disabled[a]",
                     "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k",
                     "-ar", "48000", "-shortest", "-movflags", "+faststart", final], check=True)
     os.remove(raw)
