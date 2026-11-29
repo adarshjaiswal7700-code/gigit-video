@@ -140,7 +140,6 @@ def main(spec_path):
         (trig(4, "nahi"), "impact", 0.45), (trig(4, "hui"), "ting", 0.4),
         (trig(5, "seekho") + 0.1, "click", 0.5), (trig(6, "sudhaaro") + 0.1, "click", 0.5),
         (trig(7, "nahi"), "click", 0.35), (trig(7, "parinaam"), "ting", 0.5),
-        (logo_in, "impact", 0.6),
     ]
     SHAKES = (trig(2, "kuch"), trig(4, "nahi"))
 
@@ -330,8 +329,9 @@ def main(spec_path):
             if tf <= t < tf + length:
                 frame = Image.blend(frame, Image.new("RGBA", (W, H), WHITE + (255,)),
                                     (1 - ease_out((t - tf) / length)) * (1.0 if tf == 0 else 0.75))
-        if t > dur - 0.4:
-            frame = Image.blend(frame, Image.new("RGBA", (W, H), (0, 0, 0, 255)), clamp01((t - (dur - 0.4)) / 0.4))
+        ef = spec.get("end_fade", 0.3)
+        if t > dur - ef:
+            frame = Image.blend(frame, Image.new("RGBA", (W, H), (0, 0, 0, 255)), clamp01((t - (dur - ef)) / ef))
         enc.stdin.write(frame.convert("RGB").tobytes())
         if fi % 120 == 0:
             print(f"frame {fi}/{nframes}", flush=True)
@@ -362,10 +362,11 @@ def main(spec_path):
         mstart = spec["music_drop"] - logo_in
         mu = load_audio(os.path.join(ROOT, spec["music"]), offset=mstart, duration=dur)[:n]
         music[:len(mu)] = mu
-        music *= np.clip(tt / 0.6, 0, 1) * np.clip((dur - tt) / 1.2, 0, 1)
-        # level is set from the part under the voice; the drop keeps its natural lift (no extra boost)
-        bed = music[:int((logo_in - 0.1) * ASR)]
-        music *= 10 ** ((-16 - lufs(bed)) / 20)
+        music *= np.clip(tt / 0.6, 0, 1)
+    i_drop = int(logo_in * ASR)
+    bed = music.copy()
+    if spec.get("music"):
+        bed *= 10 ** ((-16 - lufs(bed[:i_drop - int(0.1 * ASR)])) / 20)
 
     sfx = np.zeros(n, np.float32)
     cache = {}
@@ -380,15 +381,21 @@ def main(spec_path):
     if np.max(np.abs(sfx)) > 0:
         sfx *= np.max(np.abs(voice)) / np.max(np.abs(sfx))
 
-    mix = mv * voice + mm * music + ms * sfx
-    mix *= 10 ** ((spec.get("loudness", -13) - lufs(mix)) / 20)
-    print(f"mix peak before limiter: {np.max(np.abs(mix)):.2f}")
+    # before the logo: voice-forward mix with a quiet music bed (mix_music), loudness set on this part only
+    pre = mv * voice + mm * bed + ms * sfx
+    pre *= 10 ** ((spec.get("loudness", -13) - lufs(pre[:i_drop])) / 20)
+    # on the black AJEX card: the track at its own full level (100%), short fade at the very end
+    xf = np.clip((tt - (logo_in - 0.03)) / 0.06, 0, 1)
+    full = music * (spec.get("music_post", 1.0) * 0.87 / max(1.0, float(np.max(np.abs(music[i_drop:])) or 1.0)))
+    mix = pre * (1 - xf) + full * xf
+    mix *= np.clip((dur - tt) / spec.get("end_fade", 0.3), 0, 1)
+    print(f"pre-drop peak {np.max(np.abs(mix[:i_drop])):.2f}, drop peak {np.max(np.abs(mix[i_drop:])):.2f}")
     raw = os.path.join(bdir, "mix.f32")
     mix.astype(np.float32).tofile(raw)
     final = os.path.join(bdir, f"{spec['id']}.mp4")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out, "-f", "f32le", "-ar", str(ASR), "-ac", "1",
                     "-i", raw, "-filter_complex",
-                    "[1:a]alimiter=limit=0.89:attack=5:release=200:level=disabled[a]",
+                    "[1:a]alimiter=limit=0.87:attack=1:release=50:level=disabled[a]",
                     "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k",
                     "-ar", "48000", "-shortest", "-movflags", "+faststart", final], check=True)
     os.remove(raw)
