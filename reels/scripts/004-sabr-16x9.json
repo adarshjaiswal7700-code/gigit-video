@@ -1,0 +1,24 @@
+{
+  "id": "004-sabr-16x9",
+  "title": "Slow progress is still progress (16:9)",
+  "voice_id": "CwC6av1rPz6HaAYIqx5i",
+  "model_id": "eleven_v4",
+  "single_take": true,
+  "max_gap": 0.1,
+  "voice_settings": {"stability": 0.45, "similarity_boost": 0.85, "style": 0.45, "use_speaker_boost": true, "speed": 1.0},
+  "audio_from": "004-sabr-16x9",
+  "person": "assets/person-cutout.png",
+  "logo": "assets/ajex-logo.png",
+  "logo_bg": "black",
+  "brand": "AJEX",
+  "marquee": ["JALDI · BARBAAD", "WAQT LAGTA HAI", "WAQT LAGTA HAI", "WAQT LAGTA HAI", "AAJ HI?", "SLOW PROGRESS", "RUKNA MAT", "AJEX"],
+  "lines": [
+    {"tts": "[serious] हर चीज जल्दी पाने की आदत तुम्हारी जिंदगी बर्बाद कर सकती है।", "cap": "Har cheez jaldi paane ki aadat tumhari zindagi barbaad kar sakti hai.", "hl": ["jaldi", "barbaad"]},
+    {"tts": "पेड़ को बड़ा होने में वक्त लगता है।", "cap": "Ped ko bada hone mein waqt lagta hai.", "hl": ["waqt"]},
+    {"tts": "पैसा बनाने में वक्त लगता है।", "cap": "Paisa banane mein waqt lagta hai.", "hl": ["waqt"]},
+    {"tts": "[serious] खुद को बदलने में भी वक्त लगता है।", "cap": "Khud ko badalne mein bhi waqt lagta hai.", "hl": ["waqt"]},
+    {"tts": "लेकिन हम चाहते हैं कि सब कुछ आज ही मिल जाए।", "cap": "Lekin hum chahte hain ki sab kuch aaj hi mil jaaye.", "hl": ["aaj", "hi"]},
+    {"tts": "[serious] याद रखना, Slow progress is still progress.", "cap": "Yaad rakhna, slow progress is still progress.", "hl": ["slow", "still", "progress"]},
+    {"tts": "बस रुकना मत, और जल्दबाजी में अपना सब कुछ मत खोना।", "cap": "Bas rukna mat, aur jaldbaazi mein apna sab kuch mat khona.", "hl": ["rukna", "jaldbaazi"]}
+  ]
+}

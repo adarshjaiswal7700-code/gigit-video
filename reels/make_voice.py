@@ -73,6 +73,36 @@ def word_spans(alignment):
     return out
 
 
+def squeeze_gaps(audio, spans, max_gap, tail=0.07, head=0.04):
+    """Cut silence between words down to about max_gap seconds (keeps word tails/heads)."""
+    import numpy as np
+    cuts = []
+    for (w0, s0, e0), (w1, s1, e1) in zip(spans, spans[1:]):
+        if s1 - e0 > max_gap:
+            c0, c1 = e0 + tail, s1 - head
+            if c1 - c0 > 0.01:
+                cuts.append((c0, c1))
+    if not cuts:
+        return audio, spans
+    xf = int(0.006 * SR)
+    out, prev = [], 0
+    for c0, c1 in cuts:
+        piece = audio[prev:int(c0 * SR)].copy()
+        if prev:
+            piece[:xf] *= np.linspace(0, 1, xf)
+        piece[-xf:] *= np.linspace(1, 0, xf)
+        out.append(piece)
+        prev = int(c1 * SR)
+    last = audio[prev:].copy()
+    last[:xf] *= np.linspace(0, 1, xf)
+    out.append(last)
+
+    def remap(t):
+        return t - sum(c1 - c0 for c0, c1 in cuts if c1 <= t + 1e-6)
+
+    return np.concatenate(out), [(w, remap(s), remap(e)) for w, s, e in spans]
+
+
 def decode_mp3(mp3_bytes):
     p = subprocess.run(
         ["ffmpeg", "-v", "error", "-i", "pipe:0", "-f", "f32le", "-ac", "1", "-ar", str(SR), "pipe:1"],
@@ -105,6 +135,8 @@ def main(script_path):
                 for i, l in enumerate(lines) for c in l["cap"].split()]
         if len(spans) != len(caps):
             sys.exit(f"{len(spans)} spoken words vs {len(caps)} caption words")
+        if spec.get("max_gap") is not None:
+            audio, spans = squeeze_gaps(audio, spans, spec["max_gap"])
         a = max(0.0, spans[0][1] - 0.04)
         b = min(len(audio) / SR, spans[-1][2] + 0.15)
         seg = audio[int(a * SR):int(b * SR)].copy()

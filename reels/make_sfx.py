@@ -4,6 +4,11 @@ import json, os, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 SFX = {
+    "click": ("Premium tactile click, crisp high-end camera dial or luxury switch, single very short dry click, studio recorded, close mic", 0.5),
+    "shutter": ("Professional DSLR camera shutter capture, crisp mirror slap and shutter curtain, single shot, studio recorded, dry, no beep", 0.6),
+    "beat": ("Deep punchy cinematic sub-bass kick hit with a tight snap on top, modern 808 impact, single hit, clean, studio mastered", 1.2),
+    "ting": ("Bright elegant crystal glass ting, single clear high bell tone with a short shimmering tail, premium and clean", 1.2),
+    "tick": ("Single crisp mechanical luxury wristwatch tick, close mic, dry, very short", 0.5),
     "whoosh": ("Quick soft clean airy whoosh, modern UI card sliding in, short, no music", 0.7),
     "pop": ("Single short soft bubbly UI pop click, clean and crisp, no reverb", 0.5),
     "strike": ("Quick thick marker swipe across paper, single stroke, crisp", 0.6),
