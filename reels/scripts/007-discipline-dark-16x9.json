@@ -1,0 +1,27 @@
+{
+  "id": "007-discipline-dark-16x9",
+  "title": "Motivation vs Discipline (16:9, black theme, music)",
+  "voice_id": "CwC6av1rPz6HaAYIqx5i",
+  "model_id": "eleven_v4",
+  "single_take": true,
+  "max_gap": 0.12,
+  "voice_settings": {"stability": 0.5, "similarity_boost": 0.85, "style": 0.35, "use_speaker_boost": true, "speed": 1.0},
+  "audio_from": "007-discipline-dark-16x9",
+  "person": "assets/person-cutout.png",
+  "logo": "assets/ajex-logo.png",
+  "music": "assets/music/te-conoci-super-slowed.mp3",
+  "music_drop": 18.55,
+  "mix_voice": 0.7, "mix_music": 0.2, "mix_sfx": 0.4, "music_post": 1.0, "end_fade": 0.3,
+  "brand": "AJEX",
+  "marquee": ["MOTIVATION", "DISCIPLINE", "MANN NAHI", "USI DIN", "SUCCESS", "SIRF SAPNE", "SUCCESS", "HAR DIN", "AJEX"],
+  "lines": [
+    {"tts": "[warm] Motivation तुम्हें सिर्फ शुरुआत करवाएगी,", "cap": "Motivation tumhe sirf shuruaat karwayegi,", "hl": ["shuruaat"]},
+    {"tts": "लेकिन Discipline तुम्हें मंजिल तक पहुँचाएगा।", "cap": "lekin discipline tumhe manzil tak pahunchayega.", "hl": ["discipline", "manzil"]},
+    {"tts": "[warm] जिस दिन मन नहीं करेगा,", "cap": "Jis din mann nahi karega,", "hl": ["mann", "nahi"]},
+    {"tts": "उसी दिन काम करना सीखो।", "cap": "usi din kaam karna seekho.", "hl": ["usi", "din"]},
+    {"tts": "[warm] क्योंकि Success उन लोगों को नहीं मिलती", "cap": "Kyunki success un logon ko nahi milti", "hl": ["success"]},
+    {"tts": "जो सिर्फ सपने देखते हैं...", "cap": "jo sirf sapne dekhte hain...", "hl": ["sapne"]},
+    {"tts": "[warm] Success उन्हें मिलती है", "cap": "Success unhe milti hai", "hl": ["success"]},
+    {"tts": "जो हर दिन अपने वादे निभाते हैं।", "cap": "jo har din apne vaade nibhaate hain.", "hl": ["har", "din", "vaade"]}
+  ]
+}
