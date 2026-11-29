@@ -1,0 +1,91 @@
+{
+  "id": "005-limit-16x9",
+  "title": "Salary limit nahi hai (16:9, music)",
+  "voice_id": "CwC6av1rPz6HaAYIqx5i",
+  "model_id": "eleven_v4",
+  "single_take": true,
+  "max_gap": 0.12,
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.85,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+  },
+  "audio_from": "005-limit-16x9",
+  "person": "assets/person-cutout.png",
+  "logo": "assets/ajex-logo.png",
+  "music": "assets/music/te-conoci-super-slowed.mp3",
+  "music_drop": 18.55,
+  "brand": "AJEX",
+  "marquee": [
+    "SALARY ≠ LIMIT",
+    "SOCH",
+    "ZERO SE CRORES",
+    "ZERO SE CRORES",
+    "RUKNA NAHI",
+    "RUKNA NAHI",
+    "POSSIBLE",
+    "SHURU KARO",
+    "AJEX"
+  ],
+  "lines": [
+    {
+      "tts": "[warm] तुम्हारी salary तुम्हारी limit नहीं है।",
+      "cap": "Tumhari salary tumhari limit nahi hai.",
+      "hl": [
+        "salary",
+        "limit"
+      ]
+    },
+    {
+      "tts": "Limit वो सोच है, जो तुमने खुद बना ली है।",
+      "cap": "Limit woh soch hai, jo tumne khud bana li hai.",
+      "hl": [
+        "soch"
+      ]
+    },
+    {
+      "tts": "[warm] जो लोग आज crores कमा रहे हैं,",
+      "cap": "Jo log aaj crores kama rahe hain,",
+      "hl": [
+        "crores"
+      ]
+    },
+    {
+      "tts": "वो भी कभी zero से शुरू हुए थे।",
+      "cap": "woh bhi kabhi zero se shuru hue the.",
+      "hl": [
+        "zero"
+      ]
+    },
+    {
+      "tts": "[warm] फर्क सिर्फ इतना है,",
+      "cap": "Fark sirf itna hai,",
+      "hl": [
+        "fark"
+      ]
+    },
+    {
+      "tts": "उन्होंने रुकना नहीं चुना।",
+      "cap": "unhone rukna nahi chuna.",
+      "hl": [
+        "rukna"
+      ]
+    },
+    {
+      "tts": "[warm] सब कुछ possible है,",
+      "cap": "Sab kuch possible hai,",
+      "hl": [
+        "possible"
+      ]
+    },
+    {
+      "tts": "अगर तुम शुरू करो।",
+      "cap": "agar tum shuru karo.",
+      "hl": [
+        "shuru"
+      ]
+    }
+  ]
+}

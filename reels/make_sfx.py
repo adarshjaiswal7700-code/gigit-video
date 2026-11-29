@@ -4,6 +4,8 @@ import json, os, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 SFX = {
+    "impact": ("Deep cinematic trailer impact hit, tight sub boom with a crisp metallic transient, short decay, film editing hit, studio mastered", 1.5),
+    "flash": ("Professional camera flash firing with a crisp shutter click and a soft electronic flash pop, single shot, dry, close mic", 0.7),
     "click": ("Premium tactile click, crisp high-end camera dial or luxury switch, single very short dry click, studio recorded, close mic", 0.5),
     "shutter": ("Professional DSLR camera shutter capture, crisp mirror slap and shutter curtain, single shot, studio recorded, dry, no beep", 0.6),
     "beat": ("Deep punchy cinematic sub-bass kick hit with a tight snap on top, modern 808 impact, single hit, clean, studio mastered", 1.2),
