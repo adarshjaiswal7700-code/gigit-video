@@ -1,0 +1,27 @@
+{
+  "id": "006-kahani-16x9",
+  "title": "Kahani khatam nahi hui (16:9, music)",
+  "voice_id": "CwC6av1rPz6HaAYIqx5i",
+  "model_id": "eleven_v4",
+  "single_take": true,
+  "max_gap": 0.12,
+  "voice_settings": {"stability": 0.5, "similarity_boost": 0.85, "style": 0.35, "use_speaker_boost": true, "speed": 1.0},
+  "audio_from": "006-kahani-16x9",
+  "person": "assets/person-cutout.png",
+  "logo": "assets/ajex-logo.png",
+  "music": "assets/music/te-conoci-super-slowed.mp3",
+  "music_drop": 18.55,
+  "mix_voice": 0.7, "mix_music": 0.3, "mix_sfx": 0.4,
+  "brand": "AJEX",
+  "marquee": ["GALAT FAISLE", "PAISA KHOYA", "KUCH BHI NAHI", "HAAR NAHI", "KAHANI BAAKI", "SEEKHO", "SUDHAARO", "PARINAAM DIKHAO", "AJEX"],
+  "lines": [
+    {"tts": "[warm] हो सकता है तुमने गलत फैसले लिए हों।", "cap": "Ho sakta hai tumne galat faisle liye hon.", "hl": ["galat", "faisle"]},
+    {"tts": "हो सकता है तुमने अपना पैसा खोया हो।", "cap": "Ho sakta hai tumne apna paisa khoya ho.", "hl": ["paisa", "khoya"]},
+    {"tts": "[warm] हो सकता है आज तुम्हारे पास कुछ भी न हो।", "cap": "Ho sakta hai aaj tumhare paas kuch bhi na ho.", "hl": ["kuch", "bhi"]},
+    {"tts": "लेकिन जब तक तुम हार मानकर बैठ नहीं जाते,", "cap": "Lekin jab tak tum haar maankar baith nahi jaate,", "hl": ["haar"]},
+    {"tts": "[warm] तुम्हारी कहानी खत्म नहीं हुई है।", "cap": "tumhari kahani khatam nahi hui hai.", "hl": ["kahani"]},
+    {"tts": "अपनी गलतियों से सीखो,", "cap": "Apni galtiyon se seekho,", "hl": ["seekho"]},
+    {"tts": "[warm] खुद को सुधारो,", "cap": "khud ko sudhaaro,", "hl": ["sudhaaro"]},
+    {"tts": "और इस बार शोर नहीं, परिणाम दिखाओ।", "cap": "aur is baar shor nahi, parinaam dikhao.", "hl": ["parinaam", "dikhao"]}
+  ]
+}
