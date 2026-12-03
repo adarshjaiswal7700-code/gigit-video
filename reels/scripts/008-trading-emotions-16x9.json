@@ -1,6 +1,6 @@
 {
   "id": "008-trading-emotions-16x9",
-  "title": "Trading emotions control (16:9 explainer, white theme)",
+  "title": "Trading emotions control (16:9 explainer, white theme, music)",
   "audio_from": "008-trading-emotions-16x9",
   "person": "assets/person-cutout.png",
   "logo": "assets/ajex-logo.png",
@@ -17,28 +17,66 @@
   "voice_id": "CwC6av1rPz6HaAYIqx5i",
   "model_id": "eleven_v4",
   "single_take": true,
-  "music": false,
+  "music": "assets/music/te-conoci-super-slowed.mp3",
   "lines": [
-    {"tts": "[serious] Trading में पैसा chart से नहीं, emotions से डूबता है!",
-     "cap": "Trading mein paisa chart se nahi, emotions se doobta hai.", "hl": ["emotions"]},
-    {"tts": "Fear में तुम जल्दी exit करते हो,",
-     "cap": "Fear mein tum jaldi exit karte ho,", "hl": ["fear"]},
-    {"tts": "और greed में stop loss हटा देते हो।",
-     "cap": "aur greed mein stop loss hata dete ho.", "hl": ["greed"]},
-    {"tts": "[serious] Loss के बाद revenge trade मत करो!",
-     "cap": "Loss ke baad revenge trade mat karo.", "hl": ["revenge", "trade"]},
-    {"tts": "Market को तुम control नहीं कर सकते,",
-     "cap": "Market ko tum control nahi kar sakte,", "hl": ["control"]},
-    {"tts": "लेकिन अपने emotions को ज़रूर कर सकते हो!",
-     "cap": "lekin apne emotions ko zaroor kar sakte ho.", "hl": ["emotions"]}
+    {
+      "tts": "[warm] Trading में पैसा chart से नहीं, emotions से डूबता है!",
+      "cap": "Trading mein paisa chart se nahi, emotions se doobta hai.",
+      "hl": [
+        "emotions"
+      ]
+    },
+    {
+      "tts": "Fear में तुम जल्दी exit करते हो,",
+      "cap": "Fear mein tum jaldi exit karte ho,",
+      "hl": [
+        "fear"
+      ]
+    },
+    {
+      "tts": "[warm] और greed में stop loss हटा देते हो।",
+      "cap": "aur greed mein stop loss hata dete ho.",
+      "hl": [
+        "greed"
+      ]
+    },
+    {
+      "tts": "[warm] लॉस के बाद revenge trade मत करो!",
+      "cap": "Loss ke baad revenge trade mat karo.",
+      "hl": [
+        "revenge",
+        "trade"
+      ]
+    },
+    {
+      "tts": "[warm] Market को तुम control नहीं कर सकते,",
+      "cap": "Market ko tum control nahi kar sakte,",
+      "hl": [
+        "control"
+      ]
+    },
+    {
+      "tts": "लेकिन अपने emotions को ज़रूर कर सकते हो!",
+      "cap": "lekin apne emotions ko zaroor kar sakte ho.",
+      "hl": [
+        "emotions"
+      ]
+    }
   ],
   "voice_settings": {
-    "stability": 0.45,
+    "stability": 0.5,
     "similarity_boost": 0.85,
-    "style": 0.45,
+    "style": 0.35,
     "use_speaker_boost": true,
     "speed": 1.0
   },
   "sfx": "minimal",
-  "logo_bg": "black"
+  "logo_bg": "black",
+  "max_gap": 0.12,
+  "music_drop": 18.55,
+  "mix_voice": 0.7,
+  "mix_music": 0.2,
+  "mix_sfx": 0.4,
+  "music_post": 1.0,
+  "end_fade": 0.3
 }

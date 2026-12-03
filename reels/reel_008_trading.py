@@ -15,6 +15,7 @@ import sys
 import numpy as np
 from PIL import Image, ImageDraw
 
+from reel_005_limit import ASR, load_audio, lufs
 from make_explainer import (FPS, GRAY, H, INK, LIGHT, MUTED, PUNCT, RED, ROOT, WHITE, W, caption_sprite,
                             card_base, chunk_words, circle_sprite, clamp01, ease_back, ease_in, ease_in_out,
                             ease_out, font, make_bg, marquee_strip, place_card, put_text, stamp, with_alpha)
@@ -447,36 +448,59 @@ def main(spec_path):
         os.remove(out) if os.path.exists(out) else None
         return
 
-    # audio: voice + a whisper of whooshes and a soft logo hit (no music, like reel 003)
-    final = os.path.join(bdir, f"{spec['id']}.mp4")
-    ASR = 48000
+    # audio: quiet music bed under the voice until the logo, full-level music on the AJEX card,
+    # short fade at the very end (same mix as reel 007)
+    n = int(dur * ASR)
+    tt = np.arange(n) / ASR
+    vtmp = os.path.join(bdir, "voice_eq.wav")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(adir, "voice.wav"), "-af",
+                    "highpass=f=80,equalizer=f=250:t=q:w=1.0:g=-2.5,equalizer=f=3200:t=q:w=1.2:g=3,"
+                    "treble=g=2:f=9000,deesser=i=0.3,"
+                    "acompressor=threshold=-22dB:ratio=3:attack=5:release=90:makeup=2",
+                    "-ar", str(ASR), "-ac", "1", vtmp], check=True)
+    voice = np.zeros(n, np.float32)
+    v = load_audio(vtmp)[:n]
+    voice[:len(v)] = v
+    os.remove(vtmp)
+    mv, mm, ms = spec.get("mix_voice", 0.7), spec.get("mix_music", 0.2), spec.get("mix_sfx", 0.4)
+    voice *= 10 ** ((-16 - lufs(voice)) / 20)
 
-    def load(path):
-        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "f32le", "-ac", "1", "-ar", str(ASR),
-                              "pipe:1"], capture_output=True, check=True).stdout
-        return np.frombuffer(raw, np.float32).copy()
+    music = np.zeros(n, np.float32)
+    if spec.get("music"):
+        mu = load_audio(os.path.join(ROOT, spec["music"]), offset=spec["music_drop"] - logo_in, duration=dur)[:n]
+        music[:len(mu)] = mu
+        music *= np.clip(tt / 0.6, 0, 1)
+    i_drop = int(logo_in * ASR)
+    bed_l = lufs(music[:i_drop - int(0.1 * ASR)]) if spec.get("music") else 0
+    bed = music * 10 ** ((-16 - bed_l) / 20) if spec.get("music") else music
 
-    mix = np.zeros(int(dur * ASR) + ASR, np.float32)
-    v = load(os.path.join(adir, "voice.wav"))
-    mix[:len(v)] += v
-    for at, name, gain in sfx_events:
-        s = load(os.path.join(ROOT, "assets", "sfx", f"{name}.mp3"))
-        s = s / (np.max(np.abs(s)) or 1.0) * gain
+    sfx = np.zeros(n, np.float32)
+    for at, name, g in sfx_events:
+        s = load_audio(os.path.join(ROOT, "assets", "sfx", f"{name}.mp3"))
+        s = s / (np.max(np.abs(s)) or 1.0) * g
         i = max(0, int(at * ASR))
-        n = min(len(s), len(mix) - i)
-        mix[i:i + n] += s[:n]
-    mix = mix[:int(dur * ASR)]
-    mix /= max(1.0, float(np.max(np.abs(mix))) / 0.95)
-    wav = os.path.join(bdir, "mix.f32")
-    mix.tofile(wav)
+        k = min(len(s), n - i)
+        sfx[i:i + k] += s[:k]
+    if np.max(np.abs(sfx)) > 0:
+        sfx *= np.max(np.abs(voice)) / np.max(np.abs(sfx))
+
+    pre = mv * voice + mm * bed + ms * sfx
+    pre *= 10 ** ((spec.get("loudness", -13) - lufs(pre[:i_drop])) / 20)
+    if spec.get("music"):
+        xf = np.clip((tt - (logo_in - 0.03)) / 0.06, 0, 1)
+        full = music * (spec.get("music_post", 1.0) * 0.87 / max(1.0, float(np.max(np.abs(music[i_drop:])))))
+        mix = pre * (1 - xf) + full * xf
+    else:
+        mix = pre
+    mix *= np.clip((dur - tt) / spec.get("end_fade", 0.3), 0, 1)
+    raw = os.path.join(bdir, "mix.f32")
+    mix.astype(np.float32).tofile(raw)
+    final = os.path.join(bdir, f"{spec['id']}.mp4")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out, "-f", "f32le", "-ar", str(ASR), "-ac", "1",
-                    "-i", wav, "-filter_complex",
-                    "[1:a]acompressor=threshold=-24dB:ratio=3:attack=4:release=80:makeup=2,"
-                    f"loudnorm=I={spec.get('loudness', -10)}:TP=-0.5:LRA=6,"
-                    "alimiter=limit=0.9:attack=2:release=40:level=disabled[a]",
-                    "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                    "-i", raw, "-filter_complex", "[1:a]alimiter=limit=0.87:attack=1:release=50:level=disabled[a]",
+                    "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k",
                     "-ar", "48000", "-shortest", "-movflags", "+faststart", final], check=True)
-    os.remove(wav)
+    os.remove(raw)
     os.remove(out)
     print("done ->", final)
 
