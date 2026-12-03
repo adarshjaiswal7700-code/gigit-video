@@ -1,0 +1,44 @@
+{
+  "id": "008-trading-emotions-16x9",
+  "title": "Trading emotions control (16:9 explainer, white theme)",
+  "audio_from": "008-trading-emotions-16x9",
+  "person": "assets/person-cutout.png",
+  "logo": "assets/ajex-logo.png",
+  "brand": "AJEX",
+  "marquee": [
+    "CHART NAHI · EMOTIONS",
+    "FEAR",
+    "GREED",
+    "REVENGE TRADE",
+    "MARKET",
+    "EMOTIONS · CONTROL",
+    "AJEX"
+  ],
+  "voice_id": "CwC6av1rPz6HaAYIqx5i",
+  "model_id": "eleven_v4",
+  "single_take": true,
+  "music": false,
+  "lines": [
+    {"tts": "[serious] Trading में पैसा chart से नहीं, emotions से डूबता है!",
+     "cap": "Trading mein paisa chart se nahi, emotions se doobta hai.", "hl": ["emotions"]},
+    {"tts": "Fear में तुम जल्दी exit करते हो,",
+     "cap": "Fear mein tum jaldi exit karte ho,", "hl": ["fear"]},
+    {"tts": "और greed में stop loss हटा देते हो।",
+     "cap": "aur greed mein stop loss hata dete ho.", "hl": ["greed"]},
+    {"tts": "[serious] Loss के बाद revenge trade मत करो!",
+     "cap": "Loss ke baad revenge trade mat karo.", "hl": ["revenge", "trade"]},
+    {"tts": "Market को तुम control नहीं कर सकते,",
+     "cap": "Market ko tum control nahi kar sakte,", "hl": ["control"]},
+    {"tts": "लेकिन अपने emotions को ज़रूर कर सकते हो!",
+     "cap": "lekin apne emotions ko zaroor kar sakte ho.", "hl": ["emotions"]}
+  ],
+  "voice_settings": {
+    "stability": 0.45,
+    "similarity_boost": 0.85,
+    "style": 0.45,
+    "use_speaker_boost": true,
+    "speed": 1.0
+  },
+  "sfx": "minimal",
+  "logo_bg": "black"
+}
