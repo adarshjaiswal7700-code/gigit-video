@@ -1,0 +1,5 @@
+node_modules/
+out/chunk*.mp4
+out/log*.txt
+out/concat.txt
+audio/v2/

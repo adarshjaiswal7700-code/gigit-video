@@ -1,0 +1,591 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>VyaparIQ Launch Film</title>
+<style>
+:root{
+  --bg:#06080C; --ink:#F5F2EA; --muted:#8C95A8; --dim:#4A5263;
+  --gold:#FFB547; --saffron:#FF8A3D; --green:#2EE59D; --red:#FF5A5F;
+  --blue:#5B8CFF; --violet:#9B6BFF; --card:#10141C; --line:#1E2533;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+body{font-family:"Inter Display","Inter",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden;overflow:hidden}
+.abs{position:absolute}
+.k{font-weight:900;letter-spacing:-0.035em;line-height:0.98}
+.hl-gold{color:var(--gold)} .hl-green{color:var(--green)} .hl-red{color:var(--red)}
+.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.65) 100%);z-index:50}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:60}
+.chip{display:inline-flex;align-items:center;gap:12px;padding:12px 22px;border-radius:999px;font:700 26px Inter;letter-spacing:.02em}
+.card{background:linear-gradient(180deg,#141a25,#0d1119);border:1px solid #232b3b;border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+
+/* ---------- S1 night desk ---------- */
+#s1{background:radial-gradient(1200px 800px at 20% 0%,#3a2a14 0%,#1a130b 35%,#07080b 75%)}
+.bill{position:absolute;width:300px;height:380px;background:#EFE8D8;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.6);padding:28px 26px;color:#3b3328;font-family:Inter}
+.bill h5{font:800 20px Inter;letter-spacing:.12em;margin-bottom:6px}
+.bill .no{font:500 14px Inter;color:#7d7262;margin-bottom:18px}
+.bill .row{display:flex;justify-content:space-between;font:500 16px Inter;border-bottom:1px dashed #c9bea8;padding:9px 0}
+.bill .tot{display:flex;justify-content:space-between;font:800 22px Inter;padding-top:16px}
+.bill .stamp{position:absolute;right:20px;bottom:26px;border:4px solid #d23c3c;color:#d23c3c;font:900 24px Inter;padding:4px 12px;transform:rotate(-14deg);letter-spacing:.08em;border-radius:6px;opacity:.85}
+#clock{left:120px;top:70px;z-index:5;font-size:96px !important;font:300 120px "Inter Display";letter-spacing:-.03em;color:#ffd9a0;text-shadow:0 0 40px rgba(255,170,60,.45)}
+#clock small{font-size:46px;font-weight:600;margin-left:10px}
+#s1dark{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,8,12,.96) 0%,rgba(6,8,12,.85) 48%,rgba(6,8,12,.15) 72%,rgba(6,8,12,0) 85%)}
+.s1line{position:absolute;left:120px;font-size:92px;opacity:0;z-index:6}
+.macro{position:absolute;inset:0;opacity:0;display:flex;align-items:center;justify-content:center;z-index:40;background:#05070a}
+.macro .frame{position:relative;width:1500px;height:820px;border-radius:24px;overflow:hidden}
+.macro .tag{position:absolute;left:60px;bottom:50px;font:800 44px "Inter Display";letter-spacing:.06em}
+
+/* ---------- S2 reports ---------- */
+#s2{background:radial-gradient(1000px 700px at 50% 40%,#151b29 0%,#07090d 70%)}
+.sheet{position:absolute;background:#f4f6f8;border-radius:10px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.sheet .bar{height:34px;background:#1f7a45;display:flex;align-items:center;padding-left:14px;font:700 15px Inter;color:#fff}
+.sheet table{border-collapse:collapse;font:500 12px Inter;color:#333}
+.sheet td{border:1px solid #d6dbe1;padding:3px 8px;min-width:70px;height:20px}
+.sheet tr:first-child td{background:#e8ecf0;font-weight:700}
+.chartbox{position:absolute;background:#fff;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.6);padding:16px}
+.chartbox .t{font:700 14px Inter;color:#555;margin-bottom:8px}
+#bin{right:120px;bottom:90px;width:150px;height:170px;opacity:0}
+.s2t{position:absolute;left:0;right:0;text-align:center;opacity:0}
+
+/* ---------- S3 hero ---------- */
+#s3{background:radial-gradient(1100px 800px at 50% 50%,#121a33 0%,#070912 60%,#05060a 100%)}
+#core{position:absolute;left:960px;top:540px;width:0;height:0}
+.ring{position:absolute;border-radius:50%;border:2px solid rgba(155,107,255,.45);transform:translate(-50%,-50%)}
+.orb{position:absolute;width:220px;height:220px;border-radius:50%;transform:translate(-50%,-50%);
+  background:radial-gradient(circle at 35% 30%,#fff 0%,#ffd38a 12%,#ff9a3d 35%,#9b6bff 70%,#3b2a8a 100%);
+  box-shadow:0 0 80px 20px rgba(255,160,70,.45),0 0 200px 60px rgba(155,107,255,.35)}
+.orb-label{position:absolute;transform:translate(-50%,-50%);font:900 46px "Inter Display";color:#1a1030;letter-spacing:-.02em}
+#tallyTile{position:absolute;width:250px;height:250px;border-radius:44px;background:linear-gradient(160deg,#1d2a4a,#101a33);border:2px solid #3a4f86;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#tallyTile b{font:800 64px Inter;color:#dfe8ff;letter-spacing:-.02em}
+#tallyTile span{font:600 20px Inter;color:#8fa3d6;letter-spacing:.14em;margin-top:6px}
+.node{position:absolute;width:250px;transform:translate(-50%,-50%);text-align:center;opacity:0}
+.node .ic{width:120px;height:120px;margin:0 auto 14px;border-radius:32px;display:flex;align-items:center;justify-content:center;background:#121828;border:2px solid #2a3350}
+.node .lb{font:800 34px "Inter Display";letter-spacing:-.01em}
+.node .sb{font:600 20px Inter;color:var(--muted);margin-top:4px;letter-spacing:.06em;text-transform:uppercase}
+#streams{position:absolute;inset:0}
+#s3title{position:absolute;left:0;right:0;top:760px;text-align:center}
+.tag2{position:absolute;padding:20px 28px;border-radius:20px;font:800 34px "Inter Display";opacity:0;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+
+/* ---------- S4 morning ---------- */
+#s4{background:linear-gradient(170deg,#ffcf9a 0%,#f7a974 28%,#6f5a8c 70%,#2b2c4a 100%)}
+#sun{position:absolute;left:1500px;top:120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,#fff6d8 0%,#ffd88a 40%,rgba(255,190,110,0) 70%)}
+#phone{position:absolute;left:820px;top:110px;width:400px;height:820px;border-radius:58px;background:#0b0d12;border:10px solid #1c1f27;box-shadow:0 40px 100px rgba(20,10,30,.6);overflow:hidden}
+#screen{position:absolute;inset:0;background:linear-gradient(180deg,#0e1a2b,#0a0f18);opacity:.15}
+#ptime{position:absolute;top:90px;left:0;right:0;text-align:center;font:200 110px "Inter Display";letter-spacing:-.04em;color:#fff}
+#pdate{position:absolute;top:220px;left:0;right:0;text-align:center;font:500 24px Inter;color:#c9d3e6}
+#notif{position:absolute;left:18px;right:18px;top:300px;background:rgba(255,255,255,.92);border-radius:24px;padding:18px 20px;color:#111;opacity:0}
+#notif .app{display:flex;align-items:center;gap:10px;font:600 16px Inter;color:#555;margin-bottom:8px}
+#notif .app i{width:26px;height:26px;border-radius:8px;background:#25D366;display:inline-block}
+#notif b{font:800 22px Inter;display:block;margin-bottom:4px}
+#notif p{font:500 18px Inter;color:#333;line-height:1.35}
+.acard{position:absolute;left:1160px;width:700px;padding:24px 28px;border-radius:24px;background:rgba(12,15,22,.92);border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 30px 70px rgba(10,5,25,.55),0 0 0 1px rgba(255,255,255,.04);opacity:0;display:flex;gap:22px;align-items:center}
+.acard .dot{flex:none;width:78px;height:78px;border-radius:22px;display:flex;align-items:center;justify-content:center}
+.acard h6{font:800 31px "Inter Display";letter-spacing:-.01em}
+.acard p{font:600 22px Inter;color:#aab3c5;margin-top:4px}
+#s4head{position:absolute;left:110px;top:150px;width:720px}
+.bul{font:800 40px "Inter Display";letter-spacing:-.02em;color:#1d1530;opacity:0;margin-top:26px;display:flex;gap:18px;align-items:center}
+.bul i{flex:none;width:18px;height:18px;border-radius:50%;background:#1d1530}
+#cup{position:absolute;left:470px;top:690px}
+.steam{position:absolute;width:26px;height:120px;border-radius:50%;border-left:6px solid rgba(255,255,255,.55);filter:blur(3px)}
+
+/* ---------- S5 split ---------- */
+#s5{background:#07090d}
+.half{position:absolute;top:0;bottom:0;width:960px;overflow:hidden}
+#left5{left:0;background:radial-gradient(800px 700px at 40% 40%,#0f2a1e,#07100c 70%)}
+#right5{left:960px;background:radial-gradient(800px 700px at 60% 40%,#1d1640,#0a0816 70%)}
+#divider{position:absolute;left:958px;top:0;width:4px;height:1080px;background:linear-gradient(180deg,transparent,#ffb547,transparent);opacity:.8}
+.h5t{position:absolute;left:80px;top:80px;font-size:78px}
+.sub5{position:absolute;left:80px;top:176px;font:600 30px Inter;color:#b5bfd0}
+.bubble{position:absolute;border-radius:26px;padding:22px 26px;font:500 26px Inter;line-height:1.35;opacity:0}
+.out{background:#1f5c45;color:#eafff4;border-bottom-right-radius:8px}
+.inb{background:#1c2130;color:#e8ecf5;border-bottom-left-radius:8px}
+.upi{display:inline-flex;margin-top:14px;background:#2EE59D;color:#05281a;font:800 24px Inter;padding:12px 20px;border-radius:14px;gap:10px;align-items:center}
+#invoice{position:absolute;left:80px;top:690px;width:800px;height:230px;opacity:0}
+#invoice .inner{position:absolute;inset:0;border-radius:26px;padding:30px 36px;background:#121721;border:2px solid #FF5A5F;transition:none}
+#invoice .lbl{font:600 22px Inter;color:#8c95a8;letter-spacing:.1em}
+#invoice .amt{font:900 72px "Inter Display";letter-spacing:-.03em;margin-top:6px}
+#invoice .st{position:absolute;right:36px;top:40px;font:900 40px "Inter Display";padding:12px 22px;border-radius:14px;letter-spacing:.04em}
+#mic{position:absolute;left:1440px;top:330px;width:140px;height:140px;margin-left:-70px;border-radius:50%;background:linear-gradient(160deg,#9b6bff,#5b3fd0);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 0 rgba(155,107,255,.5)}
+#wave{position:absolute;left:1180px;top:500px;width:520px;height:90px;display:flex;gap:8px;align-items:center;justify-content:center}
+#wave i{display:block;width:10px;border-radius:6px;background:#b79bff;height:10px}
+#timer{position:absolute;left:1700px;top:360px;font:800 30px Inter;color:#b79bff;opacity:0}
+
+/* ---------- S6 transformation ---------- */
+#s6{background:radial-gradient(1200px 800px at 50% 30%,#0f2a20 0%,#07100c 55%,#05070a 100%)}
+.stat{position:absolute;top:90px;width:540px;height:270px;padding:34px 36px;opacity:0}
+.stat .big{font:900 92px "Inter Display";letter-spacing:-.04em;line-height:1}
+.stat .cap{font:700 32px "Inter Display";margin-top:14px;color:#d5dbe6;letter-spacing:-.01em}
+.vis{position:absolute;top:420px;width:540px;height:560px;padding:30px;opacity:0}
+.vis h4{font:700 22px Inter;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.box{position:absolute;width:96px;height:80px;border-radius:8px;background:linear-gradient(160deg,#c6925a,#9c6b3a);border:2px solid #7a4f28}
+.box:after{content:"";position:absolute;left:40px;top:0;width:16px;height:100%;background:rgba(255,230,190,.35)}
+
+/* ---------- S7 CTA ---------- */
+#s7{background:#040507}
+#logo{position:absolute;left:960px;top:400px;transform:translate(-50%,-50%);display:flex;align-items:center;gap:34px}
+#logo .mark{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0%,#ffd38a 14%,#ff9a3d 38%,#9b6bff 75%,#3b2a8a 100%);box-shadow:0 0 70px 14px rgba(255,160,70,.4),0 0 160px 50px rgba(155,107,255,.3)}
+#logo .word{font:900 150px "Inter Display";letter-spacing:-.05em;line-height:1}
+#logo .word span{background:linear-gradient(90deg,#FFB547,#FF8A3D 40%,#9B6BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+#by{position:absolute;left:0;right:0;top:500px;text-align:center;font:600 26px Inter;letter-spacing:.32em;color:#7d879b;opacity:0}
+#tagline{position:absolute;left:0;right:0;top:580px;text-align:center;font-size:72px}
+#cta{position:absolute;left:960px;top:780px;transform:translate(-50%,-50%);padding:30px 56px;border-radius:999px;background:linear-gradient(90deg,#FFB547,#FF8A3D);color:#1a0f02;font:900 44px "Inter Display";letter-spacing:-.01em;opacity:0;white-space:nowrap}
+#ctaRing{position:absolute;left:960px;top:780px;width:760px;height:124px;border-radius:999px;border:3px solid #FFB547;transform:translate(-50%,-50%);opacity:0}
+#check{position:absolute;left:0;right:0;top:880px;text-align:center;font:700 34px Inter;color:#e7e3d8;opacity:0}
+#url{position:absolute;left:0;right:0;top:950px;text-align:center;font:600 30px Inter;color:#8c95a8;letter-spacing:.06em;opacity:0}
+#url b{color:#FFB547}
+
+#wm{position:absolute;right:56px;top:46px;z-index:55;display:flex;align-items:center;gap:12px;opacity:0;font:900 30px "Inter Display";letter-spacing:-.03em}
+#wm i{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffb547 30%,#9b6bff 80%)}
+#wm span{color:#FFB547}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- ================= S1 ================= -->
+<div class="scene" id="s1">
+  <div id="bills"></div>
+  <div id="clock" class="abs">9:00<small>PM</small></div>
+  <div id="s1dark"></div>
+  <div class="s1line k" id="l1a" style="top:300px;font-size:76px;color:#e9e2d2">Abhi bhi Tally sirf<br>accounting ke liye?</div>
+  <div class="s1line k" id="l1b" style="top:250px">Sales ho rahi hai.</div>
+  <div class="s1line k" id="l1c" style="top:370px">Business bhi badh raha hai.</div>
+  <div class="s1line k" id="l1d" style="top:500px;font-size:110px">Par <span class="hl-gold">paisa</span> kahan<br>phansa hai?</div>
+  <div class="s1line k" id="l1e" style="top:360px;font-size:104px">Tally mein hisaab hai.<br><span class="hl-gold">Par jawab nahi.</span></div>
+
+  <div class="macro" id="m1"><div class="frame" style="background:linear-gradient(160deg,#0f1b2d,#0a111d)">
+    <div class="abs" style="left:80px;top:70px;font:700 28px Inter;color:#7f93b8;letter-spacing:.14em">SALES • THIS MONTH</div>
+    <div class="abs" style="left:80px;top:120px;font:900 130px 'Inter Display';letter-spacing:-.04em;color:#e9f0ff">₹12.4L <span style="color:#2EE59D;font-size:80px">▲ 18%</span></div>
+    <div class="abs" id="m1bars" style="left:80px;right:80px;bottom:120px;height:360px;display:flex;align-items:flex-end;gap:26px"></div>
+  </div></div>
+  <div class="macro" id="m2"><div class="frame" style="background:linear-gradient(180deg,#2a2218,#15110c)">
+    <div id="shelf" class="abs" style="inset:0"></div>
+    <div class="tag" style="color:#ffcf8a">GODOWN • 214 DIN SE NAHI BIKA</div>
+  </div></div>
+  <div class="macro" id="m3"><div class="frame" style="background:#EFE8D8">
+    <div class="abs" style="left:80px;top:60px;font:800 40px Inter;color:#3b3328;letter-spacing:.1em">PARTY LEDGER — OUTSTANDING</div>
+    <div class="abs" id="ledger" style="left:80px;right:80px;top:140px"></div>
+    <div class="abs" style="right:120px;bottom:90px;border:8px solid #d23c3c;color:#d23c3c;font:900 96px Inter;padding:6px 30px;transform:rotate(-12deg);letter-spacing:.06em;border-radius:12px">OVERDUE</div>
+  </div></div>
+</div>
+
+<!-- ================= S2 ================= -->
+<div class="scene" id="s2">
+  <div id="clutter"></div>
+  <svg id="bin" class="abs" viewBox="0 0 150 170"><g fill="none" stroke="#9aa4b8" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M20 40h110"/><path d="M55 40V22h40v18"/><path d="M32 40l10 115h66l10-115"/><path d="M62 65v65M88 65v65"/></g></svg>
+  <div class="s2t k" id="t2a" style="top:300px;font-size:130px">50 Charts nahi chahiye.</div>
+  <div class="s2t k" id="t2b" style="top:450px;font-size:130px"><span class="hl-green">Bank mein Cash</span> chahiye.</div>
+  <div class="s2t" id="t2c" style="top:660px;font:700 46px 'Inter Display';color:#aeb7c8;letter-spacing:-.01em">Reports se ghar nahi chalta, boss —</div>
+  <div class="s2t k" id="t2d" style="top:730px;font-size:92px;color:var(--gold)">decisions se chalta hai!</div>
+</div>
+
+<!-- ================= S3 ================= -->
+<div class="scene" id="s3">
+  <svg id="streams" viewBox="0 0 1920 1080"></svg>
+  <div id="tallyTile"><b>Tally</b><span>YOUR BOOKS</span></div>
+  <div id="core">
+    <div class="ring" id="r1" style="width:330px;height:330px"></div>
+    <div class="ring" id="r2" style="width:440px;height:440px;border-style:dashed;border-color:rgba(255,181,71,.35)"></div>
+    <div class="ring" id="r3" style="width:560px;height:560px;border-color:rgba(91,140,255,.25)"></div>
+    <div class="ring" id="scan" style="width:240px;height:240px;border:4px solid rgba(255,181,71,.9);opacity:0"></div>
+    <div class="orb" id="orb"></div>
+    <div class="orb-label" id="orbLabel">IQ</div>
+  </div>
+  <div id="nodes"></div>
+  <div id="s3title">
+    <div class="k" id="meet" style="font-size:130px;opacity:0">MEET VYAPAR<span class="hl-gold">IQ</span>.</div>
+    <div id="brain" style="font:700 54px 'Inter Display';color:#c9d0e0;margin-top:18px;opacity:0;letter-spacing:-.01em">Aapke Tally ka <span class="hl-gold">AI Brain.</span></div>
+  </div>
+  <div id="agentsLbl" style="position:absolute;left:0;right:0;top:985px;text-align:center;font:700 30px Inter;letter-spacing:.3em;color:#8c95a8;opacity:0">5 SPECIALIZED AI AGENTS</div>
+  <div class="tag2" id="tagBad" style="left:1270px;top:860px;background:#2a0f12;border:2px solid #FF5A5F;color:#ffb3b5">Dikkat: ₹4.2L phansa hai</div>
+  <div class="tag2" id="tagGood" style="left:1270px;top:960px;background:#0b2a1e;border:2px solid #2EE59D;color:#b9ffe0">Next step: Vasooli shuru karein</div>
+</div>
+
+<!-- ================= S4 ================= -->
+<div class="scene" id="s4">
+  <div id="sun"></div>
+  <div id="s4head">
+    <div class="k" style="font-size:44px;color:#3a2440;letter-spacing:.02em;font-weight:800" id="s4time">08:30 AM</div>
+    <div class="k" style="font-size:100px;color:#1d1530;margin-top:8px" id="s4title">AAJ KA<br>GAME PLAN</div>
+    <div class="bul" id="b1"><i></i>Kisse vasooli karni hai</div>
+    <div class="bul" id="b2"><i></i>Kaunsa maal nikalna hai</div>
+    <div class="bul" id="b3"><i></i>Kahan munafa leak ho raha hai</div>
+  </div>
+  <svg id="cup" width="300" height="300" viewBox="0 0 300 300">
+    <ellipse cx="150" cy="268" rx="140" ry="24" fill="#f3ece2"/><ellipse cx="150" cy="262" rx="110" ry="16" fill="#e2d8ca"/>
+    <path d="M50 120 h200 l-18 130 a20 20 0 0 1 -20 16 h-124 a20 20 0 0 1 -20 -16z" fill="#fbf7f1"/>
+    <path d="M250 145 c50 0 50 70 -8 70" fill="none" stroke="#fbf7f1" stroke-width="18"/>
+    <ellipse cx="150" cy="120" rx="100" ry="18" fill="#b8763d"/><ellipse cx="150" cy="120" rx="100" ry="18" fill="none" stroke="#efe4d4" stroke-width="5"/>
+    <path d="M70 175 h160" stroke="#e7a24a" stroke-width="10"/>
+  </svg>
+  <div class="steam" id="st1" style="left:560px;top:600px"></div>
+  <div class="steam" id="st2" style="left:610px;top:585px"></div>
+  <div class="steam" id="st3" style="left:660px;top:605px"></div>
+  <div id="phone">
+    <div id="screen"></div>
+    <div id="ptime">08:30</div>
+    <div id="pdate">Thursday, 3 December</div>
+    <div id="notif"><div class="app"><i></i>WhatsApp • VyaparIQ</div><b>Aaj ka Game Plan ready ☀️</b><p>3 kaam jo aaj aapka cash aur margin badhayenge.</p></div>
+  </div>
+  <div class="acard" id="c1" style="top:330px"><div class="dot" style="background:#3a1214"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FF5A5F" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+    <div><h6>Gupta Traders: <span class="hl-red">₹4.2L overdue</span></h6><p>Aaj reminder bhejein → vasooli</p></div></div>
+  <div class="acard" id="c2" style="top:490px"><div class="dot" style="background:#3a2a10"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFB547" stroke-width="2.4" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div>
+    <div><h6>12 dead items: <span class="hl-gold">₹5.8L cash free</span></h6><p>Scheme lagao, godown khali karo</p></div></div>
+  <div class="acard" id="c3" style="top:650px"><div class="dot" style="background:#102a20"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#2EE59D" stroke-width="2.4" stroke-linecap="round"><path d="M4 4l16 16"/><circle cx="12" cy="12" r="9"/></svg></div>
+    <div><h6>2 loss-making bills <span class="hl-green">abhi rokein</span></h6><p>Margin leak band, munafa safe</p></div></div>
+</div>
+
+<!-- ================= S5 ================= -->
+<div class="scene" id="s5">
+  <div class="half" id="left5">
+    <div class="h5t k">Bina Jhijhak <span class="hl-green">Vasooli.</span></div>
+    <div class="sub5">Polite WhatsApp &amp; AI Voice Follow-ups.</div>
+    <div class="bubble out" id="msg1" style="left:200px;top:270px;width:680px">Namaste Gupta ji 🙏 Invoice #2291 ka ₹2,50,000 payment due hai. Ek tap mein pay karein:<br><span class="upi">₹ Pay via UPI →</span></div>
+    <div class="bubble inb" id="msg2" style="left:80px;top:530px;width:560px;display:flex;align-items:center;gap:16px"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2EE59D" stroke-width="2.2" stroke-linecap="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>AI voice call: “Ji, aaj shaam tak kar deta hoon.”</div>
+    <div id="invoice"><div class="inner" id="invInner">
+      <div class="lbl">INVOICE #2291 • GUPTA TRADERS</div>
+      <div class="amt">₹2,50,000</div>
+      <div class="st" id="invSt" style="background:#3a1214;color:#FF5A5F">OVERDUE</div>
+    </div></div>
+  </div>
+  <div class="half" id="right5">
+    <div class="h5t k" style="left:80px">Saras AI <span style="color:#b79bff">Strategist.</span></div>
+    <div class="sub5">Poochiye kuch bhi. Jawab 2 second mein.</div>
+  </div>
+  <div id="mic"><svg width="62" height="62" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+  <div id="timer">0.0s</div>
+  <div id="wave"></div>
+  <div class="bubble out" id="q5" style="left:1100px;top:630px;width:740px;background:#3b2a7a;color:#f1ebff">“Saras, <span id="qtext"></span>”</div>
+  <div class="bubble inb" id="a5" style="left:1040px;top:790px;width:820px;border:1px solid #3d3470">
+    <div style="font:800 34px 'Inter Display';color:#fff">Basmati Rice 25kg — <span class="hl-green">₹3.1L profit</span></div>
+    <div style="font:500 22px Inter;color:#a99fd0;margin-top:6px">22% margin • is quarter • live from Tally</div></div>
+  <div id="divider"></div>
+</div>
+
+<!-- ================= S6 ================= -->
+<div class="scene" id="s6">
+  <div class="stat card" id="st1c" style="left:90px"><div class="big hl-green">100%</div><div class="cap">Read-Only &amp; Safe.<br><span style="color:#8c95a8;font-weight:600;font-size:26px">Tally mein zero entry change</span></div></div>
+  <div class="stat card" id="st2c" style="left:690px"><div class="big" style="color:#FFB547"><span id="days">0</span> Din</div><div class="cap">Tez Cash Recovery.</div></div>
+  <div class="stat card" id="st3c" style="left:1290px"><div class="big hl-green">₹<span id="lakh">0.0</span>L+</div><div class="cap">Cash Unlock.</div></div>
+
+  <div class="vis card" id="v1" style="left:90px"><h4>Godown</h4><div id="godown" class="abs" style="left:30px;right:30px;top:80px;bottom:30px"></div>
+    <div id="zeroDead" class="abs" style="left:0;right:0;bottom:60px;text-align:center;font:900 54px 'Inter Display';color:#2EE59D;opacity:0">ZERO dead stock</div></div>
+  <div class="vis card" id="v2" style="left:690px"><h4>Bank Balance</h4>
+    <div class="abs" style="left:30px;top:76px;font:900 64px 'Inter Display';letter-spacing:-.03em">₹<span id="bal">6.2</span>L</div>
+    <svg class="abs" style="left:30px;top:190px" width="480" height="330" viewBox="0 0 480 330">
+      <defs><linearGradient id="gfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2EE59D" stop-opacity=".45"/><stop offset="1" stop-color="#2EE59D" stop-opacity="0"/></linearGradient>
+      <clipPath id="clipG"><rect id="clipR" x="0" y="0" width="0" height="330"/></clipPath></defs>
+      <g stroke="#1e2533" stroke-width="2"><path d="M0 82h480M0 164h480M0 246h480"/></g>
+      <g clip-path="url(#clipG)">
+        <path d="M0 300 C60 295 90 280 140 262 S230 235 270 190 S360 120 400 80 S450 40 480 22 L480 330 L0 330Z" fill="url(#gfill)"/>
+        <path d="M0 300 C60 295 90 280 140 262 S230 235 270 190 S360 120 400 80 S450 40 480 22" fill="none" stroke="#2EE59D" stroke-width="6" stroke-linecap="round"/>
+      </g></svg></div>
+  <div class="vis card" id="v3" style="left:1290px"><h4>6:00 PM • Health Score</h4>
+    <svg class="abs" style="left:70px;top:110px" width="400" height="260" viewBox="0 0 400 260">
+      <path d="M40 220 A160 160 0 0 1 360 220" fill="none" stroke="#1e2533" stroke-width="30" stroke-linecap="round"/>
+      <path id="gauge" d="M40 220 A160 160 0 0 1 360 220" fill="none" stroke="#2EE59D" stroke-width="30" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+      <text id="score" x="200" y="205" text-anchor="middle" font-family="Inter Display" font-weight="900" font-size="96" fill="#fff">0</text></svg>
+    <div class="abs" style="left:0;right:0;top:400px;text-align:center;font:800 40px 'Inter Display';color:#2EE59D">Business: Healthy ✓</div>
+    <div class="abs" style="left:0;right:0;top:460px;text-align:center;font:600 24px Inter;color:#8c95a8">Ab time pe ghar chaliye.</div></div>
+</div>
+
+<!-- ================= S7 ================= -->
+<div class="scene" id="s7">
+  <div id="logo"><div class="mark" id="lmark"></div><div class="word" id="lword">Vyapar<span>IQ</span></div></div>
+  <div id="by">BY SARASNOVA</div>
+  <div id="tagline" class="k"><span id="tg1" style="opacity:0;display:inline-block">Andaza Chhodiye.</span> <span id="tg2" class="hl-gold" style="opacity:0;display:inline-block">Growth Pakadiye.</span></div>
+  <div id="ctaRing"></div>
+  <div id="cta">Connect Tally in 60 Seconds →</div>
+  <div id="check">Free 2-Minute Business Health Check</div>
+  <div id="url"><b>vyapariq.in</b> &nbsp;|&nbsp; @VyaparIQ</div>
+</div>
+
+<div id="wm"><i></i>Vyapar<span>IQ</span></div>
+<div class="vignette"></div>
+<div id="flash"></div>
+</div>
+
+<script src="../node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+// ---------- timing (seconds) ----------
+const S = {s1:0, s2:8.2, s3:17.15, s4:31.2, s5:42.1, s6:52.9, s7:62.5, end:73.0};
+const V = {v1:0.6, v2:8.35, v3:17.6, v4:31.5, v5:42.3, v6:53.1, v7:62.9};
+const $ = s => document.querySelector(s);
+const tl = gsap.timeline({paused:true, defaults:{ease:"power3.out"}});
+const E = (h)=>{const d=document.createElement('div');d.innerHTML=h.trim();return d.firstChild;};
+
+function showScene(id, t0, t1, fadeIn=0.35, fadeOut=0.3){
+  const el = '#'+id;
+  tl.set(el,{visibility:'visible'}, t0);
+  tl.fromTo(el,{opacity:0},{opacity:1,duration:fadeIn,ease:'none',immediateRender:false}, t0);
+  tl.to(el,{opacity:0,duration:fadeOut,ease:'none'}, t1-fadeOut);
+  tl.set(el,{visibility:'hidden'}, t1);
+}
+function flash(t, peak=0.9, dur=0.35){ tl.set('#flash',{opacity:peak},t); tl.to('#flash',{opacity:0,duration:dur,ease:'power2.out'},t+0.02); }
+function inUp(sel,t,dur=0.6,y=60){ tl.fromTo(sel,{opacity:0,y:y},{opacity:1,y:0,duration:dur,immediateRender:false},t); }
+function out(sel,t,dur=0.35,y=-30){ tl.to(sel,{opacity:0,y:y,duration:dur,ease:'power2.in'},t); }
+function pop(sel,t,dur=0.55,from=0.6){ tl.fromTo(sel,{opacity:0,scale:from},{opacity:1,scale:1,duration:dur,ease:'back.out(1.8)',immediateRender:false},t); }
+
+// ================= S1 =================
+(function(){
+  const bills = $('#bills');
+  const spots = [[1270,60,-12],[1450,40,8],[1640,250,-6],[1310,380,14],[1520,500,-18],[1230,600,6],[1680,660,10],[1330,720,-4],[1240,830,-15],[1560,850,5]];
+  const amts=['₹48,500','₹1,12,000','₹22,750','₹3,40,000','₹76,200','₹9,800','₹2,05,000','₹58,400','₹15,600','₹4,20,000'];
+  spots.forEach((p,i)=>{
+    const b=E(`<div class="bill"><h5>TAX INVOICE</h5><div class="no">No. ${2200+i*17} • ${['Gupta Traders','Sharma & Sons','Mehta Agencies','Patel Distributors','Jain Store'][i%5]}</div>
+      <div class="row"><span>Item ${i+1}A</span><span>${(i+3)*1170}</span></div><div class="row"><span>Item ${i+1}B</span><span>${(i+5)*830}</span></div>
+      <div class="row"><span>GST 18%</span><span>${(i+2)*610}</span></div><div class="tot"><span>TOTAL</span><span>${amts[i]}</span></div>
+      ${i%3===0?'<div class="stamp">UNPAID</div>':''}</div>`);
+    b.style.left=p[0]+'px'; b.style.top=p[1]+'px'; bills.appendChild(b);
+    tl.fromTo(b,{opacity:0,y:-160,rotation:p[2]-25,scale:1.15},{opacity:1,y:0,rotation:p[2],scale:1,duration:0.7,ease:'power2.out',immediateRender:false},1.75+i*0.06);
+  });
+  // slow push-in on desk
+  tl.fromTo('#bills',{scale:1.0,transformOrigin:'70% 50%'},{scale:1.08,duration:6.5,ease:'none',immediateRender:false},1.7);
+  // macro bars
+  const mb=$('#m1bars'); [30,42,38,55,50,64,60,78,72,90,86,100].forEach(h=>{const d=E(`<div style="flex:1;border-radius:10px 10px 0 0;background:linear-gradient(180deg,#5B8CFF,#2b4b9a);height:${h}%"></div>`);mb.appendChild(d);});
+  const sh=$('#shelf');
+  for(let r=0;r<3;r++){ sh.appendChild(E(`<div class="abs" style="left:60px;right:60px;top:${250+r*220}px;height:16px;background:#4a3a28"></div>`));
+    for(let c=0;c<9;c++){ sh.appendChild(E(`<div class="abs" style="left:${90+c*150}px;top:${120+r*220}px;width:130px;height:130px;border-radius:6px;background:linear-gradient(160deg,#8f6d47,#6a4e30);opacity:.85;box-shadow:inset 0 0 40px rgba(200,190,170,.35)"></div>`)); } }
+  for(let i=0;i<40;i++){ sh.appendChild(E(`<div class="abs" style="left:${(i*137)%1500}px;top:${(i*71)%820}px;width:${3+i%4}px;height:${3+i%4}px;border-radius:50%;background:rgba(255,235,200,.35)"></div>`)); }
+  const lg=$('#ledger');
+  [['Gupta Traders','4,20,000','92 din'],['Sharma & Sons','2,50,000','67 din'],['Mehta Agencies','1,85,000','48 din'],['Patel Distributors','96,000','41 din']].forEach(r=>{
+    lg.appendChild(E(`<div style="display:flex;justify-content:space-between;font:600 44px Inter;color:#3b3328;border-bottom:2px dashed #c9bea8;padding:22px 0"><span>${r[0]}</span><span>₹${r[1]}</span><span style="color:#d23c3c">${r[2]}</span></div>`));
+  });
+  showScene('s1', S.s1, S.s2, 0.01, 0.25);
+  // three macro flashes w/ shutter
+  [['#m1',0.25],['#m2',0.85],['#m3',1.45]].forEach(([m,t])=>{
+    tl.set(m,{opacity:1},t); tl.fromTo(m+' .frame',{scale:1.18},{scale:1.04,duration:0.6,ease:'power2.out',immediateRender:false},t);
+    flash(t,1,0.18); tl.set(m,{opacity:0},t+0.58);
+  });
+  flash(1.75,0.6,0.4);
+  tl.fromTo('#clock',{opacity:0},{opacity:1,duration:0.6,immediateRender:false},1.9);
+  // kinetic text
+  const v=V.v1;
+  inUp('#l1a', 2.0); out('#l1a', v+2.45);
+  inUp('#l1b', v+2.7); inUp('#l1c', v+3.8);
+  inUp('#l1d', v+5.0, 0.6, 80);
+  out(['#l1b','#l1c','#l1d'], v+6.35, 0.3);
+  tl.fromTo('#l1e',{opacity:0,scale:1.15,transformOrigin:'0% 50%'},{opacity:1,scale:1,duration:0.45,immediateRender:false}, v+6.5);
+  tl.to('#s1dark',{opacity:1,duration:0.01},0);
+})();
+
+// ================= S2 =================
+(function(){
+  const c=$('#clutter'); const items=[];
+  const mkSheet=(w,rows)=>{let h='<table>';for(let r=0;r<rows;r++){h+='<tr>';for(let k=0;k<7;k++){h+=`<td>${r===0?String.fromCharCode(65+k)+' Col':((r*37+k*91)%9000+100).toLocaleString('en-IN')}</td>`;}h+='</tr>';}return E(`<div class="sheet" style="width:${w}px"><div class="bar">Sales_Report_FINAL_v7.xlsx</div>${h}</table></div>`);};
+  const pie=(t,cols)=>{let a=0,s='';const vals=[30,22,18,14,10,6];vals.forEach((v,i)=>{const a2=a+v/100*Math.PI*2;const x1=60+55*Math.cos(a),y1=60+55*Math.sin(a),x2=60+55*Math.cos(a2),y2=60+55*Math.sin(a2);s+=`<path d="M60 60 L${x1} ${y1} A55 55 0 ${v>50?1:0} 1 ${x2} ${y2}Z" fill="${cols[i%cols.length]}"/>`;a=a2;});return E(`<div class="chartbox"><div class="t">${t}</div><svg width="200" height="130" viewBox="0 0 120 120">${s}</svg></div>`);};
+  const bars=(t)=>{let s='';for(let i=0;i<9;i++){const h=20+((i*53)%90);s+=`<rect x="${i*22+4}" y="${110-h}" width="14" height="${h}" fill="${['#4e79a7','#f28e2b','#e15759','#76b7b2'][i%4]}"/>`;}return E(`<div class="chartbox"><div class="t">${t}</div><svg width="210" height="120" viewBox="0 0 210 115">${s}</svg></div>`);};
+  const P=['#4e79a7','#f28e2b','#e15759','#76b7b2','#59a14f','#edc948'];
+  const defs=[[mkSheet(620,22),120,120,-3],[mkSheet(560,18),1180,90,4],[pie('Region-wise Split',P),760,160,-6],[bars('MoM Variance %'),980,560,5],[pie('Category Mix Q3',P.slice().reverse()),300,640,7],
+    [bars('Ageing Buckets'),1500,560,-5],[mkSheet(520,14),620,600,2],[pie('Ledger Grouping',P),1460,250,-8],[bars('YoY Comparison'),180,360,6],[pie('GST Breakup',P),1080,330,3],
+    [bars('Stock Turnover'),520,120,-4],[pie('Party-wise %',P),1640,780,6],[bars('Daybook Summary'),80,820,-3],[pie('Expense Heads',P),860,820,-7]];
+  defs.forEach(([el,x,y,r],i)=>{el.style.left=x+'px';el.style.top=y+'px';c.appendChild(el);items.push(el);
+    tl.fromTo(el,{opacity:0,scale:0.4,rotation:r*3},{opacity:1,scale:1,rotation:r,duration:0.45,ease:'back.out(1.6)',immediateRender:false},S.s2+0.15+i*0.22);});
+  showScene('s2', S.s2, S.s3, 0.2, 0.3);
+  tl.fromTo('#clutter',{scale:1},{scale:1.06,duration:4,ease:'none',immediateRender:false},S.s2);
+  // bin & swipe
+  const tSw = V.v2+3.9; // "kaam phir bhi"
+  tl.fromTo('#bin',{opacity:0,y:40},{opacity:1,y:0,duration:0.4,immediateRender:false},tSw-0.4);
+  items.forEach((el,i)=>{ const r=el.getBoundingClientRect();
+    tl.to(el,{x:1700-(parseFloat(el.style.left)+150),y:900-(parseFloat(el.style.top)+100),scale:0.05,rotation:'+=200',opacity:0,duration:0.55,ease:'power3.in'},tSw+0.1+i*0.035); });
+  tl.to('#bin',{scale:1.15,duration:0.12,yoyo:true,repeat:3,ease:'power1.inOut'},tSw+0.6);
+  tl.to('#bin',{opacity:0,duration:0.3},tSw+1.3);
+  inUp('#t2a', tSw+1.0, 0.5, 50);
+  inUp('#t2b', tSw+1.7, 0.5, 50);
+  tl.to(['#t2a','#t2b'],{y:-170,duration:0.6,ease:'power2.inOut'},V.v2+5.5);
+  inUp('#t2c', V.v2+5.7, 0.5, 30);
+  tl.fromTo('#t2d',{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.4,ease:'power3.out',immediateRender:false},V.v2+7.55);
+})();
+
+// ================= S3 =================
+(function(){
+  showScene('s3', S.s3, S.s4, 0.25, 0.3);
+  const snap = S.s3+0.4;
+  gsap.set('#tallyTile',{left:960-125,top:540-125});
+  tl.fromTo('#tallyTile',{x:-620,opacity:0,rotation:-12},{x:-170,opacity:1,rotation:0,duration:0.42,ease:'power3.in',immediateRender:false},S.s3);
+  tl.fromTo('#core',{x:620,opacity:0},{x:170,opacity:1,duration:0.42,ease:'power3.in',immediateRender:false},S.s3);
+  flash(snap+0.02,0.85,0.5);
+  tl.to('#tallyTile',{x:-560,y:-250,scale:0.62,duration:0.9,ease:'power3.out'},snap+0.1);
+  tl.to('#core',{x:0,y:-110,scale:1.0,duration:0.9,ease:'power3.out'},snap+0.1);
+  tl.fromTo('#orb',{scale:0.6},{scale:1,duration:0.8,ease:'elastic.out(1,0.5)',immediateRender:false},snap+0.05);
+  ['#r1','#r2','#r3'].forEach((r,i)=>{tl.fromTo(r,{scale:0.3,opacity:0},{scale:1,opacity:1,duration:0.9,immediateRender:false},snap+0.1+i*0.08);
+    tl.to(r,{rotation:(i%2?-1:1)*120,duration:13,ease:'none'},snap);});
+  inUp('#meet', V.v3+1.35, 0.5, 40);
+  inUp('#brain', V.v3+2.2, 0.5, 30);
+  // connector line tally -> core
+  const st=$('#streams');
+  st.innerHTML=`<defs><linearGradient id="lg1" x1="0" x2="1"><stop offset="0" stop-color="#5B8CFF"/><stop offset="1" stop-color="#FFB547"/></linearGradient></defs>
+   <path id="tcl" d="M478 290 C640 290 760 360 870 410" stroke="url(#lg1)" stroke-width="6" fill="none" stroke-dasharray="14 12" opacity="0"/>`;
+  tl.to('#tcl',{opacity:1,duration:0.4},V.v3+3.0);
+  tl.fromTo('#tcl',{strokeDashoffset:0},{strokeDashoffset:-260,duration:10,ease:'none',immediateRender:false},V.v3+3.0);
+  tl.to('#tallyTile',{boxShadow:'0 0 60px 10px rgba(91,140,255,.55)',duration:0.4},V.v3+3.6);
+  // agents phase
+  const tA = V.v3+4.6;
+  out(['#meet','#brain'], tA, 0.35, 20);
+  tl.to('#core',{y:0,scale:0.78,duration:0.8,ease:'power2.inOut'},tA);
+  tl.to('#tallyTile',{x:-760,y:-380,scale:0.45,duration:0.8,ease:'power2.inOut'},tA);
+  tl.to('#tcl',{opacity:0,duration:0.3},tA);
+  const icons={
+    Sales:'<path d="M4 18l5-6 4 3 7-9" stroke="#5B8CFF"/><path d="M15 6h5v5" stroke="#5B8CFF"/>',
+    Stock:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z M3 8l9 5 9-5M12 13v8" stroke="#FFB547"/>',
+    Cash:'<rect x="2.5" y="6" width="19" height="12" rx="2" stroke="#2EE59D"/><circle cx="12" cy="12" r="3" stroke="#2EE59D"/>',
+    Customers:'<circle cx="9" cy="8" r="3.5" stroke="#9B6BFF"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6" stroke="#9B6BFF"/>',
+    Purchases:'<path d="M3 4h2l2.5 11h11L21 7H6.5" stroke="#FF8A3D"/><circle cx="9" cy="19" r="1.6" stroke="#FF8A3D"/><circle cx="17" cy="19" r="1.6" stroke="#FF8A3D"/>'};
+  const cols={Sales:'#5B8CFF',Stock:'#FFB547',Cash:'#2EE59D',Customers:'#9B6BFF',Purchases:'#FF8A3D'};
+  const subs={Sales:'Sales Agent',Stock:'Inventory Agent',Cash:'Cash Agent',Customers:'Customer Agent',Purchases:'Purchase Agent'};
+  const names=['Sales','Stock','Cash','Customers','Purchases'];
+  const cues=[6.7,7.2,7.8,8.3,9.0];
+  const R=370, cx=960, cy=540;
+  names.forEach((n,i)=>{
+    const ang=-Math.PI/2+i*2*Math.PI/5; const x=cx+R*1.32*Math.cos(ang), y=cy+R*Math.sin(ang)+ (i===0?-20:0);
+    const nd=E(`<div class="node"><div class="ic"><svg width="62" height="62" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icons[n]}</svg></div><div class="lb">${n}</div><div class="sb">${subs[n]}</div></div>`);
+    nd.style.left=x+'px'; nd.style.top=y+'px'; $('#nodes').appendChild(nd);
+    const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+    const ix=cx+(x-cx)*0.62, iy=cy+(y-cy)*0.62, ox=cx+(x-cx)*0.33, oy=cy+(y-cy)*0.33;
+    p.setAttribute('d',`M${ix} ${iy} L${ox} ${oy}`); p.setAttribute('stroke',cols[n]); p.setAttribute('stroke-width','6'); p.setAttribute('stroke-linecap','round');
+    p.setAttribute('stroke-dasharray','4 16'); p.setAttribute('opacity','0'); st.appendChild(p);
+    const t=V.v3+cues[i];
+    pop(nd,t,0.5,0.5);
+    tl.to(nd.querySelector('.ic'),{borderColor:cols[n],boxShadow:`0 0 40px 6px ${cols[n]}55`,duration:0.3},t+0.1);
+    tl.to(p,{opacity:1,duration:0.3},t+0.15);
+    tl.fromTo(p,{strokeDashoffset:0},{strokeDashoffset:-200,duration:6,ease:'none',immediateRender:false},t+0.15);
+  });
+  inUp('#agentsLbl', tA+0.4, 0.5, 20); tl.to('#agentsLbl',{opacity:0,duration:0.3},V.v3+11.0);
+  // analyze pulse
+  const tz=V.v3+9.7;
+  [0,0.55,1.1].forEach(d=>{tl.fromTo('#scan',{scale:0.9,opacity:0.9},{scale:2.6,opacity:0,duration:0.9,ease:'power2.out',immediateRender:false},tz+d);});
+  tl.to('#orb',{scale:1.12,duration:0.25,yoyo:true,repeat:3,ease:'sine.inOut'},tz);
+  tl.to(['#nodes','#streams'],{opacity:0.1,duration:0.4},V.v3+11.0);
+  tl.to('#core',{x:-430,duration:0.6,ease:'power2.inOut'},V.v3+11.0);
+  gsap.set(['#tagBad','#tagGood'],{left:960,top:420});
+  tl.fromTo('#tagBad',{opacity:0,x:-40},{opacity:1,x:0,duration:0.45,immediateRender:false},V.v3+11.3);
+  tl.fromTo('#tagGood',{opacity:0,x:-40,y:130},{opacity:1,x:0,y:130,duration:0.45,immediateRender:false},V.v3+12.3);
+  tl.set('#tagBad',{fontSize:'48px'},0); tl.set('#tagGood',{fontSize:'48px'},0);
+})();
+
+// ================= S4 =================
+(function(){
+  showScene('s4', S.s4, S.s5, 0.35, 0.3);
+  tl.fromTo('#sun',{y:220,opacity:0.3},{y:0,opacity:1,duration:6,ease:'power1.out',immediateRender:false},S.s4);
+  tl.fromTo('#phone',{y:120,opacity:0},{y:0,opacity:1,duration:0.6,immediateRender:false},S.s4+0.05);
+  tl.fromTo('#cup',{x:-60,opacity:0},{x:0,opacity:1,duration:0.6,immediateRender:false},S.s4+0.15);
+  ['#st1','#st2','#st3'].forEach((s,i)=>{ for(let k=0;k<4;k++){ const t=S.s4+0.3+i*0.5+k*2.6;
+    tl.fromTo(s,{y:30,opacity:0,scaleX:1},{y:-120,opacity:0.8,scaleX:1.6,duration:1.3,ease:'sine.out',immediateRender:false},t);
+    tl.to(s,{opacity:0,duration:1.2,ease:'sine.in'},t+1.3); }});
+  tl.to('#screen',{opacity:1,duration:0.25},V.v4); // screen lights up
+  tl.fromTo(['#ptime','#pdate'],{opacity:0},{opacity:1,duration:0.3,immediateRender:false},V.v4);
+  inUp('#s4time', V.v4+0.2, 0.5, 30); inUp('#s4title', V.v4+0.45, 0.6, 40);
+  // whatsapp notification
+  const tN=V.v4+3.1;
+  tl.fromTo('#notif',{opacity:0,y:-40,scale:0.9},{opacity:1,y:0,scale:1,duration:0.45,ease:'back.out(1.7)',immediateRender:false},tN);
+  tl.to('#phone',{rotation:-2,duration:0.08,yoyo:true,repeat:3,ease:'sine.inOut'},tN);
+  const cues=[5.5,7.0,9.2];
+  ['#c1','#c2','#c3'].forEach((c,i)=>{ const t=V.v4+cues[i];
+    tl.fromTo(c,{opacity:0,x:-260,scale:0.6},{opacity:1,x:0,scale:1,duration:0.55,ease:'back.out(1.5)',immediateRender:false},t);
+    inUp(['#b1','#b2','#b3'][i], t+0.05, 0.45, 20); });
+  tl.to('#phone',{x:-40,duration:4,ease:'none'},V.v4+5.5);
+})();
+
+// ================= S5 =================
+(function(){
+  showScene('s5', S.s5, S.s6, 0.15, 0.3);
+  tl.fromTo('#left5',{x:-960},{x:0,duration:0.55,ease:'power3.out',immediateRender:false},S.s5);
+  tl.fromTo('#right5',{x:960},{x:0,duration:0.55,ease:'power3.out',immediateRender:false},S.s5);
+  tl.fromTo('#divider',{scaleY:0},{scaleY:1,duration:0.6,immediateRender:false},S.s5+0.3);
+  tl.fromTo(['#right5','#mic'],{filter:'brightness(0.45)'},{filter:'brightness(0.45)',duration:0.01,immediateRender:false},S.s5);
+  tl.fromTo('#mic',{opacity:0,scale:0.5},{opacity:0.4,scale:1,duration:0.4,immediateRender:false},S.s5+0.3);
+  const v=V.v5;
+  pop('#msg1', v+1.6, 0.5, 0.85);
+  inUp('#invoice', v+2.3, 0.5, 40);
+  pop('#msg2', v+3.9, 0.5, 0.85);
+  // PAID
+  const tP=v+4.75;
+  tl.to('#invInner',{borderColor:'#2EE59D',duration:0.2},tP);
+  tl.set('#invSt',{innerHTML:'PAID ✓',background:'#0b2a1e',color:'#2EE59D'},tP);
+  tl.fromTo('#invSt',{scale:2.2,rotation:-12},{scale:1,rotation:-6,duration:0.35,ease:'back.out(2)',immediateRender:false},tP);
+  tl.fromTo('#invoice',{boxShadow:'0 0 0 0 rgba(46,229,157,0)'},{boxShadow:'0 0 80px 10px rgba(46,229,157,.35)',duration:0.4,immediateRender:false},tP);
+  // right side activates
+  const tR=v+5.3;
+  tl.to(['#right5','#mic'],{filter:'brightness(1)',duration:0.4},tR);
+  tl.to('#left5',{filter:'brightness(0.55)',duration:0.4},tR+0.2);
+  tl.to('#mic',{opacity:1,duration:0.2},tR);
+  tl.fromTo('#mic',{boxShadow:'0 0 0 0 rgba(155,107,255,.6)'},{boxShadow:'0 0 0 40px rgba(155,107,255,0)',duration:0.9,repeat:4,ease:'power1.out',immediateRender:false},tR+0.1);
+  tl.fromTo('#q5',{opacity:0,y:20},{opacity:1,y:0,duration:0.35,immediateRender:false},tR+0.15);
+  tl.fromTo('#timer',{opacity:0},{opacity:1,duration:0.2,immediateRender:false},tR+2.2);
+  pop('#a5', v+8.3, 0.55, 0.8);
+})();
+const wave=$('#wave'); for(let i=0;i<34;i++) wave.appendChild(document.createElement('i'));
+
+// ================= S6 =================
+(function(){
+  showScene('s6', S.s6, S.s7, 0.3, 0.35);
+  ['#v1','#v2','#v3'].forEach((s,i)=>inUp(s, S.s6+0.15+i*0.12, 0.6, 60));
+  const gd=$('#godown'); const boxes=[];
+  for(let r=0;r<4;r++) for(let c=0;c<4;c++){ const b=E('<div class="box"></div>'); b.style.left=(c*116+10)+'px'; b.style.top=(330-r*86)+'px'; gd.appendChild(b); boxes.push(b);}
+  boxes.slice().reverse().forEach((b,i)=>{ tl.to(b,{x:600,y:-80,rotation:25,opacity:0,duration:0.5,ease:'power2.in'},S.s6+1.0+i*0.3); });
+  tl.fromTo('#zeroDead',{opacity:0,scale:0.7},{opacity:1,scale:1,duration:0.4,ease:'back.out(2)',immediateRender:false},V.v6+5.4);
+  tl.fromTo('#clipR',{attr:{width:0}},{attr:{width:480},duration:7,ease:'power1.inOut',immediateRender:false},S.s6+0.6);
+  tl.fromTo('#gauge',{strokeDashoffset:100},{strokeDashoffset:8,duration:5,ease:'power2.out',immediateRender:false},S.s6+1.2);
+  pop('#st1c', V.v6+1.8, 0.5, 0.8);
+  pop('#st2c', V.v6+4.0, 0.5, 0.8);
+  pop('#st3c', V.v6+6.3, 0.5, 0.8);
+  tl.to('#s6',{scale:1.03,duration:9,ease:'none'},S.s6);
+})();
+
+// ================= S7 =================
+(function(){
+  showScene('s7', S.s7, S.end+1, 0.3, 0.01);
+  const t=S.s7+0.2;
+  tl.fromTo('#lmark',{scale:0,rotation:-180},{scale:1,rotation:0,duration:0.9,ease:'back.out(1.6)',immediateRender:false},t);
+  tl.fromTo('#lword',{opacity:0,x:-40,clipPath:'inset(0 100% 0 0)'},{opacity:1,x:0,clipPath:'inset(0 0% 0 0)',duration:0.8,ease:'power3.out',immediateRender:false},t+0.35);
+  tl.fromTo('#by',{opacity:0,y:10},{opacity:1,y:0,duration:0.5,immediateRender:false},t+0.9);
+  inUp('#tg1', V.v7+1.0, 0.5, 30);
+  inUp('#tg2', V.v7+2.2, 0.5, 30);
+  pop('#cta', V.v7+4.6, 0.6, 0.7);
+  for(let k=0;k<6;k++) tl.fromTo('#ctaRing',{opacity:0.8,scale:1},{opacity:0,scale:1.3,duration:1.1,ease:'power2.out',immediateRender:false},V.v7+5.0+k*1.15);
+  for(let k=0;k<6;k++) tl.to('#cta',{scale:1.05,duration:0.3,yoyo:true,repeat:1,ease:'sine.inOut'},V.v7+5.0+k*1.15);
+  inUp('#check', V.v7+5.6, 0.5, 20);
+  inUp('#url', V.v7+6.3, 0.5, 20);
+  flash(V.v7+7.7,0.25,0.6);
+  tl.to('#stage',{opacity:0,duration:0.6,ease:'none'},S.end-0.6);
+})();
+
+// watermark during product scenes
+tl.fromTo('#wm',{opacity:0},{opacity:0.9,duration:0.4,immediateRender:false},S.s3+2.5);
+tl.to('#wm',{opacity:0,duration:0.3},S.s7-0.3);
+tl.set('#wm',{color:'#1d1530'},S.s4); tl.set('#wm',{color:'#F5F2EA'},S.s5);
+
+tl.set({}, {}, S.end);
+
+// ---------- per-frame procedural bits ----------
+function clamp(x,a,b){return Math.max(a,Math.min(b,x));}
+function procedural(t){
+  // blinking clock colon
+  // question typewriter
+  const q='sabse zyada profit kis item ne diya?'; const qs=V.v5+5.5, qe=V.v5+7.6;
+  $('#qtext').textContent = q.slice(0, Math.round(q.length*clamp((t-qs)/(qe-qs),0,1)));
+  // waveform
+  const active = t>V.v5+5.4 && t<V.v5+8.2;
+  [...wave.children].forEach((b,i)=>{ const h = active ? 14+70*Math.abs(Math.sin(t*9+i*0.7)*Math.sin(t*3.3+i*0.31)) : 10; b.style.height=h+'px'; b.style.opacity = t>V.v5+5.3?1:0.25; });
+  // timer
+  const ts=V.v5+7.6; $('#timer').textContent = (clamp(t-ts,0,0.7)/0.7*1.9).toFixed(1)+'s';
+  // counters
+  const e=(x)=>1-Math.pow(1-clamp(x,0,1),3);
+  $('#days').textContent = Math.round(20*e((t-(V.v6+4.0))/1.2));
+  $('#lakh').textContent = (18.5*e((t-(V.v6+6.3))/1.4)).toFixed(1);
+  $('#bal').textContent = (6.2+18.5*e((t-(S.s6+0.6))/7)).toFixed(1);
+  $('#score').textContent = Math.round(92*e((t-(S.s6+1.2))/5)*1.0);
+  // S1 clock colon blink
+}
+window.seek = (t)=>{ tl.seek(t,false); procedural(t); };
+window.DURATION = S.end;
+window.seek(0);
+</script>
+</body>
+</html>
