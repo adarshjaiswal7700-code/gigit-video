@@ -1,0 +1,87 @@
+{
+  "id": "009-risk-management-16x9",
+  "title": "Risk management (16:9 explainer, white theme, music)",
+  "audio_from": "009-risk-management-16x9",
+  "person": "assets/person-cutout.png",
+  "logo": "assets/ajex-logo.png",
+  "brand": "AJEX",
+  "marquee": [
+    "RISK MANAGEMENT",
+    "1-2% RISK",
+    "GAME MEIN RAHO",
+    "STOP LOSS",
+    "PROFIT",
+    "CAPITAL BACHAO",
+    "AJEX"
+  ],
+  "voice_id": "CwC6av1rPz6HaAYIqx5i",
+  "model_id": "eleven_v4",
+  "single_take": true,
+  "music": "assets/music/te-conoci-super-slowed.mp3",
+  "lines": [
+    {
+      "tts": "[warm] Trading में सबसे बड़ा skill entry नहीं, risk management है!",
+      "cap": "Trading mein sabse bada skill entry nahi, risk management hai.",
+      "hl": [
+        "risk",
+        "management"
+      ]
+    },
+    {
+      "tts": "[warm] एक trade में capital का सिर्फ एक से दो percent risk करो,",
+      "cap": "Ek trade mein capital ka sirf ek se do percent risk karo,",
+      "hl": [
+        "ek",
+        "se",
+        "do",
+        "percent"
+      ]
+    },
+    {
+      "tts": "ताकि दस लॉस के बाद भी तुम game में रहो।",
+      "cap": "taaki das loss ke baad bhi tum game mein raho.",
+      "hl": [
+        "game"
+      ]
+    },
+    {
+      "tts": "[warm] Stop loss के बिना trade मत लो!",
+      "cap": "Stop loss ke bina trade mat lo.",
+      "hl": [
+        "stop",
+        "loss"
+      ]
+    },
+    {
+      "tts": "[warm] Profit अपने आप आएगा,",
+      "cap": "Profit apne aap aayega,",
+      "hl": [
+        "profit"
+      ]
+    },
+    {
+      "tts": "पहले अपना capital बचाना सीखो!",
+      "cap": "pehle apna capital bachana seekho.",
+      "hl": [
+        "capital",
+        "bachana"
+      ]
+    }
+  ],
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.85,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+  },
+  "sfx": "minimal",
+  "logo_bg": "black",
+  "max_gap": 0.12,
+  "music_drop": 18.55,
+  "mix_voice": 0.7,
+  "mix_music": 0.2,
+  "mix_sfx": 0.4,
+  "music_post": 1.0,
+  "end_fade": 0.3
+}
