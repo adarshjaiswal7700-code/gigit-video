@@ -333,8 +333,11 @@ def main(spec_path):
                 k = (t - tm) / 0.35
                 mx, my = pt(max(0.0, prog(tm)))
                 stamp(img, marker_dot, mx, my, ease_out(k), 0.4 + 0.6 * ease_back(k))
-                lx = min(max(mx - fm.getlength(m["label"]) / 2, left), right - fm.getlength(m["label"]))
-                ly = my - 60 if my - 60 > top - 30 else my + 26
+                lw_ = fm.getlength(m["label"])
+                if my - 60 > top - 30:  # room above the point
+                    lx, ly = min(max(mx - lw_ / 2, left), right - lw_), my - 60
+                else:  # point at the top of the chart: label to its left
+                    lx, ly = max(left, mx - lw_ - 30), my - 16
                 put_text(img, lx, ly, m["label"], fm, RED, a=ease_out(k))
         rule(img, P, w)
         fa = trig(li, c["footer_at"]) if c.get("footer_at") else L[li]["start"]
@@ -582,7 +585,7 @@ def main(spec_path):
     mix.astype(np.float32).tofile(raw)
     final = os.path.join(bdir, f"{spec['id']}.mp4")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out, "-f", "f32le", "-ar", str(ASR), "-ac", "1",
-                    "-i", raw, "-filter_complex", "[1:a]alimiter=limit=0.87:attack=1:release=50:level=disabled[a]",
+                    "-i", raw, "-filter_complex", f"[1:a]alimiter=limit={spec.get('limit', 0.87)}:attack=1:release=50:level=disabled[a]",
                     "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k",
                     "-ar", "48000", "-shortest", "-movflags", "+faststart", final], check=True)
     os.remove(raw)

@@ -32,7 +32,6 @@
   "mix_voice": 0.7,
   "mix_music": 0.2,
   "mix_sfx": 0.4,
-  "music_post": 1.0,
   "end_fade": 0.3,
   "lines": [
     {
@@ -165,5 +164,6 @@
       ]
     }
   ],
-  "renderer": "reel_auto.py"
+  "renderer": "reel_auto.py",
+  "limit": 0.78
 }
