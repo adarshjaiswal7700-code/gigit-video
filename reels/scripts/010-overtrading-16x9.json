@@ -1,0 +1,169 @@
+{
+  "id": "010-overtrading-16x9",
+  "audio_from": "010-overtrading-16x9",
+  "title": "Overtrading: zyada nahi, sahi trades (16:9 explainer, white theme, music)",
+  "marquee": [
+    "SAHI TRADES",
+    "10 TRADES / DIN",
+    "1 SETUP KAAFI",
+    "BOREDOM",
+    "MAUKA",
+    "INTEZAAR",
+    "AJEX"
+  ],
+  "person": "assets/person-cutout.png",
+  "logo": "assets/ajex-logo.png",
+  "brand": "AJEX",
+  "voice_id": "CwC6av1rPz6HaAYIqx5i",
+  "model_id": "eleven_v4",
+  "single_take": true,
+  "music": "assets/music/te-conoci-super-slowed.mp3",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.85,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+  },
+  "sfx": "minimal",
+  "logo_bg": "black",
+  "max_gap": 0.12,
+  "music_drop": 18.55,
+  "mix_voice": 0.7,
+  "mix_music": 0.2,
+  "mix_sfx": 0.4,
+  "music_post": 1.0,
+  "end_fade": 0.3,
+  "lines": [
+    {
+      "tts": "[warm] Trading में profit ज़्यादा trades से नहीं, सही trades से आता है!",
+      "cap": "Trading mein profit zyada trades se nahi, sahi trades se aata hai.",
+      "hl": [
+        "sahi"
+      ]
+    },
+    {
+      "tts": "[warm] दिन में दस trade करोगे, तो brokerage और गलतियाँ दोनों बढ़ेंगी,",
+      "cap": "Din mein das trade karoge, to brokerage aur galtiyan dono badhengi,",
+      "hl": [
+        "brokerage",
+        "galtiyan"
+      ]
+    },
+    {
+      "tts": "जबकि दिन का एक अच्छा setup ही काफी है।",
+      "cap": "jabki din ka ek achha setup hi kaafi hai.",
+      "hl": [
+        "achha",
+        "setup"
+      ]
+    },
+    {
+      "tts": "[warm] Boredom में trade मत करो!",
+      "cap": "Boredom mein trade mat karo.",
+      "hl": [
+        "boredom"
+      ]
+    },
+    {
+      "tts": "[warm] Market रोज़ मौका देता है,",
+      "cap": "Market roz mauka deta hai,",
+      "hl": [
+        "mauka"
+      ]
+    },
+    {
+      "tts": "बस सही मौके का इंतज़ार करना सीखो!",
+      "cap": "bas sahi mauke ka intezaar karna seekho.",
+      "hl": [
+        "intezaar"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "type": "versus",
+      "header": "PROFIT KAHAN SE AATA HAI?",
+      "old": "ZYADA TRADES",
+      "strike": "nahi",
+      "new": "SAHI TRADES",
+      "new_at": "sahi",
+      "mark": "check",
+      "in_at": "profit"
+    },
+    {
+      "type": "dots",
+      "header": "1 DIN, 10 TRADES",
+      "n": 10,
+      "from": "das",
+      "to": "galtiyan",
+      "pattern": "f",
+      "value": {
+        "start": 0,
+        "add": 120,
+        "kind": "inr"
+      },
+      "footer": [
+        [
+          "BROKERAGE",
+          "ink"
+        ],
+        [
+          "{v}",
+          "red"
+        ]
+      ],
+      "footer_at": "brokerage"
+    },
+    {
+      "type": "chart",
+      "header": "1 ACHHA SETUP",
+      "path": "rise",
+      "color": "ink",
+      "markers": [
+        {
+          "at": "ek",
+          "label": "ENTRY"
+        }
+      ],
+      "footer": [
+        [
+          "1 SETUP",
+          "ink"
+        ],
+        [
+          "KAAFI",
+          "red"
+        ]
+      ],
+      "footer_at": "kaafi"
+    },
+    {
+      "header": "BOREDOM MEIN",
+      "big": "TRADE",
+      "big_at": "trade",
+      "strike_at": "mat",
+      "pill": "MAT KARO"
+    },
+    {
+      "h4": "MARKET",
+      "h5": "SAHI MAUKA",
+      "curve": "equity",
+      "chips": [
+        [
+          "PLAN",
+          "bas"
+        ],
+        [
+          "SETUP",
+          "mauke"
+        ],
+        [
+          "SABR",
+          "intezaar"
+        ]
+      ]
+    }
+  ],
+  "renderer": "reel_auto.py"
+}

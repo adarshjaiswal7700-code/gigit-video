@@ -1,0 +1,169 @@
+{
+  "id": "011-tips-fomo-16x9",
+  "audio_from": "011-tips-fomo-16x9",
+  "title": "Tips aur FOMO: apna plan, apna analysis (16:9 explainer, white theme, music)",
+  "marquee": [
+    "APNA PLAN",
+    "HAZAARON LOG",
+    "LATE ENTRY",
+    "FOMO",
+    "ANALYSIS",
+    "CONFIDENCE",
+    "AJEX"
+  ],
+  "person": "assets/person-cutout.png",
+  "logo": "assets/ajex-logo.png",
+  "brand": "AJEX",
+  "voice_id": "CwC6av1rPz6HaAYIqx5i",
+  "model_id": "eleven_v4",
+  "single_take": true,
+  "music": "assets/music/te-conoci-super-slowed.mp3",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.85,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+  },
+  "sfx": "minimal",
+  "logo_bg": "black",
+  "max_gap": 0.12,
+  "music_drop": 18.55,
+  "mix_voice": 0.7,
+  "mix_music": 0.2,
+  "mix_sfx": 0.4,
+  "music_post": 1.0,
+  "end_fade": 0.3,
+  "lines": [
+    {
+      "tts": "[warm] Telegram tips से नहीं, अपने plan से trade करो!",
+      "cap": "Telegram tips se nahi, apne plan se trade karo.",
+      "hl": [
+        "plan"
+      ]
+    },
+    {
+      "tts": "[warm] जो tip तुम्हें मिलती है, वो हज़ारों लोगों को पहले मिल चुकी होती है,",
+      "cap": "Jo tip tumhe milti hai, vo hazaaron logon ko pehle mil chuki hoti hai,",
+      "hl": [
+        "hazaaron",
+        "pehle"
+      ]
+    },
+    {
+      "tts": "तुम्हारी entry तक price already भाग चुका होता है।",
+      "cap": "tumhari entry tak price already bhaag chuka hota hai.",
+      "hl": [
+        "already"
+      ]
+    },
+    {
+      "tts": "[warm] FOMO में trade मत लो!",
+      "cap": "FOMO mein trade mat lo.",
+      "hl": [
+        "fomo"
+      ]
+    },
+    {
+      "tts": "[warm] अपना analysis खुद करो,",
+      "cap": "Apna analysis khud karo,",
+      "hl": [
+        "khud"
+      ]
+    },
+    {
+      "tts": "तभी market में confidence आएगा!",
+      "cap": "tabhi market mein confidence aayega.",
+      "hl": [
+        "confidence"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "type": "versus",
+      "header": "TRADE KISKE BHAROSE?",
+      "old": "TELEGRAM TIPS",
+      "strike": "nahi",
+      "new": "APNA PLAN",
+      "new_at": "plan",
+      "mark": "check",
+      "in_at": "tips"
+    },
+    {
+      "type": "meter",
+      "header": "YE TIP KITNO KO MILI?",
+      "from": 0,
+      "to": 12000,
+      "kind": "int",
+      "suffix": " LOG",
+      "start": "vo",
+      "end": "chuki",
+      "footer": [
+        [
+          "TUM",
+          "ink"
+        ],
+        [
+          "SABSE LAST",
+          "red"
+        ]
+      ],
+      "footer_at": "pehle"
+    },
+    {
+      "type": "chart",
+      "header": "PUMP & DUMP",
+      "path": "rise_then_fall",
+      "color": "red",
+      "split": {
+        "x": 0.56,
+        "at": "entry"
+      },
+      "markers": [
+        {
+          "at": "entry",
+          "label": "ENTRY"
+        }
+      ],
+      "footer": [
+        [
+          "LATE",
+          "red"
+        ],
+        [
+          "ENTRY",
+          "ink"
+        ]
+      ],
+      "footer_at": "already"
+    },
+    {
+      "header": "FOMO MEIN",
+      "big": "ENTRY",
+      "big_at": "fomo",
+      "strike_at": "mat",
+      "pill": "MAT LO"
+    },
+    {
+      "h4": "APNA ANALYSIS",
+      "h5": "CONFIDENCE",
+      "curve": "equity",
+      "chips": [
+        [
+          "CHART",
+          "tabhi"
+        ],
+        [
+          "LEVELS",
+          "market"
+        ],
+        [
+          "PLAN",
+          "confidence"
+        ]
+      ]
+    }
+  ],
+  "renderer": "reel_auto.py"
+}

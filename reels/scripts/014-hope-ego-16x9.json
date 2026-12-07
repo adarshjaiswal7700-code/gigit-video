@@ -1,0 +1,175 @@
+{
+  "id": "014-hope-ego-16x9",
+  "audio_from": "014-hope-ego-16x9",
+  "title": "Hope aur ego: chhota loss lo, aage badho (16:9 explainer, white theme, music)",
+  "marquee": [
+    "HOPE NAHI",
+    "AVERAGING",
+    "BADA LOSS",
+    "EGO",
+    "GALAT? MAAN LO",
+    "AGLA MAUKA",
+    "AJEX"
+  ],
+  "person": "assets/person-cutout.png",
+  "logo": "assets/ajex-logo.png",
+  "brand": "AJEX",
+  "voice_id": "CwC6av1rPz6HaAYIqx5i",
+  "model_id": "eleven_v4",
+  "single_take": true,
+  "music": "assets/music/te-conoci-super-slowed.mp3",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.85,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+  },
+  "sfx": "minimal",
+  "logo_bg": "black",
+  "max_gap": 0.12,
+  "music_drop": 18.55,
+  "mix_voice": 0.7,
+  "mix_music": 0.2,
+  "mix_sfx": 0.4,
+  "music_post": 1.0,
+  "end_fade": 0.3,
+  "lines": [
+    {
+      "tts": "[warm] लॉस में hope नहीं, stop loss से exit करो!",
+      "cap": "Loss mein hope nahi, stop loss se exit karo.",
+      "hl": [
+        "stop",
+        "loss"
+      ]
+    },
+    {
+      "tts": "[warm] गिरते stock में average करते रहोगे,",
+      "cap": "Girte stock mein average karte rahoge,",
+      "hl": [
+        "average"
+      ]
+    },
+    {
+      "tts": "तो छोटा लॉस एक दिन बड़ा लॉस बन जाएगा।",
+      "cap": "to chhota loss ek din bada loss ban jaayega.",
+      "hl": [
+        "bada"
+      ]
+    },
+    {
+      "tts": "[warm] Ego को trade में मत लाओ!",
+      "cap": "Ego ko trade mein mat lao.",
+      "hl": [
+        "ego"
+      ]
+    },
+    {
+      "tts": "[warm] गलत हो तो मान लो,",
+      "cap": "Galat ho to maan lo,",
+      "hl": [
+        "maan"
+      ]
+    },
+    {
+      "tts": "छोटा लॉस लेकर अगले मौके पर जाओ!",
+      "cap": "chhota loss lekar agle mauke par jao.",
+      "hl": [
+        "chhota",
+        "loss"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "type": "versus",
+      "header": "LOSS MEIN KYA KARO?",
+      "old": "HOPE",
+      "strike": "nahi",
+      "new": "STOP LOSS EXIT",
+      "new_at": "stop",
+      "mark": "check",
+      "in_at": "mein"
+    },
+    {
+      "type": "chart",
+      "header": "GIRTA STOCK",
+      "path": "fall",
+      "color": "red",
+      "markers": [
+        {
+          "at": "stock",
+          "label": "BUY"
+        },
+        {
+          "at": "average",
+          "label": "BUY"
+        },
+        {
+          "at": "rahoge",
+          "label": "BUY"
+        }
+      ],
+      "footer": [
+        [
+          "BUY",
+          "ink"
+        ],
+        [
+          "3X",
+          "red"
+        ]
+      ],
+      "footer_at": "karte"
+    },
+    {
+      "type": "meter",
+      "header": "LOSS",
+      "from": 2000,
+      "to": 25000,
+      "kind": "inr_neg",
+      "color": "red",
+      "start": "chhota",
+      "end": "bada",
+      "footer": [
+        [
+          "CHHOTA SE",
+          "ink"
+        ],
+        [
+          "BADA",
+          "red"
+        ]
+      ],
+      "footer_at": "bada"
+    },
+    {
+      "header": "TRADE MEIN",
+      "big": "EGO",
+      "big_at": "ego",
+      "strike_at": "mat",
+      "pill": "MAT LAO"
+    },
+    {
+      "h4": "GALAT? MAAN LO",
+      "h5": "AGLA MAUKA",
+      "curve": "equity",
+      "floor": "STOP LOSS",
+      "chips": [
+        [
+          "STOP LOSS",
+          "chhota"
+        ],
+        [
+          "EXIT",
+          "lekar"
+        ],
+        [
+          "NEXT",
+          "mauke"
+        ]
+      ]
+    }
+  ],
+  "renderer": "reel_auto.py"
+}

@@ -1,0 +1,178 @@
+{
+  "id": "012-journal-16x9",
+  "audio_from": "012-journal-16x9",
+  "title": "Trading journal: sabse sasta teacher (16:9 explainer, white theme, music)",
+  "marquee": [
+    "TRADING JOURNAL",
+    "ENTRY · EXIT · REASON",
+    "GALTIYAN",
+    "EK HI GALTI",
+    "MEASURE",
+    "IMPROVE",
+    "AJEX"
+  ],
+  "person": "assets/person-cutout.png",
+  "logo": "assets/ajex-logo.png",
+  "brand": "AJEX",
+  "voice_id": "CwC6av1rPz6HaAYIqx5i",
+  "model_id": "eleven_v4",
+  "single_take": true,
+  "music": "assets/music/te-conoci-super-slowed.mp3",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.85,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+  },
+  "sfx": "minimal",
+  "logo_bg": "black",
+  "max_gap": 0.12,
+  "music_drop": 18.55,
+  "mix_voice": 0.7,
+  "mix_music": 0.2,
+  "mix_sfx": 0.4,
+  "music_post": 1.0,
+  "end_fade": 0.3,
+  "lines": [
+    {
+      "tts": "[warm] Trading में सबसे सस्ता teacher तुम्हारा trading journal है!",
+      "cap": "Trading mein sabse sasta teacher tumhara trading journal hai.",
+      "hl": [
+        "journal"
+      ]
+    },
+    {
+      "tts": "[warm] हर trade की entry, exit और reason लिखो,",
+      "cap": "Har trade ki entry, exit aur reason likho,",
+      "hl": [
+        "reason",
+        "likho"
+      ]
+    },
+    {
+      "tts": "हफ्ते के end में अपनी गलतियाँ खुद दिख जाएंगी।",
+      "cap": "hafte ke end mein apni galtiyan khud dikh jaayengi.",
+      "hl": [
+        "galtiyan"
+      ]
+    },
+    {
+      "tts": "[warm] एक ही गलती दो बार मत दोहराओ!",
+      "cap": "Ek hi galti do baar mat dohraao.",
+      "hl": [
+        "galti"
+      ]
+    },
+    {
+      "tts": "[warm] जो measure होता है,",
+      "cap": "Jo measure hota hai,",
+      "hl": [
+        "measure"
+      ]
+    },
+    {
+      "tts": "वही improve होता है!",
+      "cap": "vahi improve hota hai.",
+      "hl": [
+        "improve"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "type": "versus",
+      "header": "SABSE SASTA TEACHER",
+      "old": "₹50,000 COURSE",
+      "strike": "teacher",
+      "new": "TRADING JOURNAL",
+      "new_at": "journal",
+      "mark": "check",
+      "in_at": "sabse"
+    },
+    {
+      "type": "checklist",
+      "header": "AAJ KA TRADE",
+      "rows": [
+        [
+          "ENTRY",
+          "₹1,240",
+          "entry"
+        ],
+        [
+          "EXIT",
+          "₹1,310",
+          "exit"
+        ],
+        [
+          "REASON",
+          "BREAKOUT",
+          "reason"
+        ]
+      ],
+      "footer": [
+        [
+          "ROZ",
+          "ink"
+        ],
+        [
+          "LIKHO",
+          "red"
+        ]
+      ],
+      "footer_at": "likho"
+    },
+    {
+      "type": "dots",
+      "header": "IS HAFTE KE 10 TRADES",
+      "n": 10,
+      "from": "end",
+      "to": "galtiyan",
+      "pattern": "cxccxcccxc",
+      "footer": [
+        [
+          "GALTIYAN",
+          "ink"
+        ],
+        [
+          "{x}",
+          "red"
+        ]
+      ],
+      "footer_at": "galtiyan"
+    },
+    {
+      "header": "EK HI GALTI",
+      "big": "DO BAAR",
+      "big_at": "do",
+      "strike_at": "mat",
+      "pill": "MAT DOHRAO"
+    },
+    {
+      "h4": "MEASURE",
+      "h5": "IMPROVE",
+      "curve": "equity",
+      "top": {
+        "from": 38,
+        "to": 64,
+        "kind": "pct",
+        "suffix": " WIN"
+      },
+      "chips": [
+        [
+          "LIKHO",
+          "vahi"
+        ],
+        [
+          "REVIEW",
+          "improve"
+        ],
+        [
+          "FIX",
+          "hai"
+        ]
+      ]
+    }
+  ],
+  "renderer": "reel_auto.py"
+}

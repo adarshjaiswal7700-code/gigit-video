@@ -37,3 +37,20 @@ python3 make_explainer.py scripts/003-discipline-16x9.json
 ```
 
 The cards are written for the discipline script; a new script needs new card scenes.
+
+## Spec-driven reels (reel_auto.py), reels 010+
+
+`reel_auto.py` renders the 008/009 look (white theme, person cut-out, cards, warm voice, music bed,
+full music on the black AJEX card) from the spec alone, so a new reel needs no new Python.
+The spec has 6 `lines` and 5 `cards`: line 0 is a `versus` card, lines 1-2 take any card type
+(`versus`, `meter`, `dots`, `chart`, `checklist`), line 3 is the face close-up with a struck word
+and a red pill, lines 4-5 share the final curve card with chips. Field reference: top of `reel_auto.py`;
+examples: `scripts/010-*.json` to `scripts/015-*.json`.
+
+```bash
+python3 make_voice.py scripts/0NN-<name>.json
+python3 reel_auto.py scripts/0NN-<name>.json
+```
+
+Debug single frames: `ONLY_T=3.2,7.5 python3 reel_auto.py scripts/0NN-<name>.json` writes PNGs to `build/<id>/`.
+Tip: write "loss" as लॉस in `tts` (the voice clips the English word mid-sentence).

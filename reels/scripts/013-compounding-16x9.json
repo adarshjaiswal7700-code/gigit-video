@@ -1,0 +1,181 @@
+{
+  "id": "013-compounding-16x9",
+  "audio_from": "013-compounding-16x9",
+  "title": "Compounding: slow aur steady (16:9 explainer, white theme, music)",
+  "marquee": [
+    "DOUBLE NAHI",
+    "3% MAHINA",
+    "1 SAAL",
+    "JACKPOT",
+    "SLOW & STEADY",
+    "WEALTH",
+    "AJEX"
+  ],
+  "person": "assets/person-cutout.png",
+  "logo": "assets/ajex-logo.png",
+  "brand": "AJEX",
+  "voice_id": "CwC6av1rPz6HaAYIqx5i",
+  "model_id": "eleven_v4",
+  "single_take": true,
+  "music": "assets/music/te-conoci-super-slowed.mp3",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.85,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+  },
+  "sfx": "minimal",
+  "logo_bg": "black",
+  "max_gap": 0.12,
+  "music_drop": 18.55,
+  "mix_voice": 0.7,
+  "mix_music": 0.2,
+  "mix_sfx": 0.4,
+  "music_post": 1.0,
+  "end_fade": 0.3,
+  "lines": [
+    {
+      "tts": "[warm] Trading में एक दिन में double नहीं, हर महीने थोड़ा grow करो!",
+      "cap": "Trading mein ek din mein double nahi, har mahine thoda grow karo.",
+      "hl": [
+        "thoda",
+        "grow"
+      ]
+    },
+    {
+      "tts": "[warm] सिर्फ तीन percent महीना भी compounding से,",
+      "cap": "Sirf teen percent mahina bhi compounding se,",
+      "hl": [
+        "teen",
+        "percent",
+        "compounding"
+      ]
+    },
+    {
+      "tts": "एक साल में capital को लगभग डेढ़ गुना कर देता है।",
+      "cap": "ek saal mein capital ko lagbhag dedh guna kar deta hai.",
+      "hl": [
+        "dedh",
+        "guna"
+      ]
+    },
+    {
+      "tts": "[warm] Jackpot के चक्कर में मत पड़ो!",
+      "cap": "Jackpot ke chakkar mein mat pado.",
+      "hl": [
+        "jackpot"
+      ]
+    },
+    {
+      "tts": "[warm] Slow और steady,",
+      "cap": "Slow aur steady,",
+      "hl": [
+        "slow",
+        "steady"
+      ]
+    },
+    {
+      "tts": "यही असली wealth बनाता है!",
+      "cap": "yahi asli wealth banata hai.",
+      "hl": [
+        "wealth"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "type": "versus",
+      "header": "TARGET KYA HO?",
+      "old": "1 DIN MEIN 2X",
+      "strike": "nahi",
+      "new": "HAR MAHINE GROW",
+      "new_at": "har",
+      "mark": "check",
+      "in_at": "ek"
+    },
+    {
+      "type": "dots",
+      "header": "3% HAR MAHINA, 12 MAHINE",
+      "n": 12,
+      "from": "teen",
+      "to": "se",
+      "pattern": "f",
+      "value": {
+        "start": 100000,
+        "mult": 1.03,
+        "kind": "inr",
+        "bar_range": [
+          0,
+          142576
+        ]
+      },
+      "bar": true,
+      "footer": [
+        [
+          "CAPITAL",
+          "ink"
+        ],
+        [
+          "{v}",
+          "red"
+        ]
+      ]
+    },
+    {
+      "type": "chart",
+      "header": "1 SAAL",
+      "path": "compound",
+      "color": "red",
+      "markers": [
+        {
+          "at": "saal",
+          "label": "₹1,00,000"
+        }
+      ],
+      "footer": [
+        [
+          "1.4X",
+          "red"
+        ],
+        [
+          "CAPITAL",
+          "ink"
+        ]
+      ],
+      "footer_at": "dedh"
+    },
+    {
+      "header": "JACKPOT KE CHAKKAR",
+      "big": "ALL IN",
+      "big_at": "jackpot",
+      "strike_at": "mat",
+      "pill": "MAT PADO"
+    },
+    {
+      "h4": "SLOW & STEADY",
+      "h5": "ASLI WEALTH",
+      "curve": "compound",
+      "top": {
+        "from": 1,
+        "to": 5.9,
+        "kind": "x"
+      },
+      "chips": [
+        [
+          "3%",
+          "yahi"
+        ],
+        [
+          "SABR",
+          "wealth"
+        ],
+        [
+          "TIME",
+          "banata"
+        ]
+      ]
+    }
+  ],
+  "renderer": "reel_auto.py"
+}

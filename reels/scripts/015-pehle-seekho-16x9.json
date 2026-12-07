@@ -1,0 +1,166 @@
+{
+  "id": "015-pehle-seekho-16x9",
+  "audio_from": "015-pehle-seekho-16x9",
+  "title": "Pehle seekho: paisa nahi, time lagao (16:9 explainer, white theme, music)",
+  "marquee": [
+    "TIME LAGAO",
+    "6 MAHINE SEEKHO",
+    "CHHOTA CAPITAL",
+    "SAARA PAISA",
+    "LEARNING",
+    "PROFIT",
+    "AJEX"
+  ],
+  "person": "assets/person-cutout.png",
+  "logo": "assets/ajex-logo.png",
+  "brand": "AJEX",
+  "voice_id": "CwC6av1rPz6HaAYIqx5i",
+  "model_id": "eleven_v4",
+  "single_take": true,
+  "music": "assets/music/te-conoci-super-slowed.mp3",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.85,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+  },
+  "sfx": "minimal",
+  "logo_bg": "black",
+  "max_gap": 0.12,
+  "music_drop": 18.55,
+  "mix_voice": 0.7,
+  "mix_music": 0.2,
+  "mix_sfx": 0.4,
+  "music_post": 1.0,
+  "end_fade": 0.3,
+  "lines": [
+    {
+      "tts": "[warm] Market में पैसा लगाने से पहले, time लगाओ!",
+      "cap": "Market mein paisa lagaane se pehle, time lagao.",
+      "hl": [
+        "time"
+      ]
+    },
+    {
+      "tts": "[warm] पहले छह महीने सीखो, paper trade करो,",
+      "cap": "Pehle chhah mahine seekho, paper trade karo,",
+      "hl": [
+        "seekho",
+        "paper"
+      ]
+    },
+    {
+      "tts": "फिर छोटे capital से real trading शुरू करो।",
+      "cap": "phir chhote capital se real trading shuru karo.",
+      "hl": [
+        "chhote",
+        "capital"
+      ]
+    },
+    {
+      "tts": "[warm] सारा पैसा पहले दिन मत लगाओ!",
+      "cap": "Saara paisa pehle din mat lagao.",
+      "hl": [
+        "saara"
+      ]
+    },
+    {
+      "tts": "[warm] Learning की fees कम रखो,",
+      "cap": "Learning ki fees kam rakho,",
+      "hl": [
+        "fees"
+      ]
+    },
+    {
+      "tts": "[warm] Profit तो बाद की बात है!",
+      "cap": "profit to baad ki baat hai.",
+      "hl": [
+        "profit"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "type": "versus",
+      "header": "PEHLE KYA LAGAO?",
+      "old": "PAISA",
+      "strike": "pehle",
+      "new": "TIME",
+      "new_at": "time",
+      "mark": "check",
+      "in_at": "paisa"
+    },
+    {
+      "type": "dots",
+      "header": "PEHLE 6 MAHINE",
+      "n": 6,
+      "from": "chhah",
+      "to": "seekho",
+      "pattern": "c",
+      "footer": [
+        [
+          "{n}/6",
+          "red"
+        ],
+        [
+          "PAPER TRADE",
+          "ink"
+        ]
+      ]
+    },
+    {
+      "type": "meter",
+      "header": "REAL TRADING KI SHURUAAT",
+      "from": 0,
+      "to": 10000,
+      "kind": "inr",
+      "start": "chhote",
+      "end": "real",
+      "footer": [
+        [
+          "CHHOTA",
+          "ink"
+        ],
+        [
+          "CAPITAL",
+          "red"
+        ]
+      ],
+      "footer_at": "capital"
+    },
+    {
+      "header": "PEHLE DIN",
+      "big": "SAARA PAISA",
+      "big_at": "saara",
+      "strike_at": "mat",
+      "pill": "MAT LAGAO"
+    },
+    {
+      "h4": "LEARNING",
+      "h5": "PROFIT BAAD MEIN",
+      "curve": "compound",
+      "top": {
+        "from": 0,
+        "to": 60,
+        "kind": "pct",
+        "prefix": "+"
+      },
+      "chips": [
+        [
+          "SEEKHO",
+          "profit"
+        ],
+        [
+          "PAPER",
+          "baad"
+        ],
+        [
+          "REAL",
+          "baat"
+        ]
+      ]
+    }
+  ],
+  "renderer": "reel_auto.py"
+}
