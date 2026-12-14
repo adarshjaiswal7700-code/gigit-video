@@ -63,6 +63,8 @@ def fmt_value(v, kind="int", prefix="", suffix=""):
         body = "₹" + inr(v)
     elif kind == "inr_neg":
         body = "-₹" + inr(v)
+    elif kind == "inr_signed":
+        body = ("+" if v >= 0 else "-") + "\u20b9" + inr(v)
     elif kind == "pct":
         body = f"{v:.0f}%"
     elif kind == "x":
@@ -99,6 +101,32 @@ PATHS = {
 }
 
 
+def karaoke_sprite(chunk, active):
+    """Caption pill where words up to `active` are lit (black / red) and the rest wait in light gray."""
+    from PIL import ImageFilter
+    f = font("ExtraBold", 54)
+    parts = []
+    for i, w in enumerate(chunk):
+        col = (RED if w["hl"] else INK) if i <= active else (196, 199, 205)
+        parts.append((w["word"].strip(PUNCT).upper(), col))
+    space = f.getlength(" ")
+    tw = sum(f.getlength(p) for p, _ in parts) + space * (len(parts) - 1)
+    asc, desc = f.getmetrics()
+    px, py, P = 36, 20, 50
+    pw, ph = int(tw + 2 * px), int(asc + desc + 2 * py - 10)
+    img = Image.new("RGBA", (pw + 2 * P, ph + 2 * P), (15, 18, 30, 0))
+    sh = Image.new("L", img.size, 0)
+    ImageDraw.Draw(sh).rounded_rectangle([P, P + 10, P + pw, P + ph + 10], 24, fill=50)
+    img.putalpha(sh.filter(ImageFilter.GaussianBlur(16)))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([P, P, P + pw, P + ph], 24, fill=WHITE + (255,), outline=(232, 233, 236, 255), width=2)
+    x = P + px
+    for p, c in parts:
+        d.text((x, P + py - 5), p, font=f, fill=c + (255,))
+        x += f.getlength(p) + space
+    return img
+
+
 def main(spec_path):
     spec = json.load(open(spec_path))
     adir = os.path.join(ROOT, "build", spec["audio_from"])
@@ -123,7 +151,9 @@ def main(spec_path):
     cards = spec["cards"]
     logo_in = words[-1]["end"] + 0.7
     dur = logo_in + spec.get("logo_hold", 2.6)
-    nframes = int(math.ceil(dur * FPS))
+    premium = spec.get("premium", False)
+    fps = 60 if premium else FPS
+    nframes = int(math.ceil(dur * fps))
 
     # assets
     bg = make_bg()
@@ -136,6 +166,24 @@ def main(spec_path):
     lw = 640
     logo = logo.resize((lw, round(logo.height * lw / logo.width)), Image.LANCZOS)
     mq_top = [marquee_strip(s, 210, (234, 235, 239)) for s in spec["marquee"]]
+    if premium:
+        fb = font("ExtraBold", 26)
+        btxt = spec.get("badge", "AJEX · TRADING RULES")
+        bw = int(fb.getlength(btxt)) + 76
+        badge = Image.new("RGBA", (bw, 56), (0, 0, 0, 0))
+        bd = ImageDraw.Draw(badge)
+        bd.rounded_rectangle([0, 0, bw - 1, 55], 28, fill=INK + (235,))
+        bd.ellipse([22, 20, 38, 36], fill=RED + (255,))
+        bd.text((52, 28), btxt, font=fb, fill=WHITE + (255,), anchor="lm")
+        fe = font("Bold", 28)
+        etxt = spec.get("end_line", "FOLLOW FOR DAILY TRADING RULES")
+        end_line = Image.new("RGBA", (int(fe.getlength(etxt)) + 6 * len(etxt) + 20, 50), (0, 0, 0, 0))
+        put_text(end_line, 10, 10, etxt, fe, (170, 172, 180), tracking=6)
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        rr = np.sqrt(((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2)
+        vignette = (1 - 0.10 * np.clip(rr - 0.55, 0, None) ** 1.6)[..., None]
+        grng = np.random.default_rng(3)
+        grains = [grng.normal(0, 3.2, (H, W, 1)).astype(np.float32) for _ in range(6)]
     mq_bottom, mq_bottom_w = marquee_strip(spec.get("brand", "AJEX"), 210, (246, 196, 198), outline=True)
 
     x_big = circle_sprite(44, outline=LIGHT, width=4, mark="x", mark_color=MUTED)
@@ -162,7 +210,8 @@ def main(spec_path):
     for ci, ch in enumerate(chunks):
         s = ch[0]["start"] - 0.05
         e = chunks[ci + 1][0]["start"] - 0.05 if ci + 1 < len(chunks) else ch[-1]["end"] + 0.45
-        cap_spans.append((s, min(e, ch[-1]["end"] + 0.7), caption_sprite(ch)))
+        sprites = [karaoke_sprite(ch, k) for k in range(len(ch))] if premium else [caption_sprite(ch)]
+        cap_spans.append((s, min(e, ch[-1]["end"] + 0.7), sprites, [w["start"] for w in ch]))
 
     # timings
     c0 = cards[0]
@@ -274,7 +323,12 @@ def main(spec_path):
         subs = {"n": shown, "x": crosses, "v": ""}
         val = c.get("value")
         if val:
-            v = val["start"] * val["mult"] ** shown if "mult" in val else val["start"] + val.get("add", 0) * shown
+            if "per" in val:  # value per dot style, e.g. win +3000 / loss -1000
+                v = val.get("start", 0) + sum(val["per"][pattern[i]] for i in range(shown))
+            elif "mult" in val:
+                v = val["start"] * val["mult"] ** shown
+            else:
+                v = val["start"] + val.get("add", 0) * shown
             subs["v"] = fmt_value(v, val.get("kind", "int"), val.get("prefix", ""), val.get("suffix", ""))
             if c.get("bar"):
                 lo, hi = val.get("bar_range", [0, max(v, val["start"]) or 1])
@@ -288,8 +342,8 @@ def main(spec_path):
             kg = ease_out((t - tg) / 0.35)
             if kg > 0:
                 fg = font("ExtraBold", 34)
-                put_text(img, P + w - 56 - 70 - fg.getlength(tag["text"]), P + 384, tag["text"], fg, INK, a=kg)
-                stamp(img, chk_mid, P + w - 56 - 26, P + 404, kg, 0.5 + 0.5 * ease_back((t - tg) / 0.45))
+                put_text(img, P + w - 56 - 70 - fg.getlength(tag["text"]), P + 44, tag["text"], fg, INK, a=kg)
+                stamp(img, chk_mid, P + w - 56 - 26, P + 64, kg, 0.5 + 0.5 * ease_back((t - tg) / 0.45))
         return img, P
 
     def card_chart(c, li, t):
@@ -458,9 +512,9 @@ def main(spec_path):
     # ------------------------------------------------------------------ render
     out = os.path.join(bdir, f"{spec['id']}-video.mp4")
     only = os.environ.get("ONLY_T")
-    times = [float(x) for x in only.split(",")] if only else [fi / FPS for fi in range(nframes)]
+    times = [float(x) for x in only.split(",")] if only else [fi / fps for fi in range(nframes)]
     enc = None if only else subprocess.Popen(
-        ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
+        ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps),
          "-i", "pipe:0", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", out],
         stdin=subprocess.PIPE)
     for fi, t in enumerate(times):
@@ -522,11 +576,30 @@ def main(spec_path):
             if k > 0:
                 stamp(frame, logo, W / 2, H / 2, ease_out(k), 0.94 + 0.06 * ease_out(k))
 
-        for s, e, sp in cap_spans:
+        if premium:  # slow, constant push-in on the whole scene (UI on top stays sharp)
+            zp = 1 + 0.035 * clamp01(t / dur)
+            cw, ch = W / zp, H / zp
+            frame = frame.crop((int((W - cw) / 2), int((H - ch) / 2), int((W + cw) / 2), int((H + ch) / 2))
+                               ).resize((W, H), Image.BICUBIC)
+            if t >= logo_in + 0.6:
+                ke = ease_out((t - (logo_in + 0.6)) / 0.6)
+                stamp(frame, end_line, W / 2, H / 2 + logo.height / 2 + 70, ke)
+
+        for s, e, sps, starts in cap_spans:
             if s <= t < e:
                 k = (t - s) / 0.14
                 a = ease_out(k) * (1 - ease_out((t - (e - 0.08)) / 0.08))
-                stamp(frame, sp, W / 2, H - 100, a, 0.94 + 0.06 * ease_back(k))
+                ai = max(0, sum(1 for st in starts if st <= t + 0.03) - 1)
+                stamp(frame, sps[min(ai, len(sps) - 1)], W / 2, H - 100, a, 0.94 + 0.06 * ease_back(k))
+
+        if premium:
+            kb_ = ease_out((t - 0.5) / 0.5) * (1 - ease_out((t - (logo_in - 0.3)) / 0.3))
+            if kb_ > 0:
+                frame.alpha_composite(with_alpha(badge, kb_), (52, 44))
+            pb = clamp01(t / (logo_in - 0.2)) * (1 - ease_out((t - (logo_in - 0.3)) / 0.3))
+            if pb > 0:
+                ImageDraw.Draw(frame).rectangle([0, H - 7, int(W * clamp01(t / (logo_in - 0.2))), H],
+                                                fill=RED + (int(255 * min(1.0, pb * 4)),))
 
         ef = spec.get("end_fade", 0.3)
         if t > dur - ef:
@@ -534,7 +607,12 @@ def main(spec_path):
         if only:
             frame.convert("RGB").save(os.path.join(bdir, f"frame_{t:05.2f}.png"))
             continue
-        enc.stdin.write(frame.convert("RGB").tobytes())
+        if premium:  # film grain + soft vignette
+            arr = np.asarray(frame.convert("RGB"), np.float32)
+            arr = arr * vignette + grains[fi % len(grains)]
+            enc.stdin.write(arr.clip(0, 255).astype(np.uint8).tobytes())
+        else:
+            enc.stdin.write(frame.convert("RGB").tobytes())
         if fi % 150 == 0:
             print(f"frame {fi}/{nframes}", flush=True)
     if only:
@@ -564,6 +642,19 @@ def main(spec_path):
     music *= np.clip(tt / 0.6, 0, 1)
     i_drop = int(logo_in * ASR)
     bed = music * 10 ** ((-16 - lufs(music[:i_drop - int(0.1 * ASR)])) / 20)
+    if premium:  # duck the music bed under the voice, let it breathe in the gaps
+        win = int(0.05 * ASR)
+        env = np.sqrt(np.convolve(voice ** 2, np.ones(win) / win, mode="same"))
+        env /= (np.percentile(env[env > 1e-4], 90) if np.any(env > 1e-4) else 1.0)
+        env = np.clip(env, 0, 1)
+        sm = np.zeros_like(env)
+        a_up, a_dn = math.exp(-1 / (0.01 * ASR)), math.exp(-1 / (0.25 * ASR))
+        acc = 0.0
+        for i in range(0, n, 48):  # envelope follower at 1 kHz, then upsample
+            x = float(env[i])
+            acc = x + (acc - x) * (a_up if x > acc else a_dn) ** 48
+            sm[i:i + 48] = acc
+        bed = bed * (1 - 0.5 * sm) * 1.35
 
     sfx = np.zeros(n, np.float32)
     for at, name, g in sfx_events:
@@ -584,13 +675,22 @@ def main(spec_path):
     raw = os.path.join(bdir, "mix.f32")
     mix.astype(np.float32).tofile(raw)
     final = os.path.join(bdir, f"{spec['id']}.mp4")
+    # stereo output: some phones/apps play a mono AAC track badly (one side only or muted)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out, "-f", "f32le", "-ar", str(ASR), "-ac", "1",
-                    "-i", raw, "-filter_complex", f"[1:a]alimiter=limit={spec.get('limit', 0.87)}:attack=1:release=50:level=disabled[a]",
+                    "-i", raw, "-filter_complex",
+                    f"[1:a]alimiter=limit={spec.get('limit', 0.87)}:attack=1:release=50:level=disabled,"
+                    "pan=stereo|c0=c0|c1=c0[a]", "-ac", "2",
                     "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k",
                     "-ar", "48000", "-shortest", "-movflags", "+faststart", final], check=True)
     os.remove(raw)
     os.remove(out)
     print("done ->", final)
+    if not os.environ.get("SKIP_VOICE_CHECK"):
+        from check_voice import check
+        ok, ratio, text = check(spec, final)
+        print(f"voice check {'OK' if ok else 'FAILED'} ({ratio:.2f}): {text}")
+        if not ok:
+            sys.exit(2)
 
 
 if __name__ == "__main__":

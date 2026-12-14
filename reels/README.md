@@ -54,3 +54,17 @@ python3 reel_auto.py scripts/0NN-<name>.json
 
 Debug single frames: `ONLY_T=3.2,7.5 python3 reel_auto.py scripts/0NN-<name>.json` writes PNGs to `build/<id>/`.
 Tip: write "loss" as लॉस in `tts` (the voice clips the English word mid-sentence).
+
+### Premium mode (reels 016+)
+
+Add `"premium": true` (and optionally `"badge"`, `"end_line"`) to a spec for: 60 fps, karaoke captions
+(the spoken word lights up), a series badge top-left, a red progress bar, a slow push-in, film grain and
+vignette, a "follow" line under the end logo, and the music bed ducking under the voice.
+
+### Voice check
+
+Every render now ends with `check_voice.py`: the finished video is transcribed (ElevenLabs speech-to-text)
+and compared with the script, every spoken word must be audible in both channels, and the audio must be
+stereo. The render exits with code 2 if the check fails. Run it alone with
+`python3 check_voice.py scripts/0NN-<name>.json`. Set `SKIP_VOICE_CHECK=1` to skip it.
+Audio is written as stereo because some phones and apps play a mono AAC track badly.

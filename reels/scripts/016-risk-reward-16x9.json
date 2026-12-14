@@ -1,0 +1,187 @@
+{
+  "id": "016-risk-reward-16x9",
+  "audio_from": "016-risk-reward-16x9",
+  "title": "Risk reward: har trade jeetna zaroori nahi (16:9 premium explainer)",
+  "premium": true,
+  "badge": "TRADING RULE #16",
+  "marquee": [
+    "RISK : REWARD",
+    "1 : 3",
+    "4/10 WIN",
+    "BADA STOP LOSS",
+    "PEHLE R:R",
+    "NO TENSION",
+    "AJEX"
+  ],
+  "person": "assets/person-cutout.png",
+  "logo": "assets/ajex-logo.png",
+  "brand": "AJEX",
+  "voice_id": "CwC6av1rPz6HaAYIqx5i",
+  "model_id": "eleven_v4",
+  "single_take": true,
+  "music": "assets/music/te-conoci-super-slowed.mp3",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.85,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+  },
+  "sfx": "minimal",
+  "logo_bg": "black",
+  "max_gap": 0.12,
+  "music_drop": 18.55,
+  "mix_voice": 0.7,
+  "mix_music": 0.2,
+  "mix_sfx": 0.4,
+  "music_post": 1.0,
+  "end_fade": 0.3,
+  "renderer": "reel_auto.py",
+  "lines": [
+    {
+      "tts": "[warm] Trading में हर trade जीतना ज़रूरी नहीं, risk reward सही होना चाहिए!",
+      "cap": "Trading mein har trade jeetna zaroori nahi, risk reward sahi hona chahiye.",
+      "hl": [
+        "risk",
+        "reward"
+      ]
+    },
+    {
+      "tts": "[warm] अगर हर trade में एक रुपया risk करके तीन रुपये कमाते हो,",
+      "cap": "Agar har trade mein ek rupya risk karke teen rupaye kamate ho,",
+      "hl": [
+        "ek",
+        "teen"
+      ]
+    },
+    {
+      "tts": "तो दस में से सिर्फ चार trades जीतकर भी profit में रहोगे।",
+      "cap": "to das mein se sirf chaar trades jeetkar bhi profit mein rahoge.",
+      "hl": [
+        "chaar",
+        "profit"
+      ]
+    },
+    {
+      "tts": "[warm] छोटा target और बड़ा stop loss मत रखो!",
+      "cap": "Chhota target aur bada stop loss mat rakho.",
+      "hl": [
+        "bada"
+      ]
+    },
+    {
+      "tts": "[warm] Entry से पहले risk reward देखो,",
+      "cap": "Entry se pehle risk reward dekho,",
+      "hl": [
+        "risk",
+        "reward"
+      ]
+    },
+    {
+      "tts": "फिर win rate की tension नहीं रहेगी!",
+      "cap": "phir win rate ki tension nahi rahegi.",
+      "hl": [
+        "tension"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "type": "versus",
+      "header": "ASLI GAME KYA HAI?",
+      "old": "100% WIN RATE",
+      "strike": "nahi",
+      "new": "RISK : REWARD",
+      "new_at": "risk",
+      "mark": "check",
+      "in_at": "har"
+    },
+    {
+      "type": "checklist",
+      "header": "HAR TRADE KA HISAAB",
+      "rows": [
+        [
+          "RISK",
+          "₹1",
+          "ek"
+        ],
+        [
+          "REWARD",
+          "₹3",
+          "teen"
+        ],
+        [
+          "RATIO",
+          "1 : 3",
+          "kamate"
+        ]
+      ],
+      "footer": [
+        [
+          "RISK REWARD",
+          "ink"
+        ],
+        [
+          "1 : 3",
+          "red"
+        ]
+      ],
+      "footer_at": "ho"
+    },
+    {
+      "type": "dots",
+      "header": "10 TRADES · SIRF 4 WIN",
+      "n": 10,
+      "from": "das",
+      "to": "jeetkar",
+      "pattern": "cxxcxcxxcx",
+      "value": {
+        "per": {
+          "c": 3000,
+          "x": -1000
+        },
+        "kind": "inr_signed"
+      },
+      "footer": [
+        [
+          "NET P&L",
+          "ink"
+        ],
+        [
+          "{v}",
+          "red"
+        ]
+      ],
+      "tag": {
+        "text": "PROFIT",
+        "at": "profit"
+      }
+    },
+    {
+      "header": "CHHOTA TARGET +",
+      "big": "BADA STOP LOSS",
+      "big_at": "bada",
+      "strike_at": "mat",
+      "pill": "MAT RAKHO"
+    },
+    {
+      "h4": "PEHLE RISK REWARD",
+      "h5": "NO TENSION",
+      "curve": "equity",
+      "chips": [
+        [
+          "1 : 3",
+          "phir"
+        ],
+        [
+          "SL",
+          "tension"
+        ],
+        [
+          "TARGET",
+          "rahegi"
+        ]
+      ]
+    }
+  ]
+}
