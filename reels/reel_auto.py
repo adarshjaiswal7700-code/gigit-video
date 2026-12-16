@@ -487,7 +487,7 @@ def main(spec_path):
                 ex, ey = pts[-1]
                 d.ellipse([ex - 13, ey - 13, ex + 13, ey + 13], fill=RED + (255,))
                 d.ellipse([ex - 6, ey - 6, ex + 6, ey + 6], fill=WHITE + (255,))
-            v = top["from"] + (top["to"] - top["from"]) * cvals[int(n * kc)]
+            v = top["from"] + (top["to"] - top["from"]) * kc  # ends exactly on "to"
             val = fmt_value(v, top.get("kind", "pct"), top.get("prefix", ""), top.get("suffix", ""))
             f = font("ExtraBold", 72)
             put_text(img, right - f.getlength(val) - 6, P + 40, val, f, INK)

@@ -47,7 +47,7 @@
       ]
     },
     {
-      "tts": "[warm] Alarm बजता है और तुम snooze दबा देते हो,",
+      "tts": "[warm] अलार्म बजता है और तुम snooze दबा देते हो,",
       "cap": "Alarm bajta hai aur tum snooze daba dete ho,",
       "hl": [
         "snooze"

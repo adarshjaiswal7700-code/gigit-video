@@ -51,7 +51,7 @@ R.append(("018-feeling-decision", "Motivation feeling hai, discipline decision",
     {"type": "dots", "header": "DECISION = HAR DIN", "n": 7, "from": "har", "to": "deta", "pattern": "c",
      "footer": [["{n}/7", "red"], ["DIN", "ink"]]},
     C("MOOD KE BHAROSE", "KAAM CHHODNA", "kaam", "MAT CHHODO"),
-    F("DECIDE", "SHOW UP DAILY", [["DECIDE", "phir"], ["SHOW UP", "show"], ["REPEAT", "karo"]], top=DAY(1, 90))]))
+    F("DECIDE", "SHOW UP DAILY", [["DECIDE", "phir"], ["SHOW UP", "show"]], top=DAY(1, 90))]))
 
 R.append(("019-consistency-jeetti", "Roz ki consistency jeetti hai", [
     L("[warm] एक दिन की मेहनत नहीं, रोज़ की consistency जीतती है!",
@@ -86,7 +86,7 @@ R.append(("020-discipline-azaadi", "Discipline bandhan nahi, azaadi hai", [
     {"type": "chart", "header": "KAL KI ZINDAGI", "path": "rise", "color": "red",
      "footer": [["MARZI KI", "red"], ["ZINDAGI", "ink"]], "footer_at": "marzi"},
     C("AAJ KA AARAM", "KAL BECHNA", "kal", "MAT BECHO"),
-    F("AAJ DARD", "KAL AZAADI", [["SABR", "kal"], ["CONTROL", "poori"], ["AZAADI", "milegi"]], curve="compound",
+    F("AAJ DARD", "KAL AZAADI", [["SABR", "kal"], ["AZAADI", "milegi"]], curve="compound",
       top={"from": 0, "to": 100, "kind": "pct", "prefix": "+"})]))
 
 R.append(("021-chhoti-aadatein", "Badi success chhoti aadaton se", [
@@ -132,7 +132,7 @@ R.append(("023-comfort-zone", "Comfort zone aaram deta hai, growth nahi", [
     L("[warm] आराम को आदत मत बनाओ!", "Aaram ko aadat mat banao.", ["aaram"]),
     L("[warm] रोज़ थोड़ा uncomfortable रहो,", "Roz thoda uncomfortable raho,", ["uncomfortable"]),
     L("वही तुम्हें strong बनाएगा!", "wahi tumhe strong banayega.", ["strong"])], [
-    V("COMFORT ZONE DETA HAI", "GROWTH", "nahi", "SIRF AARAM", "nahi", in_at="zone", mark="alert"),
+    V("COMFORT ZONE DETA HAI", "GROWTH", "nahi", "SIRF AARAM", "aaram", in_at="zone", mark="alert"),
     {"type": "meter", "header": "DAR KA MATLAB", "from": 0, "to": 100, "kind": "pct", "suffix": " SEEKH RAHE",
      "color": "red", "start": "dar", "end": "seekh", "footer": [["GROWTH", "ink"], ["ON", "red"]], "footer_at": "seekh"},
     {"type": "chart", "header": "NEXT LEVEL", "path": "rise", "color": "ink",
@@ -162,7 +162,7 @@ R.append(("024-phone-sapne", "Tumhara time phone nahi, sapne deserve karte hain"
 R.append(("025-khud-se-vaada", "Pehle khud se kiye vaade nibhao", [
     L("[warm] दुनिया से किए वादे नहीं, खुद से किए वादे पहले निभाओ!",
       "Duniya se kiye vaade nahi, khud se kiye vaade pehle nibhao.", ["khud"]),
-    L("[warm] Alarm बजता है और तुम snooze दबा देते हो,", "Alarm bajta hai aur tum snooze daba dete ho,", ["snooze"]),
+    L("[warm] अलार्म बजता है और तुम snooze दबा देते हो,", "Alarm bajta hai aur tum snooze daba dete ho,", ["snooze"]),
     L("हर snooze खुद से तोड़ा हुआ एक छोटा वादा है।", "har snooze khud se toda hua ek chhota vaada hai.",
       ["toda", "vaada"]),
     L("[warm] खुद से झूठ मत बोलो!", "Khud se jhooth mat bolo.", ["jhooth"]),
@@ -205,7 +205,7 @@ R.append(("027-akele-mein", "Asli discipline tab, jab koi dekh nahi raha", [
     L("[warm] तालियों के लिए काम मत करो!", "Taaliyon ke liye kaam mat karo.", ["taaliyon"]),
     L("[warm] चुपचाप मेहनत करो,", "Chupchaap mehnat karo,", ["chupchaap"]),
     L("result खुद शोर मचाएगा!", "result khud shor machayega.", ["shor"])], [
-    V("ASLI DISCIPLINE KAB?", "SABKE SAAMNE", "nahi", "AKELE MEIN", "raha", in_at="discipline"),
+    V("ASLI DISCIPLINE KAB?", "SABKE SAAMNE", "nahi", "AKELE MEIN", "jab", in_at="discipline"),
     {"type": "meter", "header": "LOG DEKH RAHE HAIN", "from": 0, "to": 1200, "kind": "int", "suffix": " VIEWS",
      "start": "sabke", "end": "aasaan", "footer": [["MEHNAT", "ink"], ["AASAAN", "red"]], "footer_at": "aasaan"},
     {"type": "checklist", "header": "RAAT 11 BAJE", "rows": [["VIEWS", "0", "raat"], ["TAALIYAN", "0", "akele"],
