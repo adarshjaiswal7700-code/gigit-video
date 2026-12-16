@@ -137,8 +137,8 @@ def main(script_path):
             sys.exit(f"{len(spans)} spoken words vs {len(caps)} caption words")
         if spec.get("max_gap") is not None:
             audio, spans = squeeze_gaps(audio, spans, spec["max_gap"])
-        a = max(0.0, spans[0][1] - 0.04)
-        b = min(len(audio) / SR, spans[-1][2] + 0.15)
+        a = max(0.0, spans[0][1] - 0.15)  # generous lead: never clip the first word
+        b = min(len(audio) / SR, spans[-1][2] + 0.3)
         seg = audio[int(a * SR):int(b * SR)].copy()
         fade = int(0.01 * SR)
         seg[:fade] *= np.linspace(0, 1, fade)
@@ -157,8 +157,8 @@ def main(script_path):
         caps = line["cap"].split()
         if len(spans) != len(caps):
             sys.exit(f"line {i}: {len(spans)} spoken words vs {len(caps)} caption words: {spans}")
-        a = max(0.0, spans[0][1] - 0.04)
-        b = min(len(audio) / SR, spans[-1][2] + 0.12)
+        a = max(0.0, spans[0][1] - 0.15)  # generous lead: never clip the first word
+        b = min(len(audio) / SR, spans[-1][2] + 0.25)
         seg = audio[int(a * SR):int(b * SR)].copy()
         fade = int(0.01 * SR)
         seg[:fade] *= np.linspace(0, 1, fade)
