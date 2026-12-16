@@ -1,0 +1,168 @@
+{
+  "id": "025-khud-se-vaada-16x9",
+  "audio_from": "025-khud-se-vaada-16x9",
+  "title": "Pehle khud se kiye vaade nibhao (16:9 premium, mindset series)",
+  "premium": true,
+  "badge": "AJEX · MINDSET #08",
+  "end_line": "FOLLOW FOR DAILY MOTIVATION",
+  "marquee": [
+    "KHUD SE",
+    "ALARM 6:00 BAJE",
+    "KHUD PE BHAROSA",
+    "JHOOTH",
+    "JO BOLO, WO KARO",
+    "CONFIDENCE",
+    "AJEX"
+  ],
+  "person": "assets/person-cutout.png",
+  "logo": "assets/ajex-logo.png",
+  "brand": "AJEX",
+  "voice_id": "CwC6av1rPz6HaAYIqx5i",
+  "model_id": "eleven_v4",
+  "single_take": true,
+  "music": "assets/music/te-conoci-super-slowed.mp3",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.85,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+  },
+  "sfx": "minimal",
+  "logo_bg": "black",
+  "max_gap": 0.12,
+  "music_drop": 18.55,
+  "mix_voice": 0.7,
+  "mix_music": 0.2,
+  "mix_sfx": 0.4,
+  "music_post": 1.0,
+  "end_fade": 0.3,
+  "renderer": "reel_auto.py",
+  "lines": [
+    {
+      "tts": "[warm] दुनिया से किए वादे नहीं, खुद से किए वादे पहले निभाओ!",
+      "cap": "Duniya se kiye vaade nahi, khud se kiye vaade pehle nibhao.",
+      "hl": [
+        "khud"
+      ]
+    },
+    {
+      "tts": "[warm] Alarm बजता है और तुम snooze दबा देते हो,",
+      "cap": "Alarm bajta hai aur tum snooze daba dete ho,",
+      "hl": [
+        "snooze"
+      ]
+    },
+    {
+      "tts": "हर snooze खुद से तोड़ा हुआ एक छोटा वादा है।",
+      "cap": "har snooze khud se toda hua ek chhota vaada hai.",
+      "hl": [
+        "toda",
+        "vaada"
+      ]
+    },
+    {
+      "tts": "[warm] खुद से झूठ मत बोलो!",
+      "cap": "Khud se jhooth mat bolo.",
+      "hl": [
+        "jhooth"
+      ]
+    },
+    {
+      "tts": "[warm] जो बोलो वो करो,",
+      "cap": "Jo bolo vo karo,",
+      "hl": [
+        "karo"
+      ]
+    },
+    {
+      "tts": "confidence वहीं से आता है!",
+      "cap": "confidence wahin se aata hai.",
+      "hl": [
+        "confidence"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "type": "versus",
+      "header": "PEHLE KAUNSA VAADA?",
+      "old": "DUNIYA SE",
+      "strike": "nahi",
+      "new": "KHUD SE",
+      "new_at": "khud",
+      "mark": "check"
+    },
+    {
+      "type": "dots",
+      "header": "ALARM 6:00 BAJE",
+      "n": 3,
+      "from": "snooze",
+      "to": "ho",
+      "pattern": "x",
+      "footer": [
+        [
+          "SNOOZE",
+          "ink"
+        ],
+        [
+          "{x}X",
+          "red"
+        ]
+      ]
+    },
+    {
+      "type": "meter",
+      "header": "KHUD PE BHAROSA",
+      "from": 100,
+      "to": 40,
+      "kind": "pct",
+      "bar": false,
+      "color": "red",
+      "start": "har",
+      "end": "vaada",
+      "footer": [
+        [
+          "SELF TRUST",
+          "ink"
+        ],
+        [
+          "KAM",
+          "red"
+        ]
+      ],
+      "footer_at": "toda"
+    },
+    {
+      "header": "KHUD SE",
+      "big": "JHOOTH",
+      "big_at": "jhooth",
+      "strike_at": "mat",
+      "pill": "MAT BOLO"
+    },
+    {
+      "h4": "JO BOLO, WO KARO",
+      "h5": "CONFIDENCE",
+      "curve": "equity",
+      "chips": [
+        [
+          "VAADA",
+          "confidence"
+        ],
+        [
+          "ACTION",
+          "wahin"
+        ],
+        [
+          "TRUST",
+          "aata"
+        ]
+      ],
+      "top": {
+        "from": 40,
+        "to": 100,
+        "kind": "pct"
+      }
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "id": "022-abhi-shuru-16x9",
+  "audio_from": "022-abhi-shuru-16x9",
+  "title": "Perfect time nahi, abhi shuru karo (16:9 premium, mindset series)",
+  "premium": true,
+  "badge": "AJEX · MINDSET #05",
+  "end_line": "FOLLOW FOR DAILY MOTIVATION",
+  "marquee": [
+    "ABHI",
+    "KAB SE?",
+    "INTEZAAR MEIN GAYE",
+    "WAIT",
+    "SHURU KARO",
+    "RASTE MEIN SEEKHO",
+    "AJEX"
+  ],
+  "person": "assets/person-cutout.png",
+  "logo": "assets/ajex-logo.png",
+  "brand": "AJEX",
+  "voice_id": "CwC6av1rPz6HaAYIqx5i",
+  "model_id": "eleven_v4",
+  "single_take": true,
+  "music": "assets/music/te-conoci-super-slowed.mp3",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.85,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+  },
+  "sfx": "minimal",
+  "logo_bg": "black",
+  "max_gap": 0.12,
+  "music_drop": 18.55,
+  "mix_voice": 0.7,
+  "mix_music": 0.2,
+  "mix_sfx": 0.4,
+  "music_post": 1.0,
+  "end_fade": 0.3,
+  "renderer": "reel_auto.py",
+  "lines": [
+    {
+      "tts": "[warm] Perfect time का इंतज़ार नहीं, अभी शुरू करो!",
+      "cap": "Perfect time ka intezaar nahi, abhi shuru karo.",
+      "hl": [
+        "abhi"
+      ]
+    },
+    {
+      "tts": "[warm] कल से, Monday से, नए साल से,",
+      "cap": "Kal se, Monday se, naye saal se,",
+      "hl": [
+        "monday"
+      ]
+    },
+    {
+      "tts": "ये सब बस बहाने हैं जो सालों तक चलते हैं।",
+      "cap": "ye sab bas bahane hain jo saalon tak chalte hain.",
+      "hl": [
+        "bahane"
+      ]
+    },
+    {
+      "tts": "[warm] Ready होने का wait मत करो!",
+      "cap": "Ready hone ka wait mat karo.",
+      "hl": [
+        "ready"
+      ]
+    },
+    {
+      "tts": "[warm] शुरू करो, सीखते जाओ,",
+      "cap": "Shuru karo, seekhte jao,",
+      "hl": [
+        "shuru"
+      ]
+    },
+    {
+      "tts": "ready तुम रास्ते में हो जाओगे!",
+      "cap": "ready tum raste mein ho jaoge.",
+      "hl": [
+        "raste"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "type": "versus",
+      "header": "KAB SHURU KARE?",
+      "old": "PERFECT TIME",
+      "strike": "nahi",
+      "new": "ABHI",
+      "new_at": "abhi",
+      "mark": "check",
+      "in_at": "time"
+    },
+    {
+      "type": "dots",
+      "header": "KAB SE?",
+      "n": 3,
+      "from": "kal",
+      "to": "naye",
+      "pattern": "x",
+      "footer": [
+        [
+          "BAHANE",
+          "ink"
+        ],
+        [
+          "{x}",
+          "red"
+        ]
+      ]
+    },
+    {
+      "type": "meter",
+      "header": "INTEZAAR MEIN GAYE",
+      "from": 0,
+      "to": 3,
+      "kind": "int",
+      "suffix": " SAAL",
+      "color": "red",
+      "start": "bahane",
+      "end": "chalte",
+      "footer": [
+        [
+          "KAAM",
+          "ink"
+        ],
+        [
+          "ZERO",
+          "red"
+        ]
+      ],
+      "footer_at": "saalon"
+    },
+    {
+      "header": "READY HONE KA",
+      "big": "WAIT",
+      "big_at": "wait",
+      "strike_at": "mat",
+      "pill": "MAT KARO"
+    },
+    {
+      "h4": "SHURU KARO",
+      "h5": "RASTE MEIN SEEKHO",
+      "curve": "equity",
+      "chips": [
+        [
+          "START",
+          "ready"
+        ],
+        [
+          "SEEKHO",
+          "raste"
+        ],
+        [
+          "GROW",
+          "jaoge"
+        ]
+      ],
+      "top": {
+        "from": 1,
+        "to": 100,
+        "kind": "int",
+        "prefix": "DAY "
+      }
+    }
+  ]
+}

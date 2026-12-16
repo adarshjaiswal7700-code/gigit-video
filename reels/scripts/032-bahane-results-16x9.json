@@ -1,0 +1,167 @@
+{
+  "id": "032-bahane-results-16x9",
+  "audio_from": "032-bahane-results-16x9",
+  "title": "Ya bahane, ya results (16:9 premium, mindset series)",
+  "premium": true,
+  "badge": "AJEX · MINDSET #15",
+  "end_line": "FOLLOW FOR DAILY MOTIVATION",
+  "marquee": [
+    "RESULTS",
+    "AAJ KE BAHANE",
+    "PROGRESS",
+    "BOSS",
+    "JO HAI, SHURU",
+    "RESULTS BOLTE",
+    "AJEX"
+  ],
+  "person": "assets/person-cutout.png",
+  "logo": "assets/ajex-logo.png",
+  "brand": "AJEX",
+  "voice_id": "CwC6av1rPz6HaAYIqx5i",
+  "model_id": "eleven_v4",
+  "single_take": true,
+  "music": "assets/music/te-conoci-super-slowed.mp3",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.85,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+  },
+  "sfx": "minimal",
+  "logo_bg": "black",
+  "max_gap": 0.12,
+  "music_drop": 18.55,
+  "mix_voice": 0.7,
+  "mix_music": 0.2,
+  "mix_sfx": 0.4,
+  "music_post": 1.0,
+  "end_fade": 0.3,
+  "renderer": "reel_auto.py",
+  "lines": [
+    {
+      "tts": "[warm] या तो बहाने बना लो, या results, दोनों एक साथ नहीं!",
+      "cap": "Ya toh bahane bana lo, ya results, dono ek saath nahi.",
+      "hl": [
+        "results"
+      ]
+    },
+    {
+      "tts": "[warm] Time नहीं है, पैसे नहीं हैं, mood नहीं है,",
+      "cap": "Time nahi hai, paise nahi hain, mood nahi hai,",
+      "hl": [
+        "time",
+        "paise",
+        "mood"
+      ]
+    },
+    {
+      "tts": "ये सब सच हो सकते हैं, पर तुम्हें रोकते भी यही हैं।",
+      "cap": "ye sab sach ho sakte hain, par tumhe rokte bhi yahi hain.",
+      "hl": [
+        "rokte"
+      ]
+    },
+    {
+      "tts": "[warm] बहानों को अपना boss मत बनाओ!",
+      "cap": "Bahano ko apna boss mat banao.",
+      "hl": [
+        "boss"
+      ]
+    },
+    {
+      "tts": "[warm] जो है उसी से शुरू करो,",
+      "cap": "Jo hai usi se shuru karo,",
+      "hl": [
+        "shuru"
+      ]
+    },
+    {
+      "tts": "results बहानों से ज़्यादा बोलते हैं!",
+      "cap": "results bahano se zyada bolte hain.",
+      "hl": [
+        "results"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "type": "versus",
+      "header": "CHUNO EK",
+      "old": "BAHANE",
+      "strike": "nahi",
+      "new": "RESULTS",
+      "new_at": "results",
+      "mark": "check",
+      "in_at": "bahane"
+    },
+    {
+      "type": "dots",
+      "header": "AAJ KE BAHANE",
+      "n": 3,
+      "from": "time",
+      "to": "mood",
+      "pattern": "x",
+      "footer": [
+        [
+          "BAHANE",
+          "ink"
+        ],
+        [
+          "{x}",
+          "red"
+        ]
+      ]
+    },
+    {
+      "type": "meter",
+      "header": "PROGRESS",
+      "from": 60,
+      "to": 0,
+      "kind": "pct",
+      "bar": false,
+      "color": "red",
+      "start": "par",
+      "end": "yahi",
+      "footer": [
+        [
+          "PROGRESS",
+          "ink"
+        ],
+        [
+          "RUKA",
+          "red"
+        ]
+      ],
+      "footer_at": "rokte"
+    },
+    {
+      "header": "BAHANO KO",
+      "big": "BOSS",
+      "big_at": "boss",
+      "strike_at": "mat",
+      "pill": "MAT BANAO"
+    },
+    {
+      "h4": "JO HAI, SHURU",
+      "h5": "RESULTS BOLTE",
+      "curve": "equity",
+      "chips": [
+        [
+          "NO EXCUSE",
+          "results"
+        ],
+        [
+          "ACTION",
+          "zyada"
+        ]
+      ],
+      "top": {
+        "from": 0,
+        "to": 100,
+        "kind": "pct",
+        "prefix": "+"
+      }
+    }
+  ]
+}

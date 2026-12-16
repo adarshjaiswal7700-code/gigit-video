@@ -1,0 +1,165 @@
+{
+  "id": "021-chhoti-aadatein-16x9",
+  "audio_from": "021-chhoti-aadatein-16x9",
+  "title": "Badi success chhoti aadaton se (16:9 premium, mindset series)",
+  "premium": true,
+  "badge": "AJEX · MINDSET #04",
+  "end_line": "FOLLOW FOR DAILY MOTIVATION",
+  "marquee": [
+    "CHHOTI AADATEIN",
+    "ROZ +1%",
+    "1 SAAL",
+    "BEKAAR HAI?",
+    "1% DAILY",
+    "BADI JEET",
+    "AJEX"
+  ],
+  "person": "assets/person-cutout.png",
+  "logo": "assets/ajex-logo.png",
+  "brand": "AJEX",
+  "voice_id": "CwC6av1rPz6HaAYIqx5i",
+  "model_id": "eleven_v4",
+  "single_take": true,
+  "music": "assets/music/te-conoci-super-slowed.mp3",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.85,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+  },
+  "sfx": "minimal",
+  "logo_bg": "black",
+  "max_gap": 0.12,
+  "music_drop": 18.55,
+  "mix_voice": 0.7,
+  "mix_music": 0.2,
+  "mix_sfx": 0.4,
+  "music_post": 1.0,
+  "end_fade": 0.3,
+  "renderer": "reel_auto.py",
+  "lines": [
+    {
+      "tts": "[warm] बड़ी success बड़ी छलांग से नहीं, छोटी आदतों से आती है!",
+      "cap": "Badi success badi chalaang se nahi, chhoti aadaton se aati hai.",
+      "hl": [
+        "chhoti",
+        "aadaton"
+      ]
+    },
+    {
+      "tts": "[warm] रोज़ सिर्फ एक percent better बनो,",
+      "cap": "Roz sirf ek percent better bano,",
+      "hl": [
+        "ek",
+        "percent"
+      ]
+    },
+    {
+      "tts": "तो एक साल में तुम सैंतीस गुना बेहतर हो जाओगे।",
+      "cap": "toh ek saal mein tum saintees guna behtar ho jaoge.",
+      "hl": [
+        "saintees",
+        "guna"
+      ]
+    },
+    {
+      "tts": "[warm] छोटी आदत को छोटा मत समझो!",
+      "cap": "Chhoti aadat ko chhota mat samjho.",
+      "hl": [
+        "aadat"
+      ]
+    },
+    {
+      "tts": "[warm] आज एक छोटा कदम लो,",
+      "cap": "Aaj ek chhota kadam lo,",
+      "hl": [
+        "kadam"
+      ]
+    },
+    {
+      "tts": "कल वही बड़ी जीत बनेगा!",
+      "cap": "kal wahi badi jeet banega.",
+      "hl": [
+        "jeet"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "type": "versus",
+      "header": "SUCCESS KAISE AATI HAI?",
+      "old": "BADI CHALAANG",
+      "strike": "nahi",
+      "new": "CHHOTI AADATEIN",
+      "new_at": "chhoti",
+      "mark": "check"
+    },
+    {
+      "type": "dots",
+      "header": "ROZ +1%",
+      "n": 7,
+      "from": "roz",
+      "to": "bano",
+      "pattern": "f",
+      "footer": [
+        [
+          "+1%",
+          "red"
+        ],
+        [
+          "ROZ",
+          "ink"
+        ]
+      ]
+    },
+    {
+      "type": "chart",
+      "header": "1 SAAL",
+      "path": "compound",
+      "color": "red",
+      "footer": [
+        [
+          "37X",
+          "red"
+        ],
+        [
+          "BEHTAR",
+          "ink"
+        ]
+      ],
+      "footer_at": "saintees"
+    },
+    {
+      "header": "CHHOTI AADAT",
+      "big": "BEKAAR HAI?",
+      "big_at": "chhota",
+      "strike_at": "mat",
+      "pill": "MAT SAMJHO"
+    },
+    {
+      "h4": "1% DAILY",
+      "h5": "BADI JEET",
+      "curve": "compound",
+      "chips": [
+        [
+          "1%",
+          "kal"
+        ],
+        [
+          "DAILY",
+          "badi"
+        ],
+        [
+          "365",
+          "banega"
+        ]
+      ],
+      "top": {
+        "from": 1,
+        "to": 37.8,
+        "kind": "x"
+      }
+    }
+  ]
+}

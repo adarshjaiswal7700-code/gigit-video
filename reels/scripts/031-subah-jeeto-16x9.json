@@ -1,0 +1,184 @@
+{
+  "id": "031-subah-jeeto-16x9",
+  "audio_from": "031-subah-jeeto-16x9",
+  "title": "Din ki shuruaat apne goals se (16:9 premium, mindset series)",
+  "premium": true,
+  "badge": "AJEX · MINDSET #14",
+  "end_line": "FOLLOW FOR DAILY MOTIVATION",
+  "marquee": [
+    "APNE GOALS",
+    "MORNING ROUTINE",
+    "PEHLA 1 GHANTA",
+    "SCROLL",
+    "SUBAH TUMHARI",
+    "DIN TUMHARA",
+    "AJEX"
+  ],
+  "person": "assets/person-cutout.png",
+  "logo": "assets/ajex-logo.png",
+  "brand": "AJEX",
+  "voice_id": "CwC6av1rPz6HaAYIqx5i",
+  "model_id": "eleven_v4",
+  "single_take": true,
+  "music": "assets/music/te-conoci-super-slowed.mp3",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.85,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+  },
+  "sfx": "minimal",
+  "logo_bg": "black",
+  "max_gap": 0.12,
+  "music_drop": 18.55,
+  "mix_voice": 0.7,
+  "mix_music": 0.2,
+  "mix_sfx": 0.4,
+  "music_post": 1.0,
+  "end_fade": 0.3,
+  "renderer": "reel_auto.py",
+  "lines": [
+    {
+      "tts": "[warm] दिन की शुरुआत phone से नहीं, अपने goals से करो!",
+      "cap": "Din ki shuruaat phone se nahi, apne goals se karo.",
+      "hl": [
+        "goals"
+      ]
+    },
+    {
+      "tts": "[warm] उठते ही पानी, थोड़ी exercise और दिन का plan,",
+      "cap": "Uthte hi paani, thodi exercise aur din ka plan,",
+      "hl": [
+        "exercise",
+        "plan"
+      ]
+    },
+    {
+      "tts": "बस पहले एक घंटे ने पूरा दिन set कर दिया।",
+      "cap": "bas pehle ek ghante ne pura din set kar diya.",
+      "hl": [
+        "pura",
+        "din"
+      ]
+    },
+    {
+      "tts": "[warm] सुबह को scroll में मत उड़ाओ!",
+      "cap": "Subah ko scroll mein mat udaao.",
+      "hl": [
+        "scroll"
+      ]
+    },
+    {
+      "tts": "[warm] सुबह तुम्हारी है,",
+      "cap": "Subah tumhari hai,",
+      "hl": [
+        "tumhari"
+      ]
+    },
+    {
+      "tts": "तो दिन भी तुम्हारा होगा!",
+      "cap": "toh din bhi tumhara hoga.",
+      "hl": [
+        "din"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "type": "versus",
+      "header": "SUBAH SABSE PEHLE?",
+      "old": "PHONE",
+      "strike": "nahi",
+      "new": "APNE GOALS",
+      "new_at": "goals",
+      "mark": "check",
+      "in_at": "shuruaat"
+    },
+    {
+      "type": "checklist",
+      "header": "MORNING ROUTINE",
+      "rows": [
+        [
+          "PAANI",
+          "1 GLASS",
+          "paani"
+        ],
+        [
+          "EXERCISE",
+          "20 MIN",
+          "exercise"
+        ],
+        [
+          "PLAN",
+          "TOP 3",
+          "plan"
+        ]
+      ],
+      "footer": [
+        [
+          "SUBAH",
+          "ink"
+        ],
+        [
+          "JEETI",
+          "red"
+        ]
+      ]
+    },
+    {
+      "type": "meter",
+      "header": "PEHLA 1 GHANTA",
+      "from": 0,
+      "to": 100,
+      "kind": "pct",
+      "suffix": " SET",
+      "color": "red",
+      "start": "pehle",
+      "end": "set",
+      "footer": [
+        [
+          "PURA DIN",
+          "ink"
+        ],
+        [
+          "SET",
+          "red"
+        ]
+      ],
+      "footer_at": "set"
+    },
+    {
+      "header": "SUBAH KO",
+      "big": "SCROLL",
+      "big_at": "scroll",
+      "strike_at": "mat",
+      "pill": "MAT UDAAO"
+    },
+    {
+      "h4": "SUBAH TUMHARI",
+      "h5": "DIN TUMHARA",
+      "curve": "equity",
+      "chips": [
+        [
+          "PAANI",
+          "toh"
+        ],
+        [
+          "MOVE",
+          "din"
+        ],
+        [
+          "PLAN",
+          "hoga"
+        ]
+      ],
+      "top": {
+        "from": 1,
+        "to": 30,
+        "kind": "int",
+        "prefix": "DAY "
+      }
+    }
+  ]
+}

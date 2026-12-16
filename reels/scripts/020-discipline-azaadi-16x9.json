@@ -1,0 +1,177 @@
+{
+  "id": "020-discipline-azaadi-16x9",
+  "audio_from": "020-discipline-azaadi-16x9",
+  "title": "Discipline bandhan nahi, azaadi hai (16:9 premium, mindset series)",
+  "premium": true,
+  "badge": "AJEX · MINDSET #03",
+  "end_line": "FOLLOW FOR DAILY MOTIVATION",
+  "marquee": [
+    "AZAADI",
+    "AAJ KA DISCIPLINE",
+    "KAL KI ZINDAGI",
+    "KAL BECHNA",
+    "AAJ DARD",
+    "KAL AZAADI",
+    "AJEX"
+  ],
+  "person": "assets/person-cutout.png",
+  "logo": "assets/ajex-logo.png",
+  "brand": "AJEX",
+  "voice_id": "CwC6av1rPz6HaAYIqx5i",
+  "model_id": "eleven_v4",
+  "single_take": true,
+  "music": "assets/music/te-conoci-super-slowed.mp3",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.85,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+  },
+  "sfx": "minimal",
+  "logo_bg": "black",
+  "max_gap": 0.12,
+  "music_drop": 18.55,
+  "mix_voice": 0.7,
+  "mix_music": 0.2,
+  "mix_sfx": 0.4,
+  "music_post": 1.0,
+  "end_fade": 0.3,
+  "renderer": "reel_auto.py",
+  "lines": [
+    {
+      "tts": "[warm] Discipline तुम्हें बांधता नहीं, आज़ाद करता है!",
+      "cap": "Discipline tumhe baandhta nahi, azaad karta hai.",
+      "hl": [
+        "azaad"
+      ]
+    },
+    {
+      "tts": "[warm] जो आज अपने खर्चे control करता है,",
+      "cap": "Jo aaj apne kharche control karta hai,",
+      "hl": [
+        "control"
+      ]
+    },
+    {
+      "tts": "कल वही अपनी मर्ज़ी की ज़िंदगी जीता है।",
+      "cap": "kal wahi apni marzi ki zindagi jeeta hai.",
+      "hl": [
+        "marzi"
+      ]
+    },
+    {
+      "tts": "[warm] आज के आराम के लिए कल मत बेचो!",
+      "cap": "Aaj ke aaram ke liye kal mat becho.",
+      "hl": [
+        "kal"
+      ]
+    },
+    {
+      "tts": "[warm] आज थोड़ा दर्द सह लो,",
+      "cap": "Aaj thoda dard seh lo,",
+      "hl": [
+        "dard"
+      ]
+    },
+    {
+      "tts": "कल पूरी आज़ादी मिलेगी!",
+      "cap": "kal poori azaadi milegi.",
+      "hl": [
+        "azaadi"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "type": "versus",
+      "header": "DISCIPLINE KYA HAI?",
+      "old": "BANDHAN",
+      "strike": "nahi",
+      "new": "AZAADI",
+      "new_at": "azaad",
+      "mark": "check",
+      "in_at": "tumhe"
+    },
+    {
+      "type": "checklist",
+      "header": "AAJ KA DISCIPLINE",
+      "rows": [
+        [
+          "KHARCHE",
+          "CONTROL",
+          "kharche"
+        ],
+        [
+          "NEEND",
+          "10 BAJE",
+          "control"
+        ],
+        [
+          "PHONE",
+          "LIMIT",
+          "karta"
+        ]
+      ],
+      "footer": [
+        [
+          "AAJ",
+          "ink"
+        ],
+        [
+          "CONTROL",
+          "red"
+        ]
+      ]
+    },
+    {
+      "type": "chart",
+      "header": "KAL KI ZINDAGI",
+      "path": "rise",
+      "color": "red",
+      "footer": [
+        [
+          "MARZI KI",
+          "red"
+        ],
+        [
+          "ZINDAGI",
+          "ink"
+        ]
+      ],
+      "footer_at": "marzi"
+    },
+    {
+      "header": "AAJ KA AARAM",
+      "big": "KAL BECHNA",
+      "big_at": "kal",
+      "strike_at": "mat",
+      "pill": "MAT BECHO"
+    },
+    {
+      "h4": "AAJ DARD",
+      "h5": "KAL AZAADI",
+      "curve": "compound",
+      "chips": [
+        [
+          "SABR",
+          "kal"
+        ],
+        [
+          "CONTROL",
+          "poori"
+        ],
+        [
+          "AZAADI",
+          "milegi"
+        ]
+      ],
+      "top": {
+        "from": 0,
+        "to": 100,
+        "kind": "pct",
+        "prefix": "+"
+      }
+    }
+  ]
+}

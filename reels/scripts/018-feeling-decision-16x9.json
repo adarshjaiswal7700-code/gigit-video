@@ -1,0 +1,170 @@
+{
+  "id": "018-feeling-decision-16x9",
+  "audio_from": "018-feeling-decision-16x9",
+  "title": "Motivation feeling hai, discipline decision (16:9 premium, mindset series)",
+  "premium": true,
+  "badge": "AJEX · MINDSET #01",
+  "end_line": "FOLLOW FOR DAILY MOTIVATION",
+  "marquee": [
+    "DECISION",
+    "AAJ KA MOTIVATION",
+    "DECISION = HAR DIN",
+    "KAAM CHHODNA",
+    "DECIDE",
+    "SHOW UP DAILY",
+    "AJEX"
+  ],
+  "person": "assets/person-cutout.png",
+  "logo": "assets/ajex-logo.png",
+  "brand": "AJEX",
+  "voice_id": "CwC6av1rPz6HaAYIqx5i",
+  "model_id": "eleven_v4",
+  "single_take": true,
+  "music": "assets/music/te-conoci-super-slowed.mp3",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.85,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+  },
+  "sfx": "minimal",
+  "logo_bg": "black",
+  "max_gap": 0.12,
+  "music_drop": 18.55,
+  "mix_voice": 0.7,
+  "mix_music": 0.2,
+  "mix_sfx": 0.4,
+  "music_post": 1.0,
+  "end_fade": 0.3,
+  "renderer": "reel_auto.py",
+  "lines": [
+    {
+      "tts": "[warm] Motivation एक feeling है, discipline एक decision है!",
+      "cap": "Motivation ek feeling hai, discipline ek decision hai.",
+      "hl": [
+        "decision"
+      ]
+    },
+    {
+      "tts": "[warm] Feeling रोज़ बदलती है, कभी आती है कभी चली जाती है,",
+      "cap": "Feeling roz badalti hai, kabhi aati hai kabhi chali jaati hai,",
+      "hl": [
+        "badalti"
+      ]
+    },
+    {
+      "tts": "लेकिन decision तुम्हें हर दिन उठने की वजह देता है।",
+      "cap": "lekin decision tumhe har din uthne ki wajah deta hai.",
+      "hl": [
+        "har",
+        "din"
+      ]
+    },
+    {
+      "tts": "[warm] Mood के भरोसे काम मत छोड़ो!",
+      "cap": "Mood ke bharose kaam mat chhodo.",
+      "hl": [
+        "mood"
+      ]
+    },
+    {
+      "tts": "[warm] एक बार decide करो,",
+      "cap": "Ek baar decide karo,",
+      "hl": [
+        "decide"
+      ]
+    },
+    {
+      "tts": "फिर रोज़ बस show up करो!",
+      "cap": "phir roz bas show up karo.",
+      "hl": [
+        "show",
+        "up"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "type": "versus",
+      "header": "KISPE BHAROSA KARO?",
+      "old": "FEELING",
+      "strike": "discipline",
+      "new": "DECISION",
+      "new_at": "decision",
+      "mark": "check"
+    },
+    {
+      "type": "meter",
+      "header": "AAJ KA MOTIVATION",
+      "from": 90,
+      "to": 15,
+      "kind": "pct",
+      "bar": false,
+      "color": "red",
+      "start": "roz",
+      "end": "jaati",
+      "footer": [
+        [
+          "MOOD",
+          "ink"
+        ],
+        [
+          "UP & DOWN",
+          "red"
+        ]
+      ],
+      "footer_at": "kabhi"
+    },
+    {
+      "type": "dots",
+      "header": "DECISION = HAR DIN",
+      "n": 7,
+      "from": "har",
+      "to": "deta",
+      "pattern": "c",
+      "footer": [
+        [
+          "{n}/7",
+          "red"
+        ],
+        [
+          "DIN",
+          "ink"
+        ]
+      ]
+    },
+    {
+      "header": "MOOD KE BHAROSE",
+      "big": "KAAM CHHODNA",
+      "big_at": "kaam",
+      "strike_at": "mat",
+      "pill": "MAT CHHODO"
+    },
+    {
+      "h4": "DECIDE",
+      "h5": "SHOW UP DAILY",
+      "curve": "equity",
+      "chips": [
+        [
+          "DECIDE",
+          "phir"
+        ],
+        [
+          "SHOW UP",
+          "show"
+        ],
+        [
+          "REPEAT",
+          "karo"
+        ]
+      ],
+      "top": {
+        "from": 1,
+        "to": 90,
+        "kind": "int",
+        "prefix": "DAY "
+      }
+    }
+  ]
+}

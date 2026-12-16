@@ -1,0 +1,166 @@
+{
+  "id": "026-bamboo-sabr-16x9",
+  "audio_from": "026-bamboo-sabr-16x9",
+  "title": "Mehnat kabhi bekaar nahi jaati (16:9 premium, mindset series)",
+  "premium": true,
+  "badge": "AJEX · MINDSET #09",
+  "end_line": "FOLLOW FOR DAILY MOTIVATION",
+  "marquee": [
+    "BEKAAR KABHI NAHI",
+    "ZAMEEN KE NEECHE",
+    "SIRF 6 HAFTE",
+    "HAAR",
+    "JADEIN",
+    "GROWTH",
+    "AJEX"
+  ],
+  "person": "assets/person-cutout.png",
+  "logo": "assets/ajex-logo.png",
+  "brand": "AJEX",
+  "voice_id": "CwC6av1rPz6HaAYIqx5i",
+  "model_id": "eleven_v4",
+  "single_take": true,
+  "music": "assets/music/te-conoci-super-slowed.mp3",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.85,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+  },
+  "sfx": "minimal",
+  "logo_bg": "black",
+  "max_gap": 0.12,
+  "music_drop": 18.55,
+  "mix_voice": 0.7,
+  "mix_music": 0.2,
+  "mix_sfx": 0.4,
+  "music_post": 1.0,
+  "end_fade": 0.3,
+  "renderer": "reel_auto.py",
+  "lines": [
+    {
+      "tts": "[warm] मेहनत का result तुरंत नहीं दिखता, पर बेकार कभी नहीं जाता!",
+      "cap": "Mehnat ka result turant nahi dikhta, par bekaar kabhi nahi jaata.",
+      "hl": [
+        "bekaar"
+      ]
+    },
+    {
+      "tts": "[warm] Bamboo का बीज पाँच साल तक ज़मीन के नीचे जड़ बनाता है,",
+      "cap": "Bamboo ka beej paanch saal tak zameen ke neeche jad banata hai,",
+      "hl": [
+        "paanch",
+        "saal"
+      ]
+    },
+    {
+      "tts": "फिर सिर्फ छह हफ्ते में अस्सी feet ऊँचा हो जाता है।",
+      "cap": "phir sirf chhe hafte mein assi feet ooncha ho jaata hai.",
+      "hl": [
+        "assi",
+        "feet"
+      ]
+    },
+    {
+      "tts": "[warm] बीच में हार मत मानो!",
+      "cap": "Beech mein haar mat maano.",
+      "hl": [
+        "haar"
+      ]
+    },
+    {
+      "tts": "[warm] जड़ें मज़बूत करो,",
+      "cap": "Jadein mazboot karo,",
+      "hl": [
+        "mazboot"
+      ]
+    },
+    {
+      "tts": "growth अपना time लेकर आएगी!",
+      "cap": "growth apna time lekar aayegi.",
+      "hl": [
+        "growth"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "type": "versus",
+      "header": "MEHNAT KA RESULT",
+      "old": "TURANT",
+      "strike": "nahi",
+      "new": "BEKAAR KABHI NAHI",
+      "new_at": "bekaar",
+      "mark": "check",
+      "in_at": "ka"
+    },
+    {
+      "type": "dots",
+      "header": "ZAMEEN KE NEECHE",
+      "n": 5,
+      "from": "paanch",
+      "to": "jad",
+      "pattern": "f",
+      "footer": [
+        [
+          "SAAL",
+          "ink"
+        ],
+        [
+          "{n}/5",
+          "red"
+        ]
+      ]
+    },
+    {
+      "type": "chart",
+      "header": "SIRF 6 HAFTE",
+      "path": "compound",
+      "color": "red",
+      "footer": [
+        [
+          "80 FEET",
+          "red"
+        ],
+        [
+          "OONCHA",
+          "ink"
+        ]
+      ],
+      "footer_at": "assi"
+    },
+    {
+      "header": "BEECH MEIN",
+      "big": "HAAR",
+      "big_at": "haar",
+      "strike_at": "mat",
+      "pill": "MAT MAANO"
+    },
+    {
+      "h4": "JADEIN",
+      "h5": "GROWTH",
+      "curve": "compound",
+      "chips": [
+        [
+          "SABR",
+          "growth"
+        ],
+        [
+          "MEHNAT",
+          "time"
+        ],
+        [
+          "TIME",
+          "aayegi"
+        ]
+      ],
+      "top": {
+        "from": 0,
+        "to": 80,
+        "kind": "int",
+        "suffix": " FT"
+      }
+    }
+  ]
+}

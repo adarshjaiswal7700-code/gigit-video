@@ -1,0 +1,178 @@
+{
+  "id": "029-apna-kal-16x9",
+  "audio_from": "029-apna-kal-16x9",
+  "title": "Compare apne kal se karo (16:9 premium, mindset series)",
+  "premium": true,
+  "badge": "AJEX · MINDSET #12",
+  "end_line": "FOLLOW FOR DAILY MOTIVATION",
+  "marquee": [
+    "APNE KAL SE",
+    "INSTAGRAM PE DIKHTA",
+    "PEECHE KI MEHNAT",
+    "KAM HAI?",
+    "KAL SE BETTER",
+    "ASLI JEET",
+    "AJEX"
+  ],
+  "person": "assets/person-cutout.png",
+  "logo": "assets/ajex-logo.png",
+  "brand": "AJEX",
+  "voice_id": "CwC6av1rPz6HaAYIqx5i",
+  "model_id": "eleven_v4",
+  "single_take": true,
+  "music": "assets/music/te-conoci-super-slowed.mp3",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.85,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+  },
+  "sfx": "minimal",
+  "logo_bg": "black",
+  "max_gap": 0.12,
+  "music_drop": 18.55,
+  "mix_voice": 0.7,
+  "mix_music": 0.2,
+  "mix_sfx": 0.4,
+  "music_post": 1.0,
+  "end_fade": 0.3,
+  "renderer": "reel_auto.py",
+  "lines": [
+    {
+      "tts": "[warm] Compare दूसरों से नहीं, अपने कल से करो!",
+      "cap": "Compare doosron se nahi, apne kal se karo.",
+      "hl": [
+        "kal"
+      ]
+    },
+    {
+      "tts": "[warm] Instagram पे सबकी highlight reel दिखती है,",
+      "cap": "Instagram pe sabki highlight reel dikhti hai,",
+      "hl": [
+        "highlight"
+      ]
+    },
+    {
+      "tts": "उनके पीछे के साल की मेहनत नहीं दिखती।",
+      "cap": "unke peeche ke saal ki mehnat nahi dikhti.",
+      "hl": [
+        "mehnat"
+      ]
+    },
+    {
+      "tts": "[warm] अपनी journey को छोटा मत समझो!",
+      "cap": "Apni journey ko chhota mat samjho.",
+      "hl": [
+        "journey"
+      ]
+    },
+    {
+      "tts": "[warm] कल से थोड़ा better,",
+      "cap": "Kal se thoda better,",
+      "hl": [
+        "better"
+      ]
+    },
+    {
+      "tts": "बस यही असली जीत है!",
+      "cap": "bas yahi asli jeet hai.",
+      "hl": [
+        "jeet"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "type": "versus",
+      "header": "COMPARE KISSE?",
+      "old": "DOOSRON SE",
+      "strike": "nahi",
+      "new": "APNE KAL SE",
+      "new_at": "apne",
+      "mark": "check",
+      "in_at": "doosron"
+    },
+    {
+      "type": "checklist",
+      "header": "INSTAGRAM PE DIKHTA",
+      "rows": [
+        [
+          "CAR",
+          "NEW",
+          "instagram"
+        ],
+        [
+          "TRIP",
+          "DUBAI",
+          "sabki"
+        ],
+        [
+          "LIFE",
+          "PERFECT",
+          "highlight"
+        ]
+      ],
+      "footer": [
+        [
+          "SIRF",
+          "ink"
+        ],
+        [
+          "HIGHLIGHTS",
+          "red"
+        ]
+      ],
+      "footer_at": "reel"
+    },
+    {
+      "type": "meter",
+      "header": "PEECHE KI MEHNAT",
+      "from": 0,
+      "to": 7,
+      "kind": "int",
+      "suffix": " SAAL",
+      "start": "peeche",
+      "end": "nahi",
+      "footer": [
+        [
+          "DIKHTI",
+          "ink"
+        ],
+        [
+          "NAHI",
+          "red"
+        ]
+      ],
+      "footer_at": "nahi"
+    },
+    {
+      "header": "APNI JOURNEY",
+      "big": "KAM HAI?",
+      "big_at": "chhota",
+      "strike_at": "mat",
+      "pill": "MAT SAMJHO"
+    },
+    {
+      "h4": "KAL SE BETTER",
+      "h5": "ASLI JEET",
+      "curve": "equity",
+      "chips": [
+        [
+          "APNA KAL",
+          "bas"
+        ],
+        [
+          "APNI RACE",
+          "asli"
+        ]
+      ],
+      "top": {
+        "from": 0,
+        "to": 100,
+        "kind": "pct",
+        "prefix": "+"
+      }
+    }
+  ]
+}

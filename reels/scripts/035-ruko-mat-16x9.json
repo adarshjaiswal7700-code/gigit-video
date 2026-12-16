@@ -1,0 +1,167 @@
+{
+  "id": "035-ruko-mat-16x9",
+  "audio_from": "035-ruko-mat-16x9",
+  "title": "Jeetne wale bas rukte nahi (16:9 premium, mindset series)",
+  "premium": true,
+  "badge": "AJEX · MINDSET #18",
+  "end_line": "FOLLOW FOR DAILY MOTIVATION",
+  "marquee": [
+    "JO RUKTE NAHI",
+    "SHURU KIYA",
+    "END TAK",
+    "QUIT",
+    "CHALTE RAHO",
+    "FINISH LINE",
+    "AJEX"
+  ],
+  "person": "assets/person-cutout.png",
+  "logo": "assets/ajex-logo.png",
+  "brand": "AJEX",
+  "voice_id": "CwC6av1rPz6HaAYIqx5i",
+  "model_id": "eleven_v4",
+  "single_take": true,
+  "music": "assets/music/te-conoci-super-slowed.mp3",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.85,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+  },
+  "sfx": "minimal",
+  "logo_bg": "black",
+  "max_gap": 0.12,
+  "music_drop": 18.55,
+  "mix_voice": 0.7,
+  "mix_music": 0.2,
+  "mix_sfx": 0.4,
+  "music_post": 1.0,
+  "end_fade": 0.3,
+  "renderer": "reel_auto.py",
+  "lines": [
+    {
+      "tts": "[warm] जीतने वाले अलग नहीं होते, बस वो रुकते नहीं!",
+      "cap": "Jeetne waale alag nahi hote, bas vo rukte nahi.",
+      "hl": [
+        "rukte"
+      ]
+    },
+    {
+      "tts": "[warm] सौ लोग शुरू करते हैं, दस लोग टिकते हैं,",
+      "cap": "Sau log shuru karte hain, das log tikte hain,",
+      "hl": [
+        "das",
+        "tikte"
+      ]
+    },
+    {
+      "tts": "और एक इंसान end तक पहुँचता है।",
+      "cap": "aur ek insaan end tak pahunchta hai.",
+      "hl": [
+        "end"
+      ]
+    },
+    {
+      "tts": "[warm] थक जाओ तो रुको, पर हार मत मानो!",
+      "cap": "Thak jao toh ruko, par haar mat maano.",
+      "hl": [
+        "ruko"
+      ]
+    },
+    {
+      "tts": "[warm] धीरे चलो, पर चलते रहो,",
+      "cap": "Dheere chalo, par chalte raho,",
+      "hl": [
+        "chalte"
+      ]
+    },
+    {
+      "tts": "finish line तुम्हारा wait कर रही है!",
+      "cap": "finish line tumhara wait kar rahi hai.",
+      "hl": [
+        "finish",
+        "line"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "type": "versus",
+      "header": "JEETNE WAALE KAUN?",
+      "old": "ALAG LOG",
+      "strike": "nahi",
+      "new": "JO RUKTE NAHI",
+      "new_at": "rukte",
+      "mark": "check",
+      "in_at": "waale"
+    },
+    {
+      "type": "meter",
+      "header": "SHURU KIYA",
+      "from": 100,
+      "to": 10,
+      "kind": "int",
+      "suffix": " LOG",
+      "bar": false,
+      "color": "red",
+      "start": "sau",
+      "end": "tikte",
+      "footer": [
+        [
+          "TIKE",
+          "ink"
+        ],
+        [
+          "SIRF 10",
+          "red"
+        ]
+      ],
+      "footer_at": "tikte"
+    },
+    {
+      "type": "chart",
+      "header": "END TAK",
+      "path": "rise",
+      "color": "red",
+      "footer": [
+        [
+          "1 INSAAN",
+          "ink"
+        ],
+        [
+          "FINISH",
+          "red"
+        ]
+      ],
+      "footer_at": "end"
+    },
+    {
+      "header": "THAK GAYE?",
+      "big": "QUIT",
+      "big_at": "haar",
+      "strike_at": "mat",
+      "pill": "MAT MAANO"
+    },
+    {
+      "h4": "CHALTE RAHO",
+      "h5": "FINISH LINE",
+      "curve": "equity",
+      "chips": [
+        [
+          "KEEP GOING",
+          "finish"
+        ],
+        [
+          "NEVER QUIT",
+          "wait"
+        ]
+      ],
+      "top": {
+        "from": 1,
+        "to": 365,
+        "kind": "int",
+        "prefix": "DAY "
+      }
+    }
+  ]
+}

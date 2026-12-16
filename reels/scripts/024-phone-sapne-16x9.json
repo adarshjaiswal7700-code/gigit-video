@@ -1,0 +1,167 @@
+{
+  "id": "024-phone-sapne-16x9",
+  "audio_from": "024-phone-sapne-16x9",
+  "title": "Tumhara time phone nahi, sapne deserve karte hain (16:9 premium, mindset series)",
+  "premium": true,
+  "badge": "AJEX · MINDSET #07",
+  "end_line": "FOLLOW FOR DAILY MOTIVATION",
+  "marquee": [
+    "TUMHARE SAPNE",
+    "SCREEN TIME",
+    "1 SAAL = 12 MAHINE",
+    "GULAAM",
+    "PHONE DOOR",
+    "FOCUS PAAS",
+    "AJEX"
+  ],
+  "person": "assets/person-cutout.png",
+  "logo": "assets/ajex-logo.png",
+  "brand": "AJEX",
+  "voice_id": "CwC6av1rPz6HaAYIqx5i",
+  "model_id": "eleven_v4",
+  "single_take": true,
+  "music": "assets/music/te-conoci-super-slowed.mp3",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.85,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+  },
+  "sfx": "minimal",
+  "logo_bg": "black",
+  "max_gap": 0.12,
+  "music_drop": 18.55,
+  "mix_voice": 0.7,
+  "mix_music": 0.2,
+  "mix_sfx": 0.4,
+  "music_post": 1.0,
+  "end_fade": 0.3,
+  "renderer": "reel_auto.py",
+  "lines": [
+    {
+      "tts": "[warm] तुम्हारा time phone नहीं, तुम्हारे सपने deserve करते हैं!",
+      "cap": "Tumhara time phone nahi, tumhare sapne deserve karte hain.",
+      "hl": [
+        "sapne"
+      ]
+    },
+    {
+      "tts": "[warm] रोज़ चार घंटे scroll करते हो,",
+      "cap": "Roz chaar ghante scroll karte ho,",
+      "hl": [
+        "chaar",
+        "ghante"
+      ]
+    },
+    {
+      "tts": "मतलब साल के दो महीने सिर्फ phone को दे देते हो।",
+      "cap": "matlab saal ke do mahine sirf phone ko de dete ho.",
+      "hl": [
+        "do",
+        "mahine"
+      ]
+    },
+    {
+      "tts": "[warm] Notifications के गुलाम मत बनो!",
+      "cap": "Notifications ke gulaam mat bano.",
+      "hl": [
+        "gulaam"
+      ]
+    },
+    {
+      "tts": "[warm] Phone को दूर रखो,",
+      "cap": "Phone ko door rakho,",
+      "hl": [
+        "door"
+      ]
+    },
+    {
+      "tts": "focus अपने आप पास आएगा!",
+      "cap": "focus apne aap paas aayega.",
+      "hl": [
+        "focus"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "type": "versus",
+      "header": "TUMHARA TIME KISKA?",
+      "old": "PHONE",
+      "strike": "nahi",
+      "new": "TUMHARE SAPNE",
+      "new_at": "sapne",
+      "mark": "check",
+      "in_at": "time"
+    },
+    {
+      "type": "meter",
+      "header": "SCREEN TIME",
+      "from": 0,
+      "to": 4,
+      "kind": "int",
+      "suffix": " GHANTE / DIN",
+      "color": "red",
+      "start": "roz",
+      "end": "scroll",
+      "footer": [
+        [
+          "ROZ",
+          "ink"
+        ],
+        [
+          "4 GHANTE",
+          "red"
+        ]
+      ],
+      "footer_at": "scroll"
+    },
+    {
+      "type": "dots",
+      "header": "1 SAAL = 12 MAHINE",
+      "n": 12,
+      "from": "saal",
+      "to": "phone",
+      "pattern": "xxcccccccccc",
+      "footer": [
+        [
+          "PHONE KO",
+          "ink"
+        ],
+        [
+          "{x} MAHINE",
+          "red"
+        ]
+      ]
+    },
+    {
+      "header": "NOTIFICATIONS KE",
+      "big": "GULAAM",
+      "big_at": "gulaam",
+      "strike_at": "mat",
+      "pill": "MAT BANO"
+    },
+    {
+      "h4": "PHONE DOOR",
+      "h5": "FOCUS PAAS",
+      "curve": "equity",
+      "chips": [
+        [
+          "FOCUS",
+          "focus"
+        ],
+        [
+          "DEEP WORK",
+          "paas"
+        ]
+      ],
+      "top": {
+        "from": 0,
+        "to": 1460,
+        "kind": "int",
+        "suffix": " HRS"
+      }
+    }
+  ]
+}

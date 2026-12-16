@@ -1,0 +1,176 @@
+{
+  "id": "019-consistency-jeetti-16x9",
+  "audio_from": "019-consistency-jeetti-16x9",
+  "title": "Roz ki consistency jeetti hai (16:9 premium, mindset series)",
+  "premium": true,
+  "badge": "AJEX · MINDSET #02",
+  "end_line": "FOLLOW FOR DAILY MOTIVATION",
+  "marquee": [
+    "ROZ KI CONSISTENCY",
+    "SIRF 1 DIN",
+    "ROZ 1 GHANTA x 365",
+    "ZERO DAY",
+    "THODA, ROZ",
+    "SUPERPOWER",
+    "AJEX"
+  ],
+  "person": "assets/person-cutout.png",
+  "logo": "assets/ajex-logo.png",
+  "brand": "AJEX",
+  "voice_id": "CwC6av1rPz6HaAYIqx5i",
+  "model_id": "eleven_v4",
+  "single_take": true,
+  "music": "assets/music/te-conoci-super-slowed.mp3",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.85,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+  },
+  "sfx": "minimal",
+  "logo_bg": "black",
+  "max_gap": 0.12,
+  "music_drop": 18.55,
+  "mix_voice": 0.7,
+  "mix_music": 0.2,
+  "mix_sfx": 0.4,
+  "music_post": 1.0,
+  "end_fade": 0.3,
+  "renderer": "reel_auto.py",
+  "lines": [
+    {
+      "tts": "[warm] एक दिन की मेहनत नहीं, रोज़ की consistency जीतती है!",
+      "cap": "Ek din ki mehnat nahi, roz ki consistency jeetti hai.",
+      "hl": [
+        "consistency"
+      ]
+    },
+    {
+      "tts": "[warm] एक दिन दस घंटे पढ़ना आसान है,",
+      "cap": "Ek din das ghante padhna aasaan hai,",
+      "hl": [
+        "das",
+        "ghante"
+      ]
+    },
+    {
+      "tts": "लेकिन रोज़ एक घंटा पढ़ना साल में तीन सौ पैंसठ घंटे बनाता है।",
+      "cap": "lekin roz ek ghanta padhna saal mein teen sau painsath ghante banata hai.",
+      "hl": [
+        "roz",
+        "teen",
+        "sau",
+        "painsath"
+      ]
+    },
+    {
+      "tts": "[warm] Zero वाला दिन मत आने दो!",
+      "cap": "Zero wala din mat aane do.",
+      "hl": [
+        "zero"
+      ]
+    },
+    {
+      "tts": "[warm] थोड़ा करो, पर रोज़ करो,",
+      "cap": "Thoda karo, par roz karo,",
+      "hl": [
+        "roz"
+      ]
+    },
+    {
+      "tts": "consistency ही तुम्हारी superpower है!",
+      "cap": "consistency hi tumhari superpower hai.",
+      "hl": [
+        "superpower"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "type": "versus",
+      "header": "KYA JEETTA HAI?",
+      "old": "EK DIN KI MEHNAT",
+      "strike": "nahi",
+      "new": "ROZ KI CONSISTENCY",
+      "new_at": "roz",
+      "mark": "check",
+      "in_at": "din"
+    },
+    {
+      "type": "meter",
+      "header": "SIRF 1 DIN",
+      "from": 0,
+      "to": 10,
+      "kind": "int",
+      "suffix": " GHANTE",
+      "start": "das",
+      "end": "aasaan",
+      "footer": [
+        [
+          "1 DIN",
+          "ink"
+        ],
+        [
+          "PHIR?",
+          "red"
+        ]
+      ],
+      "footer_at": "aasaan"
+    },
+    {
+      "type": "meter",
+      "header": "ROZ 1 GHANTA x 365",
+      "from": 0,
+      "to": 365,
+      "kind": "int",
+      "suffix": " GHANTE",
+      "color": "red",
+      "start": "saal",
+      "end": "banata",
+      "footer": [
+        [
+          "1 SAAL",
+          "ink"
+        ],
+        [
+          "365 GHANTE",
+          "red"
+        ]
+      ],
+      "footer_at": "banata"
+    },
+    {
+      "header": "KAAM KA",
+      "big": "ZERO DAY",
+      "big_at": "zero",
+      "strike_at": "mat",
+      "pill": "MAT AANE DO"
+    },
+    {
+      "h4": "THODA, ROZ",
+      "h5": "SUPERPOWER",
+      "curve": "compound",
+      "chips": [
+        [
+          "ROZ",
+          "consistency"
+        ],
+        [
+          "1 GHANTA",
+          "superpower"
+        ],
+        [
+          "365",
+          "hai"
+        ]
+      ],
+      "top": {
+        "from": 0,
+        "to": 365,
+        "kind": "int",
+        "suffix": " HRS"
+      }
+    }
+  ]
+}

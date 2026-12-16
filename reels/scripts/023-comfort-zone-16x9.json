@@ -1,0 +1,176 @@
+{
+  "id": "023-comfort-zone-16x9",
+  "audio_from": "023-comfort-zone-16x9",
+  "title": "Comfort zone aaram deta hai, growth nahi (16:9 premium, mindset series)",
+  "premium": true,
+  "badge": "AJEX · MINDSET #06",
+  "end_line": "FOLLOW FOR DAILY MOTIVATION",
+  "marquee": [
+    "SIRF AARAM",
+    "DAR KA MATLAB",
+    "NEXT LEVEL",
+    "AADAT",
+    "UNCOMFORTABLE",
+    "STRONG",
+    "AJEX"
+  ],
+  "person": "assets/person-cutout.png",
+  "logo": "assets/ajex-logo.png",
+  "brand": "AJEX",
+  "voice_id": "CwC6av1rPz6HaAYIqx5i",
+  "model_id": "eleven_v4",
+  "single_take": true,
+  "music": "assets/music/te-conoci-super-slowed.mp3",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.85,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+  },
+  "sfx": "minimal",
+  "logo_bg": "black",
+  "max_gap": 0.12,
+  "music_drop": 18.55,
+  "mix_voice": 0.7,
+  "mix_music": 0.2,
+  "mix_sfx": 0.4,
+  "music_post": 1.0,
+  "end_fade": 0.3,
+  "renderer": "reel_auto.py",
+  "lines": [
+    {
+      "tts": "[warm] Comfort zone आराम देता है, growth नहीं!",
+      "cap": "Comfort zone aaram deta hai, growth nahi.",
+      "hl": [
+        "growth"
+      ]
+    },
+    {
+      "tts": "[warm] जब तक डर लगता है, समझो तुम सीख रहे हो,",
+      "cap": "Jab tak dar lagta hai, samjho tum seekh rahe ho,",
+      "hl": [
+        "dar",
+        "seekh"
+      ]
+    },
+    {
+      "tts": "और जब सब आसान लगे, तो अगला level उठाओ।",
+      "cap": "aur jab sab aasaan lage, toh agla level uthao.",
+      "hl": [
+        "agla",
+        "level"
+      ]
+    },
+    {
+      "tts": "[warm] आराम को आदत मत बनाओ!",
+      "cap": "Aaram ko aadat mat banao.",
+      "hl": [
+        "aaram"
+      ]
+    },
+    {
+      "tts": "[warm] रोज़ थोड़ा uncomfortable रहो,",
+      "cap": "Roz thoda uncomfortable raho,",
+      "hl": [
+        "uncomfortable"
+      ]
+    },
+    {
+      "tts": "वही तुम्हें strong बनाएगा!",
+      "cap": "wahi tumhe strong banayega.",
+      "hl": [
+        "strong"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "type": "versus",
+      "header": "COMFORT ZONE DETA HAI",
+      "old": "GROWTH",
+      "strike": "nahi",
+      "new": "SIRF AARAM",
+      "new_at": "nahi",
+      "mark": "alert",
+      "in_at": "zone"
+    },
+    {
+      "type": "meter",
+      "header": "DAR KA MATLAB",
+      "from": 0,
+      "to": 100,
+      "kind": "pct",
+      "suffix": " SEEKH RAHE",
+      "color": "red",
+      "start": "dar",
+      "end": "seekh",
+      "footer": [
+        [
+          "GROWTH",
+          "ink"
+        ],
+        [
+          "ON",
+          "red"
+        ]
+      ],
+      "footer_at": "seekh"
+    },
+    {
+      "type": "chart",
+      "header": "NEXT LEVEL",
+      "path": "rise",
+      "color": "ink",
+      "markers": [
+        {
+          "at": "aasaan",
+          "label": "EASY"
+        }
+      ],
+      "footer": [
+        [
+          "AGLA",
+          "ink"
+        ],
+        [
+          "LEVEL",
+          "red"
+        ]
+      ],
+      "footer_at": "agla"
+    },
+    {
+      "header": "AARAM KO",
+      "big": "AADAT",
+      "big_at": "aadat",
+      "strike_at": "mat",
+      "pill": "MAT BANAO"
+    },
+    {
+      "h4": "UNCOMFORTABLE",
+      "h5": "STRONG",
+      "curve": "compound",
+      "chips": [
+        [
+          "DAR",
+          "wahi"
+        ],
+        [
+          "SEEKHO",
+          "strong"
+        ],
+        [
+          "GROW",
+          "banayega"
+        ]
+      ],
+      "top": {
+        "from": 0,
+        "to": 100,
+        "kind": "pct",
+        "prefix": "+"
+      }
+    }
+  ]
+}

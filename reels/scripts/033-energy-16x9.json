@@ -1,0 +1,181 @@
+{
+  "id": "033-energy-16x9",
+  "audio_from": "033-energy-16x9",
+  "title": "Success energy se bhi aati hai (16:9 premium, mindset series)",
+  "premium": true,
+  "badge": "AJEX · MINDSET #16",
+  "end_line": "FOLLOW FOR DAILY MOTIVATION",
+  "marquee": [
+    "ENERGY BHI",
+    "DAILY ENERGY",
+    "BATTERY",
+    "LAST PRIORITY",
+    "BODY",
+    "SAPNE",
+    "AJEX"
+  ],
+  "person": "assets/person-cutout.png",
+  "logo": "assets/ajex-logo.png",
+  "brand": "AJEX",
+  "voice_id": "CwC6av1rPz6HaAYIqx5i",
+  "model_id": "eleven_v4",
+  "single_take": true,
+  "music": "assets/music/te-conoci-super-slowed.mp3",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.85,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+  },
+  "sfx": "minimal",
+  "logo_bg": "black",
+  "max_gap": 0.12,
+  "music_drop": 18.55,
+  "mix_voice": 0.7,
+  "mix_music": 0.2,
+  "mix_sfx": 0.4,
+  "music_post": 1.0,
+  "end_fade": 0.3,
+  "renderer": "reel_auto.py",
+  "lines": [
+    {
+      "tts": "[warm] Success सिर्फ दिमाग से नहीं, energy से भी आती है!",
+      "cap": "Success sirf dimaag se nahi, energy se bhi aati hai.",
+      "hl": [
+        "energy"
+      ]
+    },
+    {
+      "tts": "[warm] सात घंटे की नींद, पानी और थोड़ी walk,",
+      "cap": "Saat ghante ki neend, paani aur thodi walk,",
+      "hl": [
+        "neend",
+        "walk"
+      ]
+    },
+    {
+      "tts": "यही तुम्हारी productivity की असली battery है।",
+      "cap": "yahi tumhari productivity ki asli battery hai.",
+      "hl": [
+        "battery"
+      ]
+    },
+    {
+      "tts": "[warm] Health को last priority मत बनाओ!",
+      "cap": "Health ko last priority mat banao.",
+      "hl": [
+        "health"
+      ]
+    },
+    {
+      "tts": "[warm] Body का ध्यान रखो,",
+      "cap": "Body ka dhyan rakho,",
+      "hl": [
+        "body"
+      ]
+    },
+    {
+      "tts": "body तुम्हारे सपनों का ध्यान रखेगी!",
+      "cap": "body tumhare sapno ka dhyan rakhegi.",
+      "hl": [
+        "sapno"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "type": "versus",
+      "header": "SUCCESS KA FUEL",
+      "old": "SIRF DIMAAG",
+      "strike": "nahi",
+      "new": "ENERGY BHI",
+      "new_at": "energy",
+      "mark": "check",
+      "in_at": "sirf"
+    },
+    {
+      "type": "checklist",
+      "header": "DAILY ENERGY",
+      "rows": [
+        [
+          "NEEND",
+          "7 GHANTE",
+          "neend"
+        ],
+        [
+          "PAANI",
+          "3 LITRE",
+          "paani"
+        ],
+        [
+          "WALK",
+          "30 MIN",
+          "walk"
+        ]
+      ],
+      "footer": [
+        [
+          "BODY",
+          "ink"
+        ],
+        [
+          "CHARGED",
+          "red"
+        ]
+      ]
+    },
+    {
+      "type": "meter",
+      "header": "BATTERY",
+      "from": 20,
+      "to": 100,
+      "kind": "pct",
+      "color": "red",
+      "start": "yahi",
+      "end": "battery",
+      "footer": [
+        [
+          "FULL",
+          "ink"
+        ],
+        [
+          "CHARGE",
+          "red"
+        ]
+      ],
+      "footer_at": "battery"
+    },
+    {
+      "header": "HEALTH KO",
+      "big": "LAST PRIORITY",
+      "big_at": "last",
+      "strike_at": "mat",
+      "pill": "MAT BANAO"
+    },
+    {
+      "h4": "BODY",
+      "h5": "SAPNE",
+      "curve": "equity",
+      "chips": [
+        [
+          "NEEND",
+          "body"
+        ],
+        [
+          "PAANI",
+          "sapno"
+        ],
+        [
+          "WALK",
+          "rakhegi"
+        ]
+      ],
+      "top": {
+        "from": 20,
+        "to": 100,
+        "kind": "pct"
+      }
+    }
+  ]
+}

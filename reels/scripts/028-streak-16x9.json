@@ -1,0 +1,166 @@
+{
+  "id": "028-streak-16x9",
+  "audio_from": "028-streak-16x9",
+  "title": "Aadat ke liye talent nahi, streak chahiye (16:9 premium, mindset series)",
+  "premium": true,
+  "badge": "AJEX · MINDSET #11",
+  "end_line": "FOLLOW FOR DAILY MOTIVATION",
+  "marquee": [
+    "STREAK",
+    "PEHLA HAFTA",
+    "21 DIN",
+    "CHAIN",
+    "MISS HUA?",
+    "WAPAS AAO",
+    "AJEX"
+  ],
+  "person": "assets/person-cutout.png",
+  "logo": "assets/ajex-logo.png",
+  "brand": "AJEX",
+  "voice_id": "CwC6av1rPz6HaAYIqx5i",
+  "model_id": "eleven_v4",
+  "single_take": true,
+  "music": "assets/music/te-conoci-super-slowed.mp3",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.85,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+  },
+  "sfx": "minimal",
+  "logo_bg": "black",
+  "max_gap": 0.12,
+  "music_drop": 18.55,
+  "mix_voice": 0.7,
+  "mix_music": 0.2,
+  "mix_sfx": 0.4,
+  "music_post": 1.0,
+  "end_fade": 0.3,
+  "renderer": "reel_auto.py",
+  "lines": [
+    {
+      "tts": "[warm] आदत बनाने के लिए talent नहीं, streak चाहिए!",
+      "cap": "Aadat banane ke liye talent nahi, streak chahiye.",
+      "hl": [
+        "streak"
+      ]
+    },
+    {
+      "tts": "[warm] पहले दिन आसान लगता है, सातवें दिन बहाना मिलता है,",
+      "cap": "Pehle din aasaan lagta hai, saatve din bahana milta hai,",
+      "hl": [
+        "bahana"
+      ]
+    },
+    {
+      "tts": "पर इक्कीस दिन टिक गए तो आदत बन जाती है।",
+      "cap": "par ikkees din tik gaye toh aadat ban jaati hai.",
+      "hl": [
+        "ikkees",
+        "aadat"
+      ]
+    },
+    {
+      "tts": "[warm] Chain कभी मत तोड़ो!",
+      "cap": "Chain kabhi mat todo.",
+      "hl": [
+        "chain"
+      ]
+    },
+    {
+      "tts": "[warm] एक दिन miss हो जाए,",
+      "cap": "Ek din miss ho jaaye,",
+      "hl": [
+        "miss"
+      ]
+    },
+    {
+      "tts": "तो अगले दिन ज़रूर वापस आओ!",
+      "cap": "toh agle din zaroor wapas aao.",
+      "hl": [
+        "wapas"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "type": "versus",
+      "header": "AADAT KAISE BANE?",
+      "old": "TALENT",
+      "strike": "nahi",
+      "new": "STREAK",
+      "new_at": "streak",
+      "mark": "check"
+    },
+    {
+      "type": "dots",
+      "header": "PEHLA HAFTA",
+      "n": 7,
+      "from": "pehle",
+      "to": "bahana",
+      "pattern": "ccccccx",
+      "footer": [
+        [
+          "DAY 7",
+          "ink"
+        ],
+        [
+          "BAHANA",
+          "red"
+        ]
+      ],
+      "footer_at": "bahana"
+    },
+    {
+      "type": "dots",
+      "header": "21 DIN",
+      "n": 21,
+      "from": "ikkees",
+      "to": "ban",
+      "pattern": "c",
+      "footer": [
+        [
+          "{n}/21",
+          "red"
+        ],
+        [
+          "DIN",
+          "ink"
+        ]
+      ],
+      "tag": {
+        "text": "AADAT",
+        "at": "aadat"
+      }
+    },
+    {
+      "header": "STREAK KI",
+      "big": "CHAIN",
+      "big_at": "chain",
+      "strike_at": "mat",
+      "pill": "MAT TODO"
+    },
+    {
+      "h4": "MISS HUA?",
+      "h5": "WAPAS AAO",
+      "curve": "equity",
+      "chips": [
+        [
+          "NEVER MISS 2",
+          "agle"
+        ],
+        [
+          "STREAK",
+          "zaroor"
+        ]
+      ],
+      "top": {
+        "from": 1,
+        "to": 66,
+        "kind": "int",
+        "prefix": "DAY "
+      }
+    }
+  ]
+}

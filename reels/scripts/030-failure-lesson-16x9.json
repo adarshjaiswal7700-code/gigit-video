@@ -1,0 +1,165 @@
+{
+  "id": "030-failure-lesson-16x9",
+  "audio_from": "030-failure-lesson-16x9",
+  "title": "Failure end nahi, lesson hai (16:9 premium, mindset series)",
+  "premium": true,
+  "badge": "AJEX · MINDSET #13",
+  "end_line": "FOLLOW FOR DAILY MOTIVATION",
+  "marquee": [
+    "LESSON",
+    "ATTEMPTS",
+    "HAR FAIL = SEEKH",
+    "DARNA",
+    "GIRO, UTHO",
+    "STRONG BANO",
+    "AJEX"
+  ],
+  "person": "assets/person-cutout.png",
+  "logo": "assets/ajex-logo.png",
+  "brand": "AJEX",
+  "voice_id": "CwC6av1rPz6HaAYIqx5i",
+  "model_id": "eleven_v4",
+  "single_take": true,
+  "music": "assets/music/te-conoci-super-slowed.mp3",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.85,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+  },
+  "sfx": "minimal",
+  "logo_bg": "black",
+  "max_gap": 0.12,
+  "music_drop": 18.55,
+  "mix_voice": 0.7,
+  "mix_music": 0.2,
+  "mix_sfx": 0.4,
+  "music_post": 1.0,
+  "end_fade": 0.3,
+  "renderer": "reel_auto.py",
+  "lines": [
+    {
+      "tts": "[warm] Failure कहानी का end नहीं, एक lesson है!",
+      "cap": "Failure kahani ka end nahi, ek lesson hai.",
+      "hl": [
+        "lesson"
+      ]
+    },
+    {
+      "tts": "[warm] Thomas Edison हज़ार बार fail हुए,",
+      "cap": "Thomas Edison hazaar baar fail hue,",
+      "hl": [
+        "hazaar"
+      ]
+    },
+    {
+      "tts": "पर हर बार उन्होंने एक नया तरीका सीखा।",
+      "cap": "par har baar unhone ek naya tareeka seekha.",
+      "hl": [
+        "naya",
+        "tareeka"
+      ]
+    },
+    {
+      "tts": "[warm] गिरने से मत डरो!",
+      "cap": "Girne se mat daro.",
+      "hl": [
+        "girne"
+      ]
+    },
+    {
+      "tts": "[warm] गिर के उठो,",
+      "cap": "Gir ke utho,",
+      "hl": [
+        "utho"
+      ]
+    },
+    {
+      "tts": "हर बार पहले से strong बनो!",
+      "cap": "har baar pehle se strong bano.",
+      "hl": [
+        "strong"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "type": "versus",
+      "header": "FAILURE KYA HAI?",
+      "old": "THE END",
+      "strike": "nahi",
+      "new": "LESSON",
+      "new_at": "lesson",
+      "mark": "check",
+      "in_at": "kahani"
+    },
+    {
+      "type": "dots",
+      "header": "ATTEMPTS",
+      "n": 10,
+      "from": "hazaar",
+      "to": "hue",
+      "pattern": "x",
+      "footer": [
+        [
+          "FAIL",
+          "ink"
+        ],
+        [
+          "1000X",
+          "red"
+        ]
+      ]
+    },
+    {
+      "type": "chart",
+      "header": "HAR FAIL = SEEKH",
+      "path": "rise",
+      "color": "red",
+      "footer": [
+        [
+          "NAYA",
+          "ink"
+        ],
+        [
+          "TAREEKA",
+          "red"
+        ]
+      ],
+      "footer_at": "naya"
+    },
+    {
+      "header": "GIRNE SE",
+      "big": "DARNA",
+      "big_at": "girne",
+      "strike_at": "mat",
+      "pill": "MAT DARO"
+    },
+    {
+      "h4": "GIRO, UTHO",
+      "h5": "STRONG BANO",
+      "curve": "equity",
+      "chips": [
+        [
+          "FAIL",
+          "har"
+        ],
+        [
+          "LEARN",
+          "pehle"
+        ],
+        [
+          "RISE",
+          "strong"
+        ]
+      ],
+      "top": {
+        "from": 0,
+        "to": 100,
+        "kind": "pct",
+        "prefix": "+"
+      }
+    }
+  ]
+}

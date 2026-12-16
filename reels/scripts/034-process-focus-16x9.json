@@ -1,0 +1,185 @@
+{
+  "id": "034-process-focus-16x9",
+  "audio_from": "034-process-focus-16x9",
+  "title": "Result nahi, process pe focus (16:9 premium, mindset series)",
+  "premium": true,
+  "badge": "AJEX · MINDSET #17",
+  "end_line": "FOLLOW FOR DAILY MOTIVATION",
+  "marquee": [
+    "PROCESS",
+    "GOAL",
+    "ROZ KA PROCESS",
+    "SCALE CHECK",
+    "PROCESS",
+    "RESULT",
+    "AJEX"
+  ],
+  "person": "assets/person-cutout.png",
+  "logo": "assets/ajex-logo.png",
+  "brand": "AJEX",
+  "voice_id": "CwC6av1rPz6HaAYIqx5i",
+  "model_id": "eleven_v4",
+  "single_take": true,
+  "music": "assets/music/te-conoci-super-slowed.mp3",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.85,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+  },
+  "sfx": "minimal",
+  "logo_bg": "black",
+  "max_gap": 0.12,
+  "music_drop": 18.55,
+  "mix_voice": 0.7,
+  "mix_music": 0.2,
+  "mix_sfx": 0.4,
+  "music_post": 1.0,
+  "end_fade": 0.3,
+  "renderer": "reel_auto.py",
+  "lines": [
+    {
+      "tts": "[warm] Focus result पे नहीं, process पे रखो!",
+      "cap": "Focus result pe nahi, process pe rakho.",
+      "hl": [
+        "process"
+      ]
+    },
+    {
+      "tts": "[warm] Goal है दस किलो कम करना,",
+      "cap": "Goal hai das kilo kam karna,",
+      "hl": [
+        "goal"
+      ]
+    },
+    {
+      "tts": "पर रोज़ की walk और सही खाना ही असली काम है।",
+      "cap": "par roz ki walk aur sahi khana hi asli kaam hai.",
+      "hl": [
+        "walk",
+        "khana"
+      ]
+    },
+    {
+      "tts": "[warm] Scale पे रोज़ नज़र मत रखो!",
+      "cap": "Scale pe roz nazar mat rakho.",
+      "hl": [
+        "scale"
+      ]
+    },
+    {
+      "tts": "[warm] Process संभालो,",
+      "cap": "Process sambhalo,",
+      "hl": [
+        "process"
+      ]
+    },
+    {
+      "tts": "result खुद संभल जाएगा!",
+      "cap": "result khud sambhal jaayega.",
+      "hl": [
+        "result"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "type": "versus",
+      "header": "FOCUS KAHAN?",
+      "old": "RESULT",
+      "strike": "nahi",
+      "new": "PROCESS",
+      "new_at": "process",
+      "mark": "check",
+      "in_at": "result"
+    },
+    {
+      "type": "meter",
+      "header": "GOAL",
+      "from": 0,
+      "to": 10,
+      "kind": "int",
+      "prefix": "-",
+      "suffix": " KG",
+      "start": "das",
+      "end": "karna",
+      "footer": [
+        [
+          "TARGET",
+          "ink"
+        ],
+        [
+          "-10 KG",
+          "red"
+        ]
+      ],
+      "footer_at": "kam"
+    },
+    {
+      "type": "checklist",
+      "header": "ROZ KA PROCESS",
+      "rows": [
+        [
+          "WALK",
+          "45 MIN",
+          "walk"
+        ],
+        [
+          "KHANA",
+          "GHAR KA",
+          "khana"
+        ],
+        [
+          "NEEND",
+          "7 GHANTE",
+          "asli"
+        ]
+      ],
+      "footer": [
+        [
+          "PROCESS",
+          "ink"
+        ],
+        [
+          "DONE",
+          "red"
+        ]
+      ],
+      "footer_at": "kaam"
+    },
+    {
+      "header": "ROZ ROZ",
+      "big": "SCALE CHECK",
+      "big_at": "scale",
+      "strike_at": "mat",
+      "pill": "MAT RAKHO"
+    },
+    {
+      "h4": "PROCESS",
+      "h5": "RESULT",
+      "curve": "equity",
+      "chips": [
+        [
+          "WALK",
+          "result"
+        ],
+        [
+          "KHANA",
+          "khud"
+        ],
+        [
+          "NEEND",
+          "jaayega"
+        ]
+      ],
+      "top": {
+        "from": 0,
+        "to": 10,
+        "kind": "int",
+        "prefix": "-",
+        "suffix": " KG"
+      }
+    }
+  ]
+}

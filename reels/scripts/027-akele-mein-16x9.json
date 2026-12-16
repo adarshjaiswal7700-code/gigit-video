@@ -1,0 +1,184 @@
+{
+  "id": "027-akele-mein-16x9",
+  "audio_from": "027-akele-mein-16x9",
+  "title": "Asli discipline tab, jab koi dekh nahi raha (16:9 premium, mindset series)",
+  "premium": true,
+  "badge": "AJEX · MINDSET #10",
+  "end_line": "FOLLOW FOR DAILY MOTIVATION",
+  "marquee": [
+    "AKELE MEIN",
+    "LOG DEKH RAHE HAIN",
+    "RAAT 11 BAJE",
+    "KAAM",
+    "CHUPCHAAP",
+    "RESULT BOLEGA",
+    "AJEX"
+  ],
+  "person": "assets/person-cutout.png",
+  "logo": "assets/ajex-logo.png",
+  "brand": "AJEX",
+  "voice_id": "CwC6av1rPz6HaAYIqx5i",
+  "model_id": "eleven_v4",
+  "single_take": true,
+  "music": "assets/music/te-conoci-super-slowed.mp3",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.85,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+  },
+  "sfx": "minimal",
+  "logo_bg": "black",
+  "max_gap": 0.12,
+  "music_drop": 18.55,
+  "mix_voice": 0.7,
+  "mix_music": 0.2,
+  "mix_sfx": 0.4,
+  "music_post": 1.0,
+  "end_fade": 0.3,
+  "renderer": "reel_auto.py",
+  "lines": [
+    {
+      "tts": "[warm] असली discipline तब है, जब कोई देख नहीं रहा!",
+      "cap": "Asli discipline tab hai, jab koi dekh nahi raha.",
+      "hl": [
+        "koi",
+        "dekh"
+      ]
+    },
+    {
+      "tts": "[warm] सबके सामने मेहनत करना आसान है,",
+      "cap": "Sabke saamne mehnat karna aasaan hai,",
+      "hl": [
+        "aasaan"
+      ]
+    },
+    {
+      "tts": "पर रात के ग्यारह बजे अकेले काम करना ही असली test है।",
+      "cap": "par raat ke gyaarah baje akele kaam karna hi asli test hai.",
+      "hl": [
+        "akele",
+        "test"
+      ]
+    },
+    {
+      "tts": "[warm] तालियों के लिए काम मत करो!",
+      "cap": "Taaliyon ke liye kaam mat karo.",
+      "hl": [
+        "taaliyon"
+      ]
+    },
+    {
+      "tts": "[warm] चुपचाप मेहनत करो,",
+      "cap": "Chupchaap mehnat karo,",
+      "hl": [
+        "chupchaap"
+      ]
+    },
+    {
+      "tts": "result खुद शोर मचाएगा!",
+      "cap": "result khud shor machayega.",
+      "hl": [
+        "shor"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "type": "versus",
+      "header": "ASLI DISCIPLINE KAB?",
+      "old": "SABKE SAAMNE",
+      "strike": "nahi",
+      "new": "AKELE MEIN",
+      "new_at": "raha",
+      "mark": "check",
+      "in_at": "discipline"
+    },
+    {
+      "type": "meter",
+      "header": "LOG DEKH RAHE HAIN",
+      "from": 0,
+      "to": 1200,
+      "kind": "int",
+      "suffix": " VIEWS",
+      "start": "sabke",
+      "end": "aasaan",
+      "footer": [
+        [
+          "MEHNAT",
+          "ink"
+        ],
+        [
+          "AASAAN",
+          "red"
+        ]
+      ],
+      "footer_at": "aasaan"
+    },
+    {
+      "type": "checklist",
+      "header": "RAAT 11 BAJE",
+      "rows": [
+        [
+          "VIEWS",
+          "0",
+          "raat"
+        ],
+        [
+          "TAALIYAN",
+          "0",
+          "akele"
+        ],
+        [
+          "KAAM",
+          "JAARI",
+          "kaam"
+        ]
+      ],
+      "footer": [
+        [
+          "ASLI",
+          "ink"
+        ],
+        [
+          "TEST",
+          "red"
+        ]
+      ],
+      "footer_at": "test"
+    },
+    {
+      "header": "TAALIYON KE LIYE",
+      "big": "KAAM",
+      "big_at": "kaam",
+      "strike_at": "mat",
+      "pill": "MAT KARO"
+    },
+    {
+      "h4": "CHUPCHAAP",
+      "h5": "RESULT BOLEGA",
+      "curve": "compound",
+      "chips": [
+        [
+          "SILENT",
+          "result"
+        ],
+        [
+          "WORK",
+          "shor"
+        ],
+        [
+          "WIN",
+          "machayega"
+        ]
+      ],
+      "top": {
+        "from": 0,
+        "to": 100,
+        "kind": "pct",
+        "prefix": "+"
+      }
+    }
+  ]
+}
